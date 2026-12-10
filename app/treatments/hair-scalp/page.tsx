@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import TreatmentOverview from "../../../src/TreatmentOverview";
+import { getCategoryMetadata } from "../../../src/treatmentSeo";
+import { getTreatmentCategory } from "../../../src/treatmentData";
+const category = getTreatmentCategory("hair-scalp")!;
+export const metadata: Metadata = getCategoryMetadata(category) as Metadata;
+export default function Page() { return <TreatmentOverview category={category} pageUrl="https://skintreatments.rivaskinclinic.com/treatments/hair-scalp" />; }

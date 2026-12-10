@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f3efe6"/>
+  <rect x="760" width="440" height="630" fill="#d9e1dc"/>
+  <circle cx="980" cy="315" r="172" fill="#b96f56"/>
+  <ellipse cx="980" cy="315" rx="238" ry="108" fill="none" stroke="#192420" stroke-width="2" transform="rotate(28 980 315)"/>
+  <ellipse cx="980" cy="315" rx="118" ry="248" fill="none" stroke="#192420" stroke-width="2" transform="rotate(-28 980 315)"/>
+  <circle cx="1125" cy="211" r="10" fill="#192420"/>
+  <circle cx="820" cy="438" r="8" fill="#192420"/>
+  <circle cx="78" cy="76" r="32" fill="none" stroke="#192420" stroke-width="2.5"/>
+  <text x="78" y="87" text-anchor="middle" font-family="Georgia, serif" font-size="32" font-style="italic" fill="#192420">R</text>
+  <text x="132" y="69" font-family="Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="9" fill="#192420">RIVA</text>
+  <text x="132" y="96" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="3.5" fill="#48524d">SKIN · HAIR · AESTHETICS</text>
+  <text x="70" y="195" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#8c4f3b">RIVA SKIN CLINIC · BENGALURU</text>
+  <text x="70" y="286" font-family="Georgia, serif" font-size="68" fill="#192420">Treatments for</text>
+  <text x="70" y="365" font-family="Georgia, serif" font-size="68" font-style="italic" fill="#b96f56">skin, hair &amp; you.</text>
+  <text x="70" y="431" font-family="Arial, sans-serif" font-size="22" fill="#48524d">Clinical dermatology · hair care · lasers · aesthetics</text>
+  <line x1="70" y1="494" x2="670" y2="494" stroke="#192420" stroke-opacity=".22"/>
+  <text x="70" y="536" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#192420">Dermatologist-led. Evidence-informed. Individualised.</text>
+  <text x="980" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="#ffffff">EXPLORE</text>
+  <text x="980" y="340" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#ffffff">TREATMENTS</text>
+</svg>

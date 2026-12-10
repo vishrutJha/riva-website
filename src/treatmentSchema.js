@@ -1,0 +1,9 @@
+import {TREATMENT_UPDATED} from './treatmentContent/index.js';
+export function treatmentEvidence(profile) {
+  if (!profile) return {};
+  return {
+    dateModified: TREATMENT_UPDATED,
+    author: { '@type':'Organization', name:'Riva Skin, Hair and Aesthetics', url:'https://skintreatments.rivaskinclinic.com/' },
+    citation: profile.sources.map(s=>({'@type':'CreativeWork',name:s.label,url:s.url})),
+  };
+}
