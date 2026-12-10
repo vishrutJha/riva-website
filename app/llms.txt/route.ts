@@ -34,7 +34,7 @@ export function GET() {
     link("All treatments", "/treatments", `Searchable directory of ${getAllTreatments().length} skin, hair, laser, aesthetic and cosmetic treatment options.`),
     link("Dr Priyanka K", "/dermatologist-in-bangalore", "Qualifications, clinical background, research and dermatologist profile."),
     link("Contact Riva", "/contact", "Enquiry form, email, phone, WhatsApp and clinic opening hours."),
-    link("Visit Riva", "/visit", "Clinic address, consultation access, telephone numbers, map and planning a visit from HBR Layout, Kalyan Nagar or Thanisandra."),
+    link("Visit Riva", "/visit", "Clinic address, consultation access, telephone numbers, opening hours and map directions."),
     "",
     "## Treatment directories",
     "",

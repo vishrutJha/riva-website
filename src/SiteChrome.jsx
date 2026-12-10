@@ -164,7 +164,6 @@ export function SiteFooter({ bookingHref, evidenceNote }) {
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with Riva on WhatsApp" title="WhatsApp"><WhatsAppIcon /></a>
           </div>
           <p className="site-chrome-footer-location">HENNUR · BENGALURU</p>
-          <p className="site-chrome-footer-nearby">Visiting from HBR Layout, Kalyan Nagar or Thanisandra? <Link href="/visit#nearby-areas">Plan your visit to Hennur.</Link></p>
         </div>
         <div className="site-chrome-footer-column site-chrome-contact">
           <h2>Let’s talk</h2>

@@ -20,7 +20,7 @@ export function getTreatmentFaqs(treatment, profile) {
   return [
     ...(profile?.faqs || []),
     {question:`What affects the cost of ${treatment.label.toLowerCase()} at Riva?`, answer:'Cost depends on the diagnosis, area treated, product or device selected, clinician time, number of visits and any investigations. Riva confirms an individual estimate after assessment; optional procedures and follow-up should be discussed before committing to a course.'},
-    {question:`Where can I consult Riva about ${treatment.label.toLowerCase()} from Hennur, HBR Layout, Kalyan Nagar or Thanisandra?`, answer:'Riva Skin, Hair and Aesthetics is on Hennur Main Road in Bengaluru, Karnataka 560043. Consultations take place at the Hennur clinic. If you are travelling from HBR Layout, Kalyan Nagar, Thanisandra or Kammanahalli, use the clinic map and confirm an appointment before travelling. Sunday is closed.'},
+    {question:`Where can I consult Riva about ${treatment.label.toLowerCase()}?`, answer:'Riva Skin, Hair and Aesthetics is on Hennur Main Road in Bengaluru, Karnataka 560043. Consultations take place at the Hennur clinic. Use the clinic map and confirm an appointment before travelling. Sunday is closed.'},
   ];
 }
 

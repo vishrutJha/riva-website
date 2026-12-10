@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import NearbyAreas from "./NearbyAreas.jsx";
 import { localAreaSchema } from "./localAreas.js";
 import ReviewFeed from "./ReviewFeed.jsx";
 import { RivaMark } from "./Brand.jsx";
@@ -450,7 +449,6 @@ export default function ClinicHome({ pageUrl }) {
             </div>
           </div>
         </section>
-        <NearbyAreas />
       </main>
 
       <SiteFooter bookingHref={bookingUrl} />

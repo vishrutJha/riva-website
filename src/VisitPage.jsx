@@ -1,6 +1,5 @@
 "use client";
 
-import NearbyAreas from "./NearbyAreas.jsx";
 import { useState } from "react";
 import { FloatingWhatsApp, APPOINTMENT_URL, ArrowIcon, ClinicMap, ConsultIcon, SiteFooter, SiteHeader, WHATSAPP_URL } from "./SiteChrome.jsx";
 
@@ -31,7 +30,6 @@ export default function VisitPage() {
           </div>
         </section>
         <ClinicMap className="visit-map" />
-        <NearbyAreas />
       </main>
       <SiteFooter bookingHref={APPOINTMENT_URL} />
       <FloatingWhatsApp topic="visiting the Hennur clinic and booking a consultation" />
