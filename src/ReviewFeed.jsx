@@ -1,62 +1,57 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { readReviewCache, usableReviewCache, REVIEW_CACHE_KEY, REVIEW_FRESH_MS } from './reviewCache.js';
 
-const GOOGLE_LISTING = "https://www.google.com/maps/search/?api=1&query=Riva+Skin+Hair+and+Aesthetics+Hennur+Bengaluru";
+const GOOGLE_LISTING = "https://www.google.com/maps/place/?q=place_id:ChIJj3TGg_UXrjsRvERj6DYclgg";
+let memoryCache = null;
+let pending = null;
+function loadReviews() {
+  if (!pending) pending = fetch('/api/reviews',{signal:AbortSignal.timeout(8000)})
+    .then(async response => {
+      if (!response.ok) throw new Error('Reviews unavailable');
+      const data = usableReviewCache(await response.json());
+      if (!data) throw new Error('Invalid review data');
+      memoryCache = data;
+      try { window.localStorage.setItem(REVIEW_CACHE_KEY,JSON.stringify(data)); } catch { /* Storage is optional. */ }
+      return data;
+    }).finally(()=>{pending=null;});
+  return pending;
+}
 
 export default function ReviewFeed({ enabled }) {
-  const [status, setStatus] = useState("waiting");
-  const embedRef = useRef(null);
-
+  const [data, setData] = useState(null);
+  const [status, setStatus] = useState('waiting');
   useEffect(() => {
-    if (!enabled || !embedRef.current) return undefined;
-    const root = embedRef.current;
+    let cached = usableReviewCache(memoryCache);
+    try { cached = cached || readReviewCache(window.localStorage); } catch { /* Private browsing may block storage. */ }
+    if (cached) { memoryCache=cached;setData(cached);setStatus('ready'); }
+  }, []);
+  useEffect(() => {
+    if (!enabled) return undefined;
     let disposed = false;
-    let timeout;
-    const frames = new Set();
-    const ready = () => {
-      if (disposed) return;
-      window.clearTimeout(timeout);
-      setStatus("ready");
-    };
-    const inspect = () => {
-      // The script being downloaded is not evidence that the feed has rendered.
-      root.querySelectorAll("iframe").forEach((frame) => {
-        if (frames.has(frame)) return;
-        frames.add(frame);
-        frame.addEventListener("load", ready);
-      });
-      const text = root.innerText?.trim() || "";
-      if (text.length > 120 && !/^(loading|please wait)/i.test(text)) ready();
-    };
-    setStatus("loading");
-    timeout = window.setTimeout(() => {
-      if (!disposed) setStatus((current) => current === "ready" ? current : "unavailable");
-    }, 12000);
-    const observer = new MutationObserver(inspect);
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
-    inspect();
-    return () => {
-      disposed = true;
-      window.clearTimeout(timeout);
-      observer.disconnect();
-      frames.forEach((frame) => frame.removeEventListener("load", ready));
-    };
+    let cached = usableReviewCache(memoryCache);
+    try { cached = cached || readReviewCache(window.localStorage); } catch { /* Storage is optional. */ }
+    if (cached) { setData(cached);setStatus('ready'); }
+    if (cached && Date.now()-cached.fetchedAt < REVIEW_FRESH_MS) return undefined;
+    if (!cached) setStatus('loading');
+    loadReviews().then(value=>{if(!disposed){setData(value);setStatus('ready');}})
+      .catch(()=>{if(!disposed && !cached)setStatus('unavailable');});
+    return () => {disposed=true;};
   }, [enabled]);
 
-  const message = status === "ready" ? "" : status === "unavailable"
-    ? "The review feed is unavailable here. You can still view Riva’s patient reviews on Google Maps."
-    : enabled ? "Loading patient reviews…" : "Patient reviews will load when this section is in view.";
-
-  return (
-    <div className={`clinic-review-feed is-${status}`}>
-      <p className="clinic-reviews-status" role="status">{message}</p>
-      <div className="clinic-reviews-widget" aria-label="Live Google reviews for Riva Skin Clinic" aria-busy={status === "loading"} hidden={status === "unavailable" || !enabled}>
-        {enabled && <div ref={embedRef} className="sk-ww-google-reviews" data-embed-id="25701879" />}
-      </div>
-      <a className="riva-button riva-button-secondary clinic-reviews-source" href={GOOGLE_LISTING} target="_blank" rel="noreferrer">View Riva on Google Maps</a>
-      {enabled && <Script id="sociablekit-google-reviews" src="https://widgets.sociablekit.com/google-reviews/widget.js" strategy="afterInteractive" onError={() => setStatus("unavailable")} />}
-    </div>
-  );
+  return <div className={`clinic-review-feed is-${status}`}>
+    {!data && <p className="clinic-reviews-status" role="status">{status==='unavailable' ? 'Reviews are temporarily unavailable. You can view them on Google Maps.' : enabled ? 'Loading patient reviews…' : 'Patient reviews load as you approach this section.'}</p>}
+    {data && <div className="clinic-cached-reviews" aria-label="Google reviews for Riva Skin Clinic">
+      <div className="clinic-reviews-summary"><strong>Google reviews</strong>{data.rating && <span>{data.rating.toFixed(1)} out of 5{data.count ? ` · ${data.count} reviews` : ''}</span>}</div>
+      <div className="clinic-review-cards">{data.reviews.slice(0,6).map((review,index)=><article className="clinic-review-card" key={`${review.id}-${index}`}>
+        <div className="clinic-review-author"><span className="clinic-review-avatar" aria-hidden="true">{review.name.slice(0,1)}</span><div><h3>{review.name}</h3>{review.date && <time dateTime={review.date}>{new Intl.DateTimeFormat('en-GB',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(review.date))}</time>}</div></div>
+        <span className="clinic-review-stars" role="img" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}<span aria-hidden="true">{'☆'.repeat(5-review.rating)}</span></span>
+        {review.text ? <p>{review.text}</p> : <p className="clinic-review-rating-only">Rating only; no written review.</p>}
+        <a href={review.url} target="_blank" rel="noreferrer">Read on Google</a>
+      </article>)}</div>
+      <p className="clinic-reviews-attribution">Google reviews via <a href="https://www.sociablekit.com/" target="_blank" rel="noreferrer">SociableKIT</a>. Cached copies refresh periodically.</p>
+    </div>}
+    <a className="riva-button riva-button-secondary clinic-reviews-source" href={GOOGLE_LISTING} target="_blank" rel="noreferrer">View Riva on Google Maps</a>
+  </div>;
 }

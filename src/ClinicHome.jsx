@@ -413,7 +413,7 @@ export default function ClinicHome({ pageUrl }) {
               <div>
                 <h2 id="reviews-title">What patients say about Riva.</h2>
               </div>
-              <p>Recent Google reviews are loaded directly through Riva’s live reviews feed.</p>
+              <p>Patient feedback from Google, with cached copies that refresh periodically.</p>
             </div>
             <ReviewFeed enabled={loadReviews} />
           </div>
