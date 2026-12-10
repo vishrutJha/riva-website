@@ -7,20 +7,21 @@ permissions: {}
 
 jobs:
   test-email:
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: Send a setup test to the fixed Riva inbox
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          RESEND_FROM: ${{ vars.RESEND_FROM }}
         shell: python
         run: |
           import json, os, sys, urllib.request, urllib.error, uuid
           key = os.environ.get('RESEND_API_KEY', '').strip()
           sender = os.environ.get('RESEND_FROM', '').strip()
           if not key or not sender or '\r' in sender or '\n' in sender:
-              sys.exit('Configure the RESEND_API_KEY and RESEND_FROM repository secrets first.')
+              sys.exit('Configure RESEND_API_KEY as a secret and RESEND_FROM as a variable in the production environment.')
           payload = {'from': sender, 'to': ['info@riva.skin'],
                      'subject': 'Riva website: Resend setup test',
                      'text': 'This is a setup test from the riva-website GitHub Actions workflow. No patient data is included. Please confirm receipt. This test does not configure the live Sites runtime.'}
