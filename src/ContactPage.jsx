@@ -87,7 +87,7 @@ export default function ContactPage() {
             <div className="contact-message-help"><p id="enquiry-help">Keep it brief. Please don’t include medical records, photographs or sensitive health information.</p><span id="enquiry-count">{count}/1,500</span></div>
             <div className="contact-honey" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <label className="contact-consent"><input type="checkbox" name="consent" required /><span>I agree that Riva may use these details to contact me about this enquiry. *</span></label>
-            <p className="contact-privacy">Your enquiry is emailed to the clinic using FormSubmit. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer">FormSubmit privacy</a> · <a href="https://www.rivaskinclinic.com/privacy-policy" target="_blank" rel="noreferrer">Riva privacy policy</a></p>
+            <p className="contact-privacy">Your enquiry is sent to the clinic through our email delivery provider. <a href="https://www.rivaskinclinic.com/privacy-policy" target="_blank" rel="noreferrer">Riva privacy policy</a></p>
             {status==='error' && <div className="contact-error" ref={feedback} role="alert" tabIndex={-1}><strong>Your enquiry was not confirmed.</strong><p>{error}</p></div>}
             <button className="riva-button riva-button-primary contact-submit" type="submit" disabled={status==='sending'}>{status==='sending'?'Sending enquiry…':'Send enquiry'}</button>
             <p className="contact-small">For urgent medical concerns, seek medical care directly.</p>

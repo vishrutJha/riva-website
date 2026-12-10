@@ -38,3 +38,32 @@ test('repeated valid requests are throttled',async()=>{
   assert.equal((await handleEnquiry(request(),{throttle,fetcher,now:1000})).status,429);
   assert.equal((await handleEnquiry(request(),{throttle,fetcher,now:1000+16*60*1000})).status,200);
 });
+
+test('Resend uses server secrets, fixed recipient and validated reply-to without HTML injection',async()=>{
+  let sent;
+  const env={RESEND_API_KEY:'test-key-not-a-real-secret',RESEND_FROM:'Riva Website <website@verified.example>'};
+  const r=await handleEnquiry(request({...valid,message:'Hello <script>test</script> appointment enquiry.',to:'attacker@example.com',from:'attacker@example.com'}),{env,throttle:new Map(),fetcher:async(url,options)=>{sent={url,options,body:JSON.parse(options.body)};return Response.json({id:'test-email-id'});}});
+  assert.equal(r.status,200);
+  assert.equal(sent.url,'https://api.resend.com/emails');
+  assert.equal(sent.options.headers.Authorization,'Bearer '+env.RESEND_API_KEY);
+  assert.match(sent.options.headers['Idempotency-Key'],/^riva-enquiry\//);
+  assert.equal(sent.body.from,env.RESEND_FROM);
+  assert.deepEqual(sent.body.to,[ENQUIRY_RECIPIENT]);
+  assert.equal(sent.body.reply_to,valid.email);
+  assert.equal(sent.body.html,undefined);
+  assert.ok(sent.body.text.includes('<script>test</script>'));
+  assert.ok(!JSON.stringify(await r.json()).includes(env.RESEND_API_KEY));
+});
+
+test('Resend failures and incomplete settings cannot silently switch providers or report success',async()=>{
+  const env={RESEND_API_KEY:'test-key-not-a-real-secret',RESEND_FROM:'website@verified.example'};
+  for(const result of [new Response('Rejected',{status:403}),Response.json({}),Response.json({id:''}),new Response('invalid-json')]){
+    let calls=0;
+    const r=await handleEnquiry(request(),{env,throttle:new Map(),fetcher:async url=>{calls++;assert.equal(url,'https://api.resend.com/emails');return result;}});
+    assert.equal(r.status,502);assert.equal(calls,1);
+  }
+  for(const config of [{RESEND_API_KEY:'test-key'}, {RESEND_FROM:'website@verified.example'}, {...env,RESEND_FROM:'bad\r\nheader'}]){
+    const r=await handleEnquiry(request(),{env:config,throttle:new Map(),fetcher:()=>assert.fail('must not send incomplete configuration')});
+    assert.equal(r.status,502);
+  }
+});

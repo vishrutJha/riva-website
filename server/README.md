@@ -1,8 +1,22 @@
 # Website enquiries
 
-`POST /api/enquiries` validates a minimal contact enquiry, checks its origin, applies a honeypot and best-effort per-Worker-isolate throttling, and sends it to the fixed `info@riva.skin` inbox via FormSubmit AJAX. No Supabase database is configured and this application does not persist enquiries. FormSubmit processes the email and its retention policy applies; the consent copy discloses that provider. Do not collect medical records here.
+`POST /api/enquiries` validates the contact form, checks its origin, applies a honeypot and best-effort per-Worker-isolate throttling, and sends to the fixed `info@riva.skin` inbox. No Supabase database is configured. The application does not persist enquiries. Do not collect medical records here.
 
-Activate the destination using the one-time FormSubmit email sent to the clinic inbox on the first submission. Acceptance by the provider is not proof of delivery to the inbox. Test actual receipt after activation before treating the channel as operational.
+## Resend configuration
+
+1. Verify a sending domain in Resend, including the DNS records Resend supplies. Use a sending-only API key scoped to that domain when possible.
+2. In GitHub → Settings → Secrets and variables → Actions → Repository secrets, add:
+   - `RESEND_API_KEY`: the Resend API key.
+   - `RESEND_FROM`: the sender at the verified domain, optionally `Riva Website <website@your-verified-domain>`.
+3. In GitHub → Actions → **Test Resend email** → **Run workflow**, send a fixed setup email to `info@riva.skin`. The workflow uses repository secrets, never prints them and includes no patient data. Verify receipt in the inbox; an accepted API request alone does not prove inbox delivery.
+4. Configure the same two values as production runtime secrets through Sites configuration and redeploy. GitHub Actions secrets are not automatically available inside the live Sites Worker. Never expose the API key through a `NEXT_PUBLIC_` or `VITE_` variable or put it in the hosting manifest.
+5. After deployment, submit a clearly labelled test enquiry and confirm actual receipt and reply-to behavior.
+
+Status: Resend code and the GitHub test workflow are prepared. Activation and live delivery are unverified until the API key and verified sender are configured in both systems.
+
+With both runtime settings absent, the existing FormSubmit integration remains in use. With either setting present, the app requires both and sends only through Resend. A rejected or timed-out Resend request returns a failure; it does not retry through another provider. The fixed recipient and subject cannot be overridden through the public form. The validated visitor email is used only as reply-to. Plain-text email avoids HTML injection.
+
+The existing FormSubmit destination needs its one-time inbox activation before that provider is operational. Neither provider acceptance nor passing automated tests proves inbox delivery.
 
 The rate limiter is a bounded in-memory guard, not a durable or distributed quota. Enable an edge rate-limit or a challenge if abuse appears. No enquiry contents are logged and no automatic resend is attempted after a timeout.
 

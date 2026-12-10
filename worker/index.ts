@@ -6,6 +6,8 @@ import { getTreatmentAliasResponse } from "../src/treatmentAliases.js";
 
 interface Env {
   ASSETS: Fetcher;
+  RESEND_API_KEY?: string;
+  RESEND_FROM?: string;
   DB: D1Database;
   IMAGES: {
     input(stream: ReadableStream): {
@@ -30,7 +32,7 @@ interface ExecutionContext {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === "/api/enquiries") return handleEnquiry(request);
+    if (url.pathname === "/api/enquiries") return handleEnquiry(request, { env });
     const redirect = getTreatmentAliasResponse(request);
     if (redirect) return redirect;
 

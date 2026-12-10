@@ -20,7 +20,38 @@ export function validateEnquiry(data) {
   return {enquiry};
 }
 
-export async function deliverEnquiry(enquiry, {fetcher = fetch, reference}) {
+export async function deliverEnquiry(enquiry, {fetcher = fetch, reference, env = {}}) {
+  const apiKey = typeof env.RESEND_API_KEY === 'string' ? env.RESEND_API_KEY.trim() : '';
+  const from = typeof env.RESEND_FROM === 'string' ? env.RESEND_FROM.trim() : '';
+  if (apiKey || from) {
+    // A partial configuration fails closed; a rejected Resend request is never
+    // retried through a second provider, which could cause duplicate delivery.
+    if (!apiKey || !from || /[\r\n]/.test(from)) throw new Error('Resend configuration incomplete');
+    const delivery = await fetcher('https://api.resend.com/emails', {
+      method:'POST',
+      headers:{Authorization:`Bearer ${apiKey}`, 'Content-Type':'application/json', 'Idempotency-Key':`riva-enquiry/${reference}`},
+      signal:AbortSignal.timeout(12000),
+      body:JSON.stringify({
+        from, to:[ENQUIRY_RECIPIENT], reply_to:enquiry.email,
+        subject:`Riva website enquiry: ${enquiry.subject}`,
+        text:[
+          'New enquiry from the Riva website', '',
+          `Name: ${enquiry.name}`, `Email: ${enquiry.email}`,
+          `Phone: ${enquiry.phone || 'Not provided'}`, `Topic: ${enquiry.subject}`,
+          '', enquiry.message, '',
+          'Consent: Agreed to be contacted by Riva about this enquiry',
+          `Reference: ${reference}`, `Submitted: ${new Date().toISOString()}`,
+          `Source: ${FORM_ORIGIN}/contact`,
+        ].join('\n'),
+      }),
+    });
+    if (!delivery.ok) throw new Error(`Resend returned HTTP ${delivery.status}`);
+    const result = await delivery.json();
+    if (typeof result.id !== 'string' || !result.id.trim()) throw new Error('Resend did not accept enquiry');
+    return;
+  }
+  // Keep the existing provider until both production Resend settings are added.
+
   const delivery = await fetcher(`https://formsubmit.co/ajax/${ENQUIRY_RECIPIENT}`, {
     method:'POST',
     headers:{'Content-Type':'application/json', Accept:'application/json', Origin:FORM_ORIGIN, Referer:`${FORM_ORIGIN}/contact`},
@@ -39,7 +70,7 @@ export async function deliverEnquiry(enquiry, {fetcher = fetch, reference}) {
   if (/activat|confirm your email/i.test(result.message || '') || (result.success !== true && result.success !== 'true')) throw new Error('Email provider did not accept enquiry');
 }
 
-export async function handleEnquiry(request, {fetcher = fetch, now = Date.now(), throttle = attempts} = {}) {
+export async function handleEnquiry(request, {fetcher = fetch, now = Date.now(), throttle = attempts, env = {}} = {}) {
   if (request.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST', 'Cache-Control':'no-store'}});
   const origin = new URL(request.url).origin;
   if (request.headers.get('origin') !== origin) return response(403, {error:'Please send the enquiry from the Riva contact page.'});
@@ -73,10 +104,10 @@ export async function handleEnquiry(request, {fetcher = fetch, now = Date.now(),
   throttle.set(key, {...current, count:current.count + 1});
   const reference = crypto.randomUUID();
   try {
-    await deliverEnquiry(enquiry, {fetcher, reference});
+    await deliverEnquiry(enquiry, {fetcher, reference, env});
     return response(200, {ok:true, reference});
   } catch (error) {
-    console.warn('Enquiry email delivery failed:', error.name, error.message);
+    console.warn('Enquiry email delivery failed:', error.name);
     // Never log enquiry contents or claim success when delivery was rejected.
     return response(502, {error:'We could not send your enquiry. Your details have not been saved here. Please call +91 72592 18282 or email info@riva.skin.'});
   }

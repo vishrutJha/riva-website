@@ -1,0 +1,40 @@
+name: Test Resend email
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send a setup test to the fixed Riva inbox
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ secrets.RESEND_FROM }}
+        shell: python
+        run: |
+          import json, os, sys, urllib.request, urllib.error, uuid
+          key = os.environ.get('RESEND_API_KEY', '').strip()
+          sender = os.environ.get('RESEND_FROM', '').strip()
+          if not key or not sender or '\r' in sender or '\n' in sender:
+              sys.exit('Configure the RESEND_API_KEY and RESEND_FROM repository secrets first.')
+          payload = {'from': sender, 'to': ['info@riva.skin'],
+                     'subject': 'Riva website: Resend setup test',
+                     'text': 'This is a setup test from the riva-website GitHub Actions workflow. No patient data is included. Please confirm receipt. This test does not configure the live Sites runtime.'}
+          request = urllib.request.Request('https://api.resend.com/emails',
+              data=json.dumps(payload).encode(), method='POST',
+              headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+                       'User-Agent': 'Riva-Website-Setup', 'Idempotency-Key': 'riva-setup/' + str(uuid.uuid4())})
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  result = json.load(response)
+                  if not result.get('id'):
+                      sys.exit('Resend did not return an email ID.')
+              print('Resend accepted the test. Confirm receipt at info@riva.skin. Production runtime configuration is separate.')
+          except urllib.error.HTTPError as error:
+              sys.exit('Resend rejected the test (HTTP ' + str(error.code) + '). Check the API key and verified sending domain.')
+          except (urllib.error.URLError, TimeoutError, ValueError):
+              sys.exit('Test delivery was not confirmed. Check Resend logs before retrying.')
