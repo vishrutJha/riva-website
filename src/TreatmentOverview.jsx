@@ -77,7 +77,7 @@ export default function TreatmentOverview({ category, pageUrl }) {
         <section className="treatment-overview-hero">
           <div className="site-chrome-shell treatment-overview-hero-grid">
             <div>
-              <p className="riva-eyebrow">{category?.eyebrow || "Complete treatment directory"}</p>
+
               <h1>{category?.title || "Every treatment at Riva, explained."}</h1>
               <p>
                 {category?.summary || "Browse concise explanations of Riva’s clinical skin, hair, laser, aesthetic and cosmetic treatments. Consultation confirms diagnosis, suitability and the final plan."}
@@ -109,7 +109,7 @@ export default function TreatmentOverview({ category, pageUrl }) {
           <div className="site-chrome-shell">
             <div className="treatment-directory-tools">
               <div>
-                <p className="riva-eyebrow">{category ? "Available options" : "Skin, hair and aesthetics"}</p>
+
                 <h2>{category ? `Explore ${category.title.toLowerCase()}` : "Find a treatment or concern"}</h2>
               </div>
               <label className="treatment-search">
@@ -122,7 +122,7 @@ export default function TreatmentOverview({ category, pageUrl }) {
               {visibleGroups.map((group) => (
                 <section className="treatment-directory-group" id={group.slug} key={group.slug} aria-labelledby={`${group.slug}-title`}>
                   <header>
-                    <div><p className="riva-eyebrow">{group.eyebrow}</p><h2 id={`${group.slug}-title`}>{group.title}</h2>{!category && <Link className="treatment-category-link" href={`/treatments/${group.slug}`}>Browse {group.title.toLowerCase()} guides</Link>}</div>
+                    <div><h2 id={`${group.slug}-title`}>{group.title}</h2>{!category && <Link className="treatment-category-link" href={`/treatments/${group.slug}`}>Browse {group.title.toLowerCase()} guides</Link>}</div>
                     <p>{group.summary}</p>
                   </header>
                   <div className="treatment-directory-grid">

@@ -239,9 +239,9 @@ export default function ClinicHome({ pageUrl }) {
           <LivingSkinBackground />
           <div className="clinic-shell clinic-hero-grid">
             <div className="clinic-hero-copy">
-              <p className="clinic-kicker">Dermatology in Hennur, Bengaluru</p>
+
               <h1>
-                Evidence-led care for
+                <span className="clinic-hero-opening">Evidence-led</span> care for
                 <span>skin, hair and aesthetics.</span>
               </h1>
               <p className="clinic-hero-intro">

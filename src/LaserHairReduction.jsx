@@ -173,7 +173,7 @@ export default function LaserHairReduction({ pageUrl, treatment, profile, relate
         <section className="laser-hero">
           <div className="site-chrome-shell laser-hero-grid">
             <div className="laser-hero-copy">
-              <p className="laser-kicker">Reveal laser technology · Hennur, Bengaluru</p>
+
               <h1>Laser hair reduction, planned for your skin.</h1>
               <p className="laser-lede">
                 Reduce unwanted facial and body hair with a clinically planned series using Riva’s

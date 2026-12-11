@@ -13,7 +13,7 @@ export default function VisitPage() {
         <section className="visit-hero">
           <div className="site-chrome-shell visit-grid">
             <div>
-              <p className="riva-eyebrow">Visit Riva</p>
+
               <h1>Plan your consultation.</h1>
               <p>Riva is an appointment-based dermatology clinic in Hennur, Bengaluru. Contact the clinic before travelling to confirm doctor availability and your appointment time.</p>
               <div className="visit-actions">

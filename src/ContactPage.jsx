@@ -57,7 +57,7 @@ export default function ContactPage() {
         <ShowcaseVideo />
         <div className="contact-hero-shade" />
         <div className="site-chrome-shell contact-hero-content">
-          <p className="riva-eyebrow">CONTACT RIVA · HENNUR, BENGALURU</p>
+
           <h1>Good care starts<br />with a conversation.</h1>
           <p>Ask about a treatment, plan your first visit, or let us know how we can help with your skin and hair care.</p>
           <div className="contact-hero-actions"><a className="riva-button riva-button-primary" href="#enquiry">Send an enquiry</a><a className="contact-call" href="tel:+917259218282">+91 72592 18282</a></div>
@@ -66,7 +66,7 @@ export default function ContactPage() {
       </section>
       <section className="contact-enquiry site-chrome-shell" id="enquiry" aria-labelledby="enquiry-title">
         <div className="contact-intro">
-          <p className="riva-eyebrow">WE’RE HERE TO HELP</p>
+
           <h2 id="enquiry-title">Tell us what<br />you have in mind.</h2>
           <p>Share a brief enquiry and the clinic team will get back to you during opening hours.</p>
           <div className="contact-direct"><span>Prefer to speak to us?</span><a href="tel:+919110238353">+91 91102 38353</a><a href="mailto:info@riva.skin">info@riva.skin</a><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Chat on WhatsApp</a></div>
@@ -97,7 +97,7 @@ export default function ContactPage() {
       </section>
       <section className="contact-location" aria-labelledby="contact-location-title"><div className="site-chrome-shell contact-location-grid">
         <img src="/contact/riva-clinic.jpg" alt="Riva Skin, Hair and Aesthetics clinic interior" loading="lazy" width="900" height="900" />
-        <div><p className="riva-eyebrow">COME SAY HELLO</p><h2 id="contact-location-title">Visit us in Hennur.</h2><address>Second Floor, #18, next to Hennur Gate<br />Hennur Main Road, Lakshmi Ramaiah Layout<br />HBR Layout 4th Block, Hennur Gardens<br />Bengaluru, Karnataka 560043</address><dl><dt>Monday–Thursday</dt><dd>11:00 AM–7:30 PM</dd><dt>Friday–Saturday</dt><dd>11:00 AM–8:00 PM</dd><dt>Sunday</dt><dd>Closed</dd></dl><Link href="/visit" className="riva-button riva-button-primary">View map and directions</Link></div>
+        <div><h2 id="contact-location-title">Visit the clinic.</h2><address>Second Floor, #18, next to Hennur Gate<br />Hennur Main Road, Lakshmi Ramaiah Layout<br />HBR Layout 4th Block, Hennur Gardens<br />Bengaluru, Karnataka 560043</address><dl><dt>Monday–Thursday</dt><dd>11:00 AM–7:30 PM</dd><dt>Friday–Saturday</dt><dd>11:00 AM–8:00 PM</dd><dt>Sunday</dt><dd>Closed</dd></dl><Link href="/visit" className="riva-button riva-button-primary">View map and directions</Link></div>
       </div></section>
     </main>
     <FloatingWhatsApp topic="an enquiry or appointment at Riva" /><SiteFooter bookingHref={APPOINTMENT_URL} />

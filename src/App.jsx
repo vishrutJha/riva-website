@@ -185,7 +185,7 @@ function HeroVisual() {
 function SectionHeading({ eyebrow, title, body, align = "left" }) {
   return (
     <div className={`section-heading section-heading-${align}`}>
-      <p className="eyebrow">{eyebrow}</p>
+
       <h2>{title}</h2>
       {body ? <p className="section-intro">{body}</p> : null}
     </div>
@@ -323,7 +323,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
                 <ShieldCheck size={16} aria-hidden="true" />
                 <span>US FDA-approved injectable PLLA treatment</span>
               </div>
-              <p className="eyebrow">Collagen biostimulation at Riva</p>
+
               <h1 className="sculptra-title">
                 Sculptra<sup>®</sup>
               </h1>
@@ -416,7 +416,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
         <section className="section filler-intent-section" aria-labelledby="filler-alternative-title">
           <div className="container filler-intent-grid">
             <div>
-              <p className="eyebrow">For patients comparing injectables</p>
+
               <h2 id="filler-alternative-title">Is Sculptra an alternative to facial fillers?</h2>
             </div>
             <div className="filler-intent-copy">
@@ -469,7 +469,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
         <section className="section results-section" id="results">
           <div className="container results-grid">
             <div className="results-panel">
-              <p className="eyebrow">Results & expectations</p>
+
               <h2>A slower reveal is the point.</h2>
               <p>
                 Sculptra is selected when the goal is progressive improvement rather than obvious
@@ -600,7 +600,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
         <section className="section candidate-section" aria-labelledby="candidate-title">
           <div className="container candidate-grid">
             <div>
-              <p className="eyebrow">Clinical fit</p>
+
               <h2 id="candidate-title">The right question is not “Can I get it?”</h2>
               <p className="candidate-emphasis">It is “Is this the right treatment for my anatomy, goals and risk profile?”</p>
             </div>
@@ -666,7 +666,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
         <section className="section source-section" aria-labelledby="sources-title">
           <div className="container source-grid">
             <div>
-              <p className="eyebrow">Evidence & provenance</p>
+
               <h2 id="sources-title">Primary sources used for this guide</h2>
             </div>
             <ol className="source-list">
@@ -686,7 +686,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
         <section className="section consultation-section" id="consultation">
           <div className="container consultation-grid">
             <div className="consultation-copy">
-              <p className="eyebrow">Consultation at Riva</p>
+
               <h2>Build the plan before choosing the treatment.</h2>
               <p>
                 Request an assessment to discuss facial anatomy, goals, alternatives, expected

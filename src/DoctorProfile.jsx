@@ -157,7 +157,7 @@ export default function DoctorProfile({ pageUrl }) {
         <section className="doctor-hero">
           <div className="site-chrome-shell doctor-hero-grid">
             <div className="doctor-hero-copy">
-              <p className="doctor-kicker">Dermatologist in Hennur, Bangalore</p>
+
               <h1>Dr Priyanka K</h1>
               <p className="doctor-credentials">MBBS · MD DVL · DNB Dermatology · MRCP SCE Dermatology</p>
               <p className="doctor-intro">

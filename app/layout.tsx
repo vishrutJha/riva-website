@@ -3,6 +3,7 @@ import Script from "next/script";
 import { primaryPageMetadata } from "../src/pageMetadata.js";
 import "../src/styles.css";
 import "../src/clinic.css";
+import "../src/refinements.css";
 
 const origin = "https://skintreatments.rivaskinclinic.com";
 
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en-IN">
       <head>
         <link rel="describedby" href="/llms.txt" />
+        <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link
           rel="preload"
           as="image"
