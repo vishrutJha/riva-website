@@ -242,12 +242,13 @@ export default function ClinicHome({ pageUrl }) {
             <div className="clinic-hero-copy">
 
               <h1>
-                <span className="clinic-hero-opening">Evidence-led</span> care for
-                <span>skin, hair and aesthetics.</span>
+                Skin, hair &amp; aesthetic care.
+                <span>Personalised to you.</span>
               </h1>
               <p className="clinic-hero-intro">
-                Clinical diagnosis and personalised treatment planning by Dr Priyanka K — bringing
-                medical dermatology, procedural care and aesthetic judgement into one considered plan.
+                Dermatologist-led care for acne, pigmentation, hair fall, scars and skin ageing.
+                Dr Priyanka K helps you understand your options and choose a plan that fits
+                your concerns and routine.
               </p>
               <div className="clinic-actions">
                 <a className="clinic-button clinic-button-gold riva-button riva-button-primary" href={bookingUrl} target="_blank" rel="noreferrer">
@@ -338,26 +339,29 @@ export default function ClinicHome({ pageUrl }) {
           </div>
         </section>
 
-        <section className="clinic-feature" aria-labelledby="feature-title">
+        <section className="clinic-feature clinic-consultation" aria-labelledby="feature-title">
           <div className="clinic-shell clinic-feature-grid">
-            <div className="clinic-feature-image">
-              <img
-                src="/riva-skin.webp"
-                alt="Skin treatment consultation at Riva Clinic"
-                width="980"
-                height="612"
-                loading="lazy"
-                sizes="(max-width: 580px) 100vw, (max-width: 820px) 700px, 50vw"
-              />
+            <div className="clinic-consultation-intro">
+              <h2 id="feature-title">A clear plan, from your first visit.</h2>
+              <p>Understand your options before deciding on a treatment.</p>
             </div>
             <div className="clinic-feature-copy">
-              <h2 id="feature-title">Considering Sculptra instead of immediate filler?</h2>
-              <p>
-                Read Riva’s evidence-led guide to gradual collagen stimulation, facial volume,
-                expected timelines and vascular-occlusion risk.
-              </p>
-              <a className="clinic-button clinic-button-dark riva-button riva-button-secondary" href="/treatments/sculptra">
-                Read the Sculptra guide <Arrow />
+              <dl className="clinic-consultation-steps">
+                <div>
+                  <dt>Understand your concern</dt>
+                  <dd>Discuss your symptoms, history, current routine and what you want to change.</dd>
+                </div>
+                <div>
+                  <dt>Discuss your options</dt>
+                  <dd>Review suitable medical or procedural care, expected benefits, limitations and risks.</dd>
+                </div>
+                <div>
+                  <dt>Plan around your routine</dt>
+                  <dd>Ask about sessions, recovery time, aftercare and costs before you commit.</dd>
+                </div>
+              </dl>
+              <a className="clinic-button clinic-button-dark riva-button riva-button-secondary" href={bookingUrl} target="_blank" rel="noreferrer">
+                Book a consultation
               </a>
             </div>
           </div>

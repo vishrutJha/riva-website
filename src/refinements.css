@@ -168,3 +168,18 @@ body { font-family: var(--riva-font); -webkit-font-smoothing: antialiased; }
 @media(max-width:680px) {
   .clinic-treatment-card::after { width: 120px; height: 120px; top: 8px; right: -10px; opacity: .075; }
 }
+
+/* Consultation guidance replaces the single-procedure homepage feature. */
+.clinic-consultation-steps { margin: 24px 0 28px; }
+.clinic-consultation-steps > div { padding: 16px 0; border-top: 1px solid var(--riva-border, #d5d9db); }
+.clinic-consultation-steps dt { color: #203247; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.clinic-consultation-steps dd { margin: 6px 0 0; color: #566272; font-size: 1rem; line-height: 1.65; }
+.clinic-home .clinic-consultation .clinic-feature-grid { width: calc(100% - 40px); max-width: 1224px; min-height: 0; margin-inline: auto; align-items: start; gap: 64px; padding-block: 64px; }
+.clinic-consultation-intro { padding-top: 16px; }
+.clinic-consultation-intro p { color: #566272; font-size: 1.0625rem; line-height: 1.7; max-width: 34ch; }
+.clinic-home .clinic-consultation .clinic-feature-copy { padding: 0; }
+.clinic-consultation-steps { margin-top: 0; }
+@media (max-width: 680px) {
+  .clinic-home .clinic-consultation .clinic-feature-grid { gap: 28px; padding-block: 40px; }
+  .clinic-consultation-intro { padding-top: 0; }
+}

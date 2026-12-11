@@ -67,11 +67,9 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
           <span />
         </button>
         <nav id="riva-main-navigation" className={menuOpen ? "site-chrome-nav is-open" : "site-chrome-nav"} aria-label="Main navigation">
-          <Link href="/treatments" onClick={closeMenu}>All treatments</Link>
-          <Link className="site-chrome-feature" href="/treatments/laser-hair-reduction" onClick={closeMenu}>Laser Hair Reduction</Link>
-          <Link className="site-chrome-feature" href="/treatments/sculptra" onClick={closeMenu}>Sculptra</Link>
+          <Link href="/treatments" onClick={closeMenu}>Treatments</Link>
           <Link href="/dermatologist-in-bangalore" onClick={closeMenu}>Dr Priyanka</Link>
-          <Link href="/contact" onClick={closeMenu}>Contact</Link>
+          <Link href="/contact" onClick={closeMenu}>Contact & visit</Link>
           <a className="site-chrome-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer" onClick={closeMenu}>
             Book appointment
           </a>
