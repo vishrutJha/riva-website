@@ -4,6 +4,7 @@ import { primaryPageMetadata } from "../src/pageMetadata.js";
 import "../src/styles.css";
 import "../src/clinic.css";
 import "../src/refinements.css";
+import "../src/practiceInfographics.css";
 
 const origin = "https://skintreatments.rivaskinclinic.com";
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { localAreaSchema } from "./localAreas.js";
 import ReviewFeed from "./ReviewFeed.jsx";
+import PracticeInfographic from "./PracticeInfographic.jsx";
 import { RivaMark } from "./Brand.jsx";
 import { FollicleVisual } from "./LaserHairReduction.jsx";
 import { FloatingWhatsApp, APPOINTMENT_URL, DIRECTIONS_URL, ConsultIcon, SiteFooter, SiteHeader, WHATSAPP_URL } from "./SiteChrome.jsx";
@@ -319,6 +320,7 @@ export default function ClinicHome({ pageUrl }) {
             <div className="clinic-treatment-grid">
               {treatmentGroups.map((group) => (
                 <article className={`clinic-treatment-card ${group.tone}`} key={group.title}>
+                  <PracticeInfographic type={group.tone} />
                   <h3>{group.title}</h3>
                   <p>{group.text}</p>
                   <ul aria-label={`${group.title} examples`}>

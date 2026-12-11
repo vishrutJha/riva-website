@@ -1,0 +1,37 @@
+/* Lightweight SVG scenes share the card palette; only in-view scenes animate. */
+.practice-infographic {
+  --graphic-ink: #314f68;
+  --graphic-accent: #b88128;
+  margin: 0 0 24px;
+  padding: 12px 0 14px;
+  border-bottom: 1px solid var(--riva-border);
+}
+.practice-infographic-hair { --graphic-ink: #345d4f; --graphic-accent: #68977e; }
+.practice-infographic-laser { --graphic-ink: #53476d; --graphic-accent: #aa8134; }
+.practice-infographic-aesthetic { --graphic-ink: #6f5537; --graphic-accent: #ad8348; }
+.practice-infographic svg { display: block; width: 100%; height: 184px; overflow: visible; }
+.practice-infographic figcaption { color: var(--graphic-ink); font-size: .875rem; font-weight: 550; line-height: 1.5; text-align: center; margin-top: 4px; }
+.practice-guide-line { fill: none; stroke: var(--graphic-ink); stroke-width: 1; opacity: .35; stroke-linecap: round; }
+.clinic-treatment-card:has(.practice-infographic)::after { display: none; }
+.practice-magnifier { animation: practice-inspect 7s cubic-bezier(.22,.61,.36,1) infinite; }
+.practice-follicle-ring { transform-box: fill-box; transform-origin: center; animation: practice-follicle 5s ease-in-out infinite; }
+.practice-energy { animation: practice-energy-travel 3s linear infinite; }
+.practice-target-ring { transform-box: fill-box; transform-origin: center; animation: practice-focus 5s ease-in-out infinite; }
+.practice-contour { animation: practice-contour-trace 7s ease-in-out infinite; }
+.practice-contour-point { transform-box: fill-box; transform-origin: center; animation: practice-mark 6s ease-in-out infinite; }
+.practice-contour-point.point-1 { animation-delay: .8s; }.practice-contour-point.point-2 { animation-delay: 1.6s; }
+.practice-infographic :is(.practice-magnifier,.practice-follicle-ring,.practice-energy,.practice-target-ring,.practice-contour,.practice-contour-point) { animation-play-state: paused; }
+.practice-infographic.is-in-view :is(.practice-magnifier,.practice-follicle-ring,.practice-energy,.practice-target-ring,.practice-contour,.practice-contour-point) { animation-play-state: running; }
+@keyframes practice-inspect { 0%,100% { transform: translateX(-24px); } 48%,62% { transform: translateX(24px); } }
+@keyframes practice-follicle { 0%,100% { transform: scale(.88); opacity: .35; } 50% { transform: scale(1.15); opacity: .8; } }
+@keyframes practice-energy-travel { to { stroke-dashoffset: -72; } }
+@keyframes practice-focus { 0%,100% { transform: scale(.9); opacity: .4; } 50% { transform: scale(1.12); opacity: .85; } }
+@keyframes practice-contour-trace { 0%,100% { stroke-dashoffset: 0; opacity: .55; } 50% { stroke-dashoffset: 30; opacity: 1; } }
+@keyframes practice-mark { 0%,100% { transform: scale(.85); opacity: .3; } 45% { transform: scale(1.2); opacity: .9; } }
+@media(max-width:680px) {
+  .practice-infographic { margin-bottom: 20px; padding-top: 0; }
+  .practice-infographic svg { height: 152px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .practice-infographic * { animation: none !important; }
+}
