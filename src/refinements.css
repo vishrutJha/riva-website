@@ -119,3 +119,24 @@ body { font-family: var(--riva-font); -webkit-font-smoothing: antialiased; }
   .clinic-review-card { padding: 22px; }
 }
 .clinic-home .clinic-hero h1 .clinic-hero-opening { display: inline; color: inherit; font-weight: inherit; white-space: nowrap; }
+
+/* Mobile treatment categories: separate cards, regular link rows and no inherited grid seams. */
+@media (max-width:680px) {
+  .clinic-home .clinic-treatments { background: var(--riva-ivory); }
+  .clinic-treatments .clinic-section-head { display: block; margin-bottom: 24px; }
+  .clinic-treatments .clinic-section-head h2 { margin-bottom: 16px; }
+  .clinic-treatments .clinic-section-head > p { margin: 0; }
+  .clinic-treatments .clinic-concern-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 24px; }
+  .clinic-treatments .clinic-concern-links a { justify-content: center; min-width: 0; padding: 10px; }
+  .clinic-treatments .clinic-concern-links a:last-child { grid-column: 1 / -1; }
+  .clinic-home .clinic-treatment-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; margin-top: 0; border: 0; }
+  .clinic-home .clinic-treatment-grid .clinic-treatment-card { min-width: 0; min-height: 0; margin: 0; padding: 24px 20px; border: 1px solid var(--riva-border); border-radius: 16px; background: #fff; box-shadow: none; transform: none; }
+  .clinic-treatment-grid .clinic-treatment-card h3 { margin: 0 0 12px; font-size: 1.3rem; line-height: 1.35; }
+  .clinic-treatment-grid .clinic-treatment-card > p { min-height: 0; margin: 0; font-size: 1rem; line-height: 1.7; }
+  .clinic-treatment-grid .clinic-treatment-card ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 20px 0; }
+  .clinic-treatment-grid .clinic-treatment-card li { min-width: 0; }
+  .clinic-treatment-grid .clinic-treatment-card li a { display: flex; justify-content: center; width: 100%; min-height: 44px; padding: 8px; border-radius: 10px; font-size: .875rem; font-weight: 500; text-align: center; line-height: 1.4; overflow-wrap: anywhere; }
+  .clinic-treatment-grid .clinic-treatment-card > a { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; min-height: 48px; padding-top: 16px; border-top: 1px solid var(--riva-border); font-size: .9375rem; font-weight: 600; line-height: 1.5; }
+  .clinic-treatment-grid .clinic-treatment-card > a svg { flex: 0 0 16px; }
+  .clinic-treatments .clinic-all-treatments-link { margin-top: 24px; }
+}
