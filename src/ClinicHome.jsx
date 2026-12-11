@@ -302,10 +302,10 @@ export default function ClinicHome({ pageUrl }) {
           <div className="clinic-shell">
             <div className="clinic-section-head">
               <div>
-                <h2 id="treatments-title">Four practices. One clinical point of view.</h2>
+                <h2 id="treatments-title">Explore treatments at Riva.</h2>
               </div>
               <p>
-                Explore the treatment category that matches your concern. Suitability and procedure
+                Choose a concern below, or browse our treatment categories. Suitability and procedure
                 selection are confirmed during consultation.
               </p>
             </div>
