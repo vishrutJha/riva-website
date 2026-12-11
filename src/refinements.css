@@ -140,3 +140,31 @@ body { font-family: var(--riva-font); -webkit-font-smoothing: antialiased; }
   .clinic-treatment-grid .clinic-treatment-card > a svg { flex: 0 0 16px; }
   .clinic-treatments .clinic-all-treatments-link { margin-top: 24px; }
 }
+
+/* Quiet contextual backgrounds for the four practice cards. */
+.clinic-treatment-card.clinical { --practice-tint: #eef3f7; --practice-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%20stroke%3D%22%2338536d%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2045c18-16%2030%2016%2048%200s30%2016%2048%200M16%2065c18-16%2030%2016%2048%200s30%2016%2048%200M16%2085c18-16%2030%2016%2048%200s30%2016%2048%200%22%2F%3E%3Cpath%20d%3D%22M88%2014v20M78%2024h20%22%2F%3E%3C%2Fsvg%3E"); }
+.clinic-treatment-card.hair { --practice-tint: #eef5ef; --practice-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%20stroke%3D%22%23426858%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M30%20104c-8-28%2010-50%2032-57%2023-7%2028-25%2026-35M52%20105c-6-19%201-34%2017-44%2019-12%2034-26%2032-49M74%20108c-2-19%205-25%2017-34%22%2F%3E%3Cpath%20d%3D%22M30%20104c6%2016%2023%2016%2022%201M74%20108c9%2013%2025%203%2017-10%22%2F%3E%3C%2Fsvg%3E"); }
+.clinic-treatment-card.laser { --practice-tint: #f2eff7; --practice-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%20stroke%3D%22%23685c81%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2227%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22M64%208v18M64%20102v18M8%2064h18M102%2064h18M24%2024l13%2013M91%2091l13%2013M24%20104l13-13M91%2037l13-13%22%2F%3E%3C%2Fsvg%3E"); }
+.clinic-treatment-card.aesthetic { --practice-tint: #faf3e7; --practice-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20fill%3D%22none%22%20stroke%3D%22%239b7337%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M71%2015c-27%200-43%2019-43%2043%200%2015%207%2029%2021%2038v18M71%2015c18%206%2028%2021%2026%2037l12%2018-15%206c-2%2021-10%2030-28%2027%22%2F%3E%3Cpath%20d%3D%22M68%2054c6-4%2012-4%2018%200M78%2084h14%22%2F%3E%3C%2Fsvg%3E"); }
+.clinic-home .clinic-treatment-grid .clinic-treatment-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--practice-tint, #f2f5f8);
+}
+.clinic-treatment-card::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: -12px;
+  width: 154px;
+  height: 154px;
+  z-index: -1;
+  background: var(--practice-art) center / contain no-repeat;
+  opacity: .09;
+  pointer-events: none;
+}
+.clinic-treatment-card li a { background-color: rgba(255,255,255,.6); }
+@media(max-width:680px) {
+  .clinic-treatment-card::after { width: 120px; height: 120px; top: 8px; right: -10px; opacity: .075; }
+}
