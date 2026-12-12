@@ -47,7 +47,7 @@ The build performs bounded Vinext compilation and validates the Worker entry poi
 
 ## SEO, social sharing and agent discovery
 
-Page titles, descriptions, canonical URLs, Open Graph and Twitter cards are defined in `src/pageMetadata.js` and treatment-specific metadata modules. The primary social card is `public/og-riva-clinic.jpg` at 1200 × 630 pixels, featuring the Riva mark and skin imagery. Use a new asset filename when replacing it to avoid stale preview caches.
+Page titles, descriptions, canonical URLs, Open Graph and Twitter cards are defined in `src/pageMetadata.js` and treatment-specific metadata modules. The primary social card is `public/og-riva-clinic-consultation.jpg` at 1200 × 630 pixels, featuring the Riva mark and skin imagery. Use a new asset filename when replacing it to avoid stale preview caches.
 
 The landing page emits linked MedicalClinic/LocalBusiness, Physician, WebPage, WebSite and OfferCatalog entities. Treatment pages add relevant medical, FAQ and breadcrumb information. Keep structured data consistent with visible content; the selected reviews do not imply an aggregate clinic rating.
 
