@@ -2,7 +2,7 @@ import { localAreaKeywords } from './localAreas.js';
 export const SITE_ORIGIN = 'https://skintreatments.rivaskinclinic.com';
 export const SITE_NAME = 'Riva Skin, Hair and Aesthetics';
 
-export function createPageMetadata({title, description, path, type = 'website', image = '/og-riva-treatments.png', imageAlt = 'Riva Skin, Hair and Aesthetics, Hennur, Bengaluru', keywords = []}) {
+export function createPageMetadata({title, description, path, type = 'website', image = '/og-riva-clinic.jpg', imageAlt = 'Riva Skin, Hair and Aesthetics — gold Riva branding with natural skin detail', keywords = []}) {
   return {
     title, description,
     alternates:{canonical:path},
@@ -17,7 +17,7 @@ export function createPageMetadata({title, description, path, type = 'website', 
 export const primaryPageMetadata = {
   home: createPageMetadata({
     title:'Riva Skin, Hair & Aesthetics | Dr Priyanka | Hennur, Bangalore',
-    description:'Consult Dr Priyanka at Riva Skin, Hair and Aesthetics in Hennur, Bangalore for skin, hair, laser and anti-ageing care. Call +91 72592 18282.',
+    description:'Riva Skin, Hair and Aesthetic Clinic in Hennur, Bangalore. Consult Dr Priyanka K for acne, pigmentation, hair fall, laser and personalised aesthetic care.',
     path:'/',
     keywords:['Riva Skin Hair and Aesthetics','Dr Priyanka Karagaiah','skin clinic Hennur Bangalore','dermatologist Hennur','hair clinic Bengaluru','skin rejuvenation','laser hair reduction','aesthetic dermatology',...localAreaKeywords('dermatologist'),...localAreaKeywords('skin and hair clinic')],
   }),

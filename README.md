@@ -1,61 +1,69 @@
-# Sculptra treatment page
+# Riva Skin, Hair and Aesthetic Clinic
 
-Production-focused React site built with Vinext's Vite runtime for Riva Skin & Hair Aesthetic Clinic.
+Primary clinic landing page and treatment-information website for Riva Skin, Hair and Aesthetic Clinic, led by Dr Priyanka K in Hennur, Bengaluru. Built with React, Vinext and Vite, and published through ChatGPT Sites as a Cloudflare Worker.
 
-## Run locally
+Production: https://skintreatments.rivaskinclinic.com
+
+## Site contents
+
+- Clinic overview, dermatologist profile and consultation process.
+- Responsive featured-treatment carousel with anonymous skin-detail imagery and Riva branding.
+- Forty-eight treatment guides across clinical dermatology, hair and scalp, lasers and devices, aesthetic dermatology and cosmetic enhancement.
+- Selected Google reviews supplied by the clinic, with original links and expandable text. The selection is static and does not automatically fetch new reviews.
+- Appointment links, phone, WhatsApp, Instagram, email, clinic address, opening hours and directions.
+- Contact enquiry form backed by a server-side email endpoint.
+
+The landing page represents the whole clinic. Sculptra is an individual treatment guide within the wider catalogue.
+
+## Local development
 
 ```bash
 npm run install:ci
 npm run dev
 ```
 
-Production checks:
+Use the package-manager and runtime versions declared in `package.json`. The environment wrapper in `scripts/sites-env.sh` supplies the project's build configuration.
+
+## Validation and production build
 
 ```bash
-npm run check
+npm test
 npm run build
 npm run validate:artifact
 ```
 
-## Page architecture
+The build performs bounded Vinext compilation and validates the Worker entry point and hosting manifest. Run `npm run lint` when lint validation is needed.
 
-- Answer-first hero with a clear clinical positioning and consultation CTA
-- Concise definition and FDA-approved indication summary
-- Treatment journey and realistic results timeline
-- Sculptra versus hyaluronic acid filler comparison
-- Prominent contraindications, common effects and serious-risk disclosure
-- Candidate framing and ten intent-led FAQs
-- Primary evidence links and provenance date
-- Consultation form that transfers only minimal details to WhatsApp
+## Content and UI
 
-## SEO and LLM implementation
+- `src/ClinicHome.jsx`: clinic landing page, contact actions and landing JSON-LD.
+- `src/FeaturedTreatments.jsx`: treatment carousel, responsive WebP sources and accessible playback controls.
+- `src/ConsultationChecklist.jsx`: one-time checklist animation with reduced-motion support.
+- `src/ReviewFeed.jsx` and `src/selectedReviews.json`: clinic-supplied review carousel and review selection.
+- `src/treatmentData.js`: treatment catalogue and category routes.
+- `src/treatmentContent/`: patient guides, suitability, limitations, risks, FAQs and references.
+- `src/SiteChrome.jsx`: shared navigation, clinic branding, footer and contact links.
+- `src/clinic.css` and `src/refinements.css`: responsive presentation.
 
-- Primary title, description, canonical, social metadata and robots directives are rendered server-side.
-- Open Graph, Twitter Card, canonical and robots directives are included.
-- `MedicalWebPage`, `MedicalProcedure`, `MedicalClinic`, `FAQPage` and `BreadcrumbList` JSON-LD are emitted as one `@graph`.
-- The content uses semantic headings, answer-first passages, explicit units and named primary sources.
-- `public/llms.txt` provides a compact, source-linked factual summary for compatible agents and crawlers.
-- Host-aware `robots.txt` and `sitemap.xml` routes, a web manifest and a custom 404 page are included.
-- FAQ schema improves machine readability, but Google currently limits FAQ rich-result eligibility and does not guarantee display.
+## SEO, social sharing and agent discovery
 
-## Before attaching a custom production domain
+Page titles, descriptions, canonical URLs, Open Graph and Twitter cards are defined in `src/pageMetadata.js` and treatment-specific metadata modules. The primary social card is `public/og-riva-clinic.jpg` at 1200 × 630 pixels, featuring the Riva mark and skin imagery. Use a new asset filename when replacing it to avoid stale preview caches.
 
-1. If this page is integrated below a subpath, update the canonical path in `app/layout.tsx`, the breadcrumb URLs and the sitemap route.
-2. Update organisation data with the clinic's verified postal address, opening hours and same-as profile URLs; do not add unverified local-business data.
-3. Replace the generated social card only if approved brand imagery is available. Keep it at 1200 × 630 pixels.
-4. Add the page to the site's global navigation, HTML sitemap and relevant treatment-category pages.
+The landing page emits linked MedicalClinic/LocalBusiness, Physician, WebPage, WebSite and OfferCatalog entities. Treatment pages add relevant medical, FAQ and breadcrumb information. Keep structured data consistent with visible content; the selected reviews do not imply an aggregate clinic rating.
 
-## Lead and analytics integration
+- `app/robots.ts`: crawler rules and sitemap location.
+- `src/sitemapData.js`: canonical URL inventory and substantive update dates.
+- `app/llms.txt/route.ts`: source-linked clinic and treatment index.
+- `src/treatmentAliases.js`: permanent redirects from location and keyword aliases.
 
-- The current form opens WhatsApp with name, phone and a non-sensitive treatment goal. It intentionally avoids collecting medical details.
-- For a CRM integration, post the form to a first-party endpoint, validate and rate-limit server-side, retain consent evidence, and avoid sending health data to generic analytics.
-- Recommended events: `sculptra_cta_view`, `sculptra_cta_click`, `sculptra_whatsapp_open`, `sculptra_phone_click`, `sculptra_faq_expand` and `sculptra_source_click`.
-- Load analytics and advertising tags through consent management where applicable. Do not send selected concerns, phone numbers or free-text medical data as event properties.
+The site serves one Hennur clinic. References to HBR Layout, Kalyan Nagar and Thanisandra describe nearby service areas, not additional branches. Technical accessibility and structured content support discovery without guaranteeing indexing, rankings or AI citations.
 
-## Medical content governance
+## Enquiries and deployment
 
-- Source treatment claims from the current local label and the market where the clinic operates.
-- Keep "US FDA approved" separate from claims about Indian approval, availability or clinical indication.
-- Re-check official labeling, contraindications and safety text at least every six months and whenever the manufacturer changes its Instructions for Use.
-- Add a named clinician reviewer and valid review date only after an actual documented medical review.
-- Do not add price, "best clinic", guaranteed-result, pain-free or no-downtime claims without verifiable support.
+Keep email-provider credentials in server-side runtime secrets. The enquiry endpoint validates input and applies request limits; do not commit credentials or patient data. Review the `server/` and `worker/` implementations before changing mail delivery.
+
+The tracked `.openai/hosting.json` binds this source to its existing Sites project. Production is a Worker build at `dist/server/index.js`; generated build output and local runtime state stay outside source control. Preserve the project ID and runtime configuration when deploying updates.
+
+## Medical content maintenance
+
+Update treatment claims from appropriate primary sources and local device or product information. Discuss suitability, expected response, limitations and risks without guaranteed outcomes. Add a named clinical reviewer or review date only after an actual documented review. Maintain accurate clinic contact details, hours, service availability and canonical URLs across the visible pages and structured data.

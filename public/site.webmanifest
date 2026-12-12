@@ -1,6 +1,6 @@
 {
-  "name": "Sculptra at Riva Clinic",
-  "short_name": "Riva Sculptra",
+  "name": "Riva Skin, Hair and Aesthetic Clinic",
+  "short_name": "Riva Clinic",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3efe6",
@@ -12,5 +12,6 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "description": "Dermatologist-led skin, hair, laser and aesthetic care with Dr Priyanka K in Hennur, Bengaluru."
 }
