@@ -7,3 +7,7 @@ dist/
 .DS_Store
 *.log
 next-env.d.ts
+
+# Account-local direct Cloudflare deployment settings and secrets
+wrangler.direct.jsonc
+.dev.vars*

@@ -64,6 +64,91 @@ Keep email-provider credentials in server-side runtime secrets. The enquiry endp
 
 The tracked `.openai/hosting.json` binds this source to its existing Sites project. Production is a Worker build at `dist/server/index.js`; generated build output and local runtime state stay outside source control. Preserve the project ID and runtime configuration when deploying updates.
 
+## Deploy directly to your Cloudflare account
+
+This is a **Cloudflare Workers** application with server rendering and API routes. Do not deploy only `dist/client` to Pages: that omits the contact endpoint and server-rendered routes. These steps use this repository's pinned Vinext and Wrangler versions; no framework migration or dependency upgrade is required.
+
+### 1. Clone and install
+
+Use Node.js 22.13 or newer and the pnpm version declared in `package.json`. The build scripts require Bash and GNU `timeout`; on Windows use WSL, and on macOS install GNU coreutils and expose its `timeout` command on PATH.
+
+```bash
+git clone https://github.com/vishrutJha/riva-website.git
+cd riva-website
+corepack enable
+pnpm install --frozen-lockfile
+```
+
+### 2. Sign in and prepare the deployment config
+
+Run Wrangler directly from your normal shell, rather than through `scripts/sites-env.sh`, which uses a separate local HOME directory for builds.
+
+```bash
+pnpm exec wrangler login
+pnpm exec wrangler whoami
+cp wrangler.direct.example.jsonc wrangler.direct.jsonc
+```
+
+Edit the ignored `wrangler.direct.jsonc`:
+
+- Choose a unique Worker `name`, such as `riva-clinic`.
+- Add your Cloudflare `account_id` if your login has multiple accounts.
+- Keep `main`, `assets.directory`, the `ASSETS` binding, module rules and `no_bundle` as supplied. They target the existing compiled output.
+- Keep the compatibility date aligned with the generated `dist/server/wrangler.json` when upgrading dependencies.
+
+The example needs no D1, R2 or KV resources for the current application. The current pages serve prepared image files directly. If future code uses the `/_vinext/image` optimizer, add an Images binding named `IMAGES` and enable the corresponding Cloudflare service before using that endpoint.
+
+Keep `.openai/hosting.json` intact for continued Sites editing. The direct Wrangler config is separate and does not deploy to the Sites-managed account.
+
+### 3. Build and check the upload
+
+```bash
+pnpm test
+pnpm run build
+pnpm exec wrangler deploy --config wrangler.direct.jsonc --dry-run
+```
+
+The build creates `dist/server/index.js`, its supporting JavaScript modules and `dist/client` assets. Rebuild before each production deploy. The dry run validates the upload without creating or updating a Worker.
+
+### 4. Deploy the Worker and configure email
+
+```bash
+pnpm exec wrangler deploy --config wrangler.direct.jsonc
+pnpm exec wrangler secret put RESEND_API_KEY --config wrangler.direct.jsonc
+pnpm exec wrangler secret put RESEND_FROM --config wrangler.direct.jsonc
+```
+
+Enter the Resend API key and verified sender at the prompts; do not add them to Git or frontend environment variables. Use a sender on the domain verified in Resend. The receiving inbox remains `info@riva.skin`. Configure **both** values before accepting enquiries. GitHub Actions secrets and Sites runtime secrets are not copied into your Cloudflare account automatically. Read `server/README.md` for provider behavior and delivery checks.
+
+Use the returned `workers.dev` URL to check the deployment before moving a domain. Canonical metadata still points to the production domain by design. Do not submit real patient data during testing.
+
+### 5. Attach the production domain
+
+In Cloudflare, open **Workers & Pages → your Worker → Settings → Domains & Routes → Add → Custom Domain**. The domain must be in an active zone you control. Check the existing Sites domain binding and DNS records before cutover; an existing CNAME can prevent attaching a Custom Domain.
+
+To manage the binding in config instead, add this to `wrangler.direct.jsonc` only when ready to cut over:
+
+```json
+"routes": [
+  { "pattern": "skintreatments.rivaskinclinic.com", "custom_domain": true }
+]
+```
+
+Then rerun the deploy command. Preserve the existing hostname to keep treatment URLs, canonicals and shared links stable. If you intentionally choose another hostname, update hard-coded origins in the metadata, schema, sitemap, LLM index, redirects and enquiry code before publishing it as production.
+
+### 6. Verify and maintain
+
+- Check the homepage, a treatment guide, `/contact`, `/robots.txt`, `/sitemap.xml`, `/llms.txt` and the Open Graph image.
+- Check an existing location alias redirects to its canonical treatment page.
+- Confirm phone, WhatsApp, Instagram, email and booking links work.
+- Submit a clearly labelled test enquiry and confirm delivery to `info@riva.skin` and the reply-to address. Provider acceptance alone does not prove receipt.
+- Inspect runtime errors with `pnpm exec wrangler tail --config wrangler.direct.jsonc`. Do not log enquiry contents or secrets.
+- For rollback, use Cloudflare's deployment history or check out the previous source commit, rebuild and redeploy.
+
+For GitHub-connected Workers Builds, use repository root `/`, build command `pnpm install --frozen-lockfile && pnpm run build`, and deploy command `pnpm exec wrangler deploy --config wrangler.direct.jsonc`. Because the account config is ignored, create it from the example in the build command and supply the chosen Worker name/account settings through your CI setup, or commit a reviewed, non-secret production config. Keep mail secrets on the Worker and deployment credentials in CI secrets. Enable automatic deployment only after the manual deployment and domain checks pass.
+
+Official references: [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/), [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/), [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+
 ## Medical content maintenance
 
 Update treatment claims from appropriate primary sources and local device or product information. Discuss suitability, expected response, limitations and risks without guaranteed outcomes. Add a named clinical reviewer or review date only after an actual documented review. Maintain accurate clinic contact details, hours, service availability and canonical URLs across the visible pages and structured data.
