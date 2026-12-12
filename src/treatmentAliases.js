@@ -3,6 +3,12 @@ import { getAllTreatments } from './treatmentData.js';
 export const searchLocations = ['bangalore', 'bengaluru', 'hennur', 'hennur-road', 'kalyan-nagar', 'hbr-layout', 'kammanahalli', 'thanisandra', 'thanisandra-main-road', 'thannisandra'];
 // These are alternate entry URLs, not additional clinics or duplicate location pages.
 export const keywordAliases = {
+  "tattoo-removal":"laser-tattoo-removal",
+  "q-switch-tattoo-removal":"laser-tattoo-removal",
+  "co2-laser":"fractional-co2-laser-resurfacing",
+  "hydra-facial":"hydrofacial",
+  "hydrafacial":"hydrofacial",
+  "hydrodermabrasion":"hydrofacial",
   'pimple-treatment': 'acne-treatment',
   'pimples-treatment': 'acne-treatment',
   'acne-scar-removal': 'acne-scar-treatment',

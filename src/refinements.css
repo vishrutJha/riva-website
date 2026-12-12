@@ -183,3 +183,20 @@ body { font-family: var(--riva-font); -webkit-font-smoothing: antialiased; }
   .clinic-home .clinic-consultation .clinic-feature-grid { gap: 28px; padding-block: 40px; }
   .clinic-consultation-intro { padding-top: 0; }
 }
+
+/* Text stays readable throughout the single-pass consultation animation. */
+.consultation-checklist { list-style:none; margin:0 0 28px; padding:0; }
+.consultation-checklist li { display:grid; grid-template-columns:38px minmax(0,1fr); gap:18px; align-items:start; padding:22px 0; border-bottom:1px solid #d5dce2; }
+.consultation-checklist li:first-child { padding-top:4px; }
+.consultation-checklist h3 { margin:0 0 8px; color:#203247; font:600 1.125rem/1.4 var(--riva-font); letter-spacing:-.015em; }
+.consultation-checklist p { margin:0; color:#566272; font-size:1rem; line-height:1.7; }
+.consultation-check { display:block; width:34px; height:34px; margin-top:1px; color:#8c6928; }
+.consultation-check svg { display:block; width:100%; height:100%; }
+.consultation-check circle { stroke:#c6cfd4; stroke-width:1.4; fill:#ffffff90; }
+.consultation-check path { stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:24; stroke-dashoffset:24; }
+.consultation-checklist.is-revealed path { animation:consultation-check-draw .65s cubic-bezier(.22,1,.36,1) var(--step-delay) forwards; }
+.consultation-checklist.is-revealed circle { animation:consultation-check-circle .65s ease var(--step-delay) forwards; }
+@keyframes consultation-check-draw { to { stroke-dashoffset:0; } }
+@keyframes consultation-check-circle { to { stroke:#aa8340; fill:#f8f0e1; } }
+@media(prefers-reduced-motion:reduce) { .consultation-checklist path { stroke-dashoffset:0; }.consultation-checklist.is-revealed :is(path,circle) { animation:none; } }
+@media(max-width:580px) { .consultation-checklist li { gap:14px;grid-template-columns:34px minmax(0,1fr);padding:20px 0; } }

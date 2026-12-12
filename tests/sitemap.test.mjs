@@ -16,7 +16,7 @@ test('sitemap includes every concrete public page and dynamic treatment exactly 
   const expected = new Set([...concretePages, ...getAllTreatments().map(t => t.href)]);
   assert.deepEqual(new Set(paths), expected);
   assert.equal(paths.length, expected.size);
-  assert.equal(entries.length, 55);
+  assert.equal(entries.length, 58);
   for (const category of treatmentCategories) assert.ok(paths.includes(`/treatments/${category.slug}`));
 });
 

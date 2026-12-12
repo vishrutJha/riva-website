@@ -1,5 +1,8 @@
 // Page-specific summaries of the patient guides, not promises of treatment results.
 export const treatmentSearchCopy = {
+  "laser-tattoo-removal":["Laser Tattoo Removal","Q-switch tattoo removal: ink and skin suitability, treatment sessions, gradual fading, recovery and possible risks."],
+  "fractional-co2-laser-resurfacing":["Fractional CO2 Laser","CO2 resurfacing for selected scars, texture and fine lines: suitability, healing and risks."],
+  "hydrofacial":["Hydrofacial","Hydrodermabrasion facial for cleansing and temporary hydration: suitability, process and aftercare."],
   'acne-treatment':['Acne Treatment','Acne treatment for blocked pores and inflamed breakouts: diagnosis, topical and medical options, follow-up and scar prevention.'],
   'acne-scar-treatment':['Acne Scar Treatment','Acne scar types and combination care: subcision, CO2 laser, MNRF and microneedling, with session planning and realistic outcomes.'],
   'pigmentation-treatment':['Pigmentation Treatment','Pigmentation care for dark spots and uneven tone: diagnosis, sun protection, topical options and when peels or lasers may help.'],

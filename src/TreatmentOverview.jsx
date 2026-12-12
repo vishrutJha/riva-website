@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import FeaturedTreatments from './FeaturedTreatments.jsx';
 import Link from "next/link";
 import { FloatingWhatsApp, APPOINTMENT_URL, ArrowIcon, ConsultIcon, SiteFooter, SiteHeader, WHATSAPP_URL } from "./SiteChrome.jsx";
 import { treatmentCategories } from "./treatmentData.js";
@@ -94,6 +95,7 @@ export default function TreatmentOverview({ category, pageUrl }) {
           </div>
         </section>
 
+        {!category && <FeaturedTreatments />}
         <section className="treatment-directory-intro"><div className="site-chrome-shell"><p className="treatment-answer">{guide.answer}</p><ol className="treatment-selection-steps">{guide.decisions.map(text=><li key={text}>{text}</li>)}</ol></div></section>
         {!category && (
           <nav className="treatment-directory-nav" aria-label="Treatment categories">
@@ -114,17 +116,18 @@ export default function TreatmentOverview({ category, pageUrl }) {
               </div>
               <label className="treatment-search">
                 <span>Search treatments</span>
-                <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try acne, hair fall, laser…" />
+                <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} aria-controls="directory-results" placeholder="Try acne, hair fall, laser…" />
               </label>
             </div>
 
-            <div className="treatment-directory-groups">
+            <p className="treatment-search-status" role="status" aria-live="polite">{normalizedQuery ? `${visibleGroups.reduce((n,g)=>n+g.treatments.length,0)} matching treatments for “${query}”` : `${treatmentCount} treatments`}</p>
+            <div className="treatment-directory-groups" id="directory-results">
               {visibleGroups.map((group) => (
                 <section className="treatment-directory-group" id={group.slug} key={group.slug} aria-labelledby={`${group.slug}-title`}>
-                  <header>
+                  {!normalizedQuery && <header>
                     <div><h2 id={`${group.slug}-title`}>{group.title}</h2>{!category && <Link className="treatment-category-link" href={`/treatments/${group.slug}`}>Browse {group.title.toLowerCase()} guides</Link>}</div>
                     <p>{group.summary}</p>
-                  </header>
+                  </header>}
                   <div className="treatment-directory-grid">
                     {group.treatments.map((item) => (
                       <article className="treatment-directory-item" key={item.label}>

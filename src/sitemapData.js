@@ -6,7 +6,7 @@ export const SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`;
 
 // Dates describe substantive page updates, never the time a crawler requests XML.
 const clinicPages = [
-  ['/', '2026-12-10'],
+  ['/', '2026-12-13'],
   ['/dermatologist-in-bangalore', '2026-11-21'],
   ['/visit', '2026-12-10'],
   ['/contact', '2026-12-10'],

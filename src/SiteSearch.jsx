@@ -19,9 +19,13 @@ export default function SiteSearch({onOpen}) {
   useEffect(()=>{
     if(!open||!mounted)return undefined;
     const element=dialog.current;const oldOverflow=document.body.style.overflow;
-    element.showModal();document.body.style.overflow='hidden';input.current?.focus();
+    element.showModal();document.body.style.overflow='hidden';
+    const viewport=window.visualViewport;
+    const sizeDialog=()=>{element.style.setProperty('--search-viewport-height',`${viewport?.height || window.innerHeight}px`);element.style.setProperty('--search-viewport-top',`${viewport?.offsetTop || 0}px`);};
+    sizeDialog();viewport?.addEventListener('resize',sizeDialog);viewport?.addEventListener('scroll',sizeDialog);
+    input.current?.focus({preventScroll:true});
     if(!index)import('./siteSearchIndex.json').then(module=>setIndex(module.default)).catch(()=>setError(true));
-    return()=>{document.body.style.overflow=oldOverflow;if(element.open)element.close();trigger.current?.focus();};
+    return()=>{viewport?.removeEventListener('resize',sizeDialog);viewport?.removeEventListener('scroll',sizeDialog);document.body.style.overflow=oldOverflow;if(element.open)element.close();trigger.current?.focus();};
   },[open,mounted]);
   const openSearch=()=>{setQuery('');setKind('all');setOpen(true);onOpen?.();};
   return <>

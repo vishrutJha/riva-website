@@ -35,6 +35,6 @@ export function getCategoryMetadata(category) {
     'aesthetic-dermatology': 'Explore Sculptra, fillers, wrinkle relaxers, peels and skin-quality treatments with Dr Priyanka at Riva in Hennur, Bangalore. Compare benefits, recovery and risks.',
     'cosmetic-enhancement': 'Microblading, micropigmentation and BB Glow guides from Riva in Hennur, Bangalore. Explore suitability, pigment choices, healing, evidence and safety.',
   };
-  const description = descriptions[category?.slug] || 'Explore 45 skin, hair, laser and aesthetic treatment guides from Dr Priyanka’s Riva clinic in Hennur, Bangalore: suitability, sessions, recovery and risks.';
+  const description = descriptions[category?.slug] || 'Explore skin, hair, laser and aesthetic treatment guides from Dr Priyanka’s Riva clinic in Hennur, Bangalore: suitability, sessions, recovery and risks.';
   return createPageMetadata({title,description,path:canonical,keywords:[name,...localAreaKeywords(name),`${name} Bangalore`,'Riva Skin Clinic','Dr Priyanka Karagaiah']});
 }

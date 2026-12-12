@@ -8,7 +8,7 @@ import {resolveTreatmentAlias,getTreatmentAliasResponse,searchLocations,keywordA
 const treatments=getAllTreatments();
 
 test('every published treatment has a complete, distinct patient guide',()=>{
-  assert.equal(treatments.length,45);
+  assert.equal(treatments.length,48);
   assert.equal(Object.keys(treatmentContent).length,treatments.length);
   assert.equal(new Set(Object.values(treatmentContent).map(p=>p.summary)).size,treatments.length);
   for(const treatment of treatments){

@@ -23,7 +23,7 @@
     "href": "/dermatologist-in-bangalore",
     "kind": "page",
     "category": "Our dermatologist",
-    "description": "Qualifications, clinical background and research by Riva’s founder and chief dermatologist.",
+    "description": "Qualifications, clinical background and research by Riva\u2019s founder and chief dermatologist.",
     "keywords": [
       "doctor",
       "dermatologist",
@@ -645,7 +645,9 @@
       "Thanisandra",
       "Bengaluru",
       "Bangalore",
-      "Thannisandra"
+      "Thannisandra",
+      "diode",
+      "alexandrite"
     ]
   },
   {
@@ -1060,6 +1062,47 @@
       "Bengaluru",
       "Bangalore",
       "Thannisandra"
+    ]
+  },
+  {
+    "title": "Laser tattoo removal",
+    "href": "/treatments/laser-tattoo-removal",
+    "kind": "treatment",
+    "category": "Lasers & devices",
+    "description": "Q-switched laser tattoo removal aims to fade unwanted ink over a series of treatments. Riva assesses ink colour, tattoo depth, skin tone and the available laser wavelength before proposing a plan. Some colours respond poorly and complete clearance cannot be guaranteed.",
+    "keywords": [
+      "Q switch",
+      "Q-switched",
+      "tattoo fading",
+      "ink removal"
+    ]
+  },
+  {
+    "title": "Fractional CO2 laser resurfacing",
+    "href": "/treatments/fractional-co2-laser-resurfacing",
+    "kind": "treatment",
+    "category": "Lasers & devices",
+    "description": "Fractional CO2 laser resurfacing creates spaced microscopic treatment zones in the skin to support repair and collagen remodelling. It can improve selected acne scars, uneven texture and fine lines. Treatment intensity and recovery are planned around the skin type, scar pattern and tolerance for downtime.",
+    "keywords": [
+      "CO2",
+      "carbon dioxide",
+      "resurfacing",
+      "acne scars",
+      "fine lines"
+    ]
+  },
+  {
+    "title": "Hydrofacial",
+    "href": "/treatments/hydrofacial",
+    "kind": "treatment",
+    "category": "Aesthetic dermatology",
+    "description": "A hydrofacial is a hydrodermabrasion-based facial using fluid-assisted surface cleansing and exfoliation, followed by skin-appropriate hydration. Riva tailors the procedure to congestion, dryness and sensitivity. Cosmetic benefits are generally temporary; this is not a treatment for deep scars or a replacement for acne medicines.",
+    "keywords": [
+      "hydro facial",
+      "hydrafacial",
+      "hydrodermabrasion",
+      "hydration",
+      "cleansing"
     ]
   }
 ]

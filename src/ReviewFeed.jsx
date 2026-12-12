@@ -1,63 +1,23 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { readReviewCache, usableReviewCache, REVIEW_CACHE_KEY, REVIEW_FRESH_MS } from './reviewCache.js';
-
-const GOOGLE_LISTING = "https://www.google.com/maps/place/?q=place_id:ChIJj3TGg_UXrjsRvERj6DYclgg";
-let memoryCache = null;
-let pending = null;
-function loadReviews() {
-  if (!pending) pending = fetch('/api/reviews',{signal:AbortSignal.timeout(8000)})
-    .then(async response => {
-      if (!response.ok) throw new Error('Reviews unavailable');
-      const data = usableReviewCache(await response.json());
-      if (!data) throw new Error('Invalid review data');
-      memoryCache = data;
-      try { window.localStorage.setItem(REVIEW_CACHE_KEY,JSON.stringify(data)); } catch { /* Storage is optional. */ }
-      return data;
-    }).finally(()=>{pending=null;});
-  return pending;
-}
-
-function ReviewText({ text }) {
-  const [expanded,setExpanded] = useState(false);
-  const long = text.length > 240;
-  return <div className="clinic-review-body"><p>{long && !expanded ? `${text.slice(0,240).trimEnd()}…` : text}</p>{long && <button className="clinic-review-expand" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded ? 'Show less' : 'Read full review'}</button>}</div>;
-}
-
-export default function ReviewFeed({ enabled }) {
-  const [data, setData] = useState(null);
-  const [status, setStatus] = useState('waiting');
-  useEffect(() => {
-    let cached = usableReviewCache(memoryCache);
-    try { cached = cached || readReviewCache(window.localStorage); } catch { /* Private browsing may block storage. */ }
-    if (cached) { memoryCache=cached;setData(cached);setStatus('ready'); }
-  }, []);
-  useEffect(() => {
-    if (!enabled) return undefined;
-    let disposed = false;
-    let cached = usableReviewCache(memoryCache);
-    try { cached = cached || readReviewCache(window.localStorage); } catch { /* Storage is optional. */ }
-    if (cached) { setData(cached);setStatus('ready'); }
-    if (cached && Date.now()-cached.fetchedAt < REVIEW_FRESH_MS) return undefined;
-    if (!cached) setStatus('loading');
-    loadReviews().then(value=>{if(!disposed){setData(value);setStatus('ready');}})
-      .catch(()=>{if(!disposed && !cached)setStatus('unavailable');});
-    return () => {disposed=true;};
-  }, [enabled]);
-
-  return <div className={`clinic-review-feed is-${status}`}>
-    {!data && <p className="clinic-reviews-status" role="status">{status==='unavailable' ? 'Reviews are temporarily unavailable. You can view them on Google Maps.' : enabled ? 'Loading patient reviews…' : 'Patient reviews load as you approach this section.'}</p>}
-    {data && <div className="clinic-cached-reviews" aria-label="Google reviews for Riva Skin Clinic">
-      <div className="clinic-reviews-summary"><strong>Google reviews</strong>{data.rating && <span>{data.rating.toFixed(1)} out of 5{data.count ? ` · ${data.count} reviews` : ''}</span>}</div>
-      <div className="clinic-review-cards">{data.reviews.slice(0,6).map((review,index)=><article className="clinic-review-card" key={`${review.id}-${index}`}>
-        <div className="clinic-review-author"><span className="clinic-review-avatar" aria-hidden="true">{review.name.slice(0,1)}</span><div><h3>{review.name}</h3>{review.date && <time dateTime={review.date}>{new Intl.DateTimeFormat('en-GB',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(review.date))}</time>}</div></div>
-        <span className="clinic-review-stars" role="img" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}<span aria-hidden="true">{'☆'.repeat(5-review.rating)}</span></span>
-        {review.text ? <ReviewText text={review.text} /> : <p className="clinic-review-rating-only">Rating only; no written review.</p>}
-        <a href={review.url} target="_blank" rel="noreferrer">Read on Google</a>
-      </article>)}</div>
-      <p className="clinic-reviews-attribution">Google reviews via <a href="https://www.sociablekit.com/" target="_blank" rel="noreferrer">SociableKIT</a>. Cached copies refresh periodically.</p>
-    </div>}
-    <a className="riva-button riva-button-secondary clinic-reviews-source" href={GOOGLE_LISTING} target="_blank" rel="noreferrer">View Riva on Google Maps</a>
-  </div>;
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import reviews from './selectedReviews.json';
+const GOOGLE_LISTING='https://www.google.com/maps/place/?q=place_id:ChIJj3TGg_UXrjsRvERj6DYclgg';
+function GoogleMark(){return <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>}
+function ReviewText({text,name}){const [expanded,setExpanded]=useState(false);return <div className="riva-review-text"><p>{text.length>185&&!expanded?`${text.slice(0,185).trimEnd()}…`:text}</p>{text.length>185&&<button type="button" aria-expanded={expanded} aria-label={`${expanded?'Show less':'Read more'} of ${name}'s review`} onClick={()=>setExpanded(!expanded)}>{expanded?'Show less':'Read more'}</button>}</div>}
+function Chevron({previous}){return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={previous?'m14 6-6 6 6 6':'m10 6 6 6-6 6'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+export default function ReviewFeed(){
+ const track=useRef(null),root=useRef(null),stops=useRef([0]),current=useRef(0);
+ const [active,setActive]=useState(0),[count,setCount]=useState(1),[playing,setPlaying]=useState(true),[paused,setPaused]=useState(false),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false);
+ useEffect(()=>{const el=track.current;const measure=()=>{const first=el.children[0].offsetLeft,max=Math.max(0,el.scrollWidth-el.clientWidth);stops.current=[...new Set(Array.from(el.children,card=>Math.round(Math.min(max,card.offsetLeft-first))))];setCount(stops.current.length);current.current=Math.min(current.current,stops.current.length-1);setActive(current.current)};measure();const resize=new ResizeObserver(measure);resize.observe(el);const observer=new IntersectionObserver(([e])=>setVisible(e.isIntersecting),{threshold:.2});observer.observe(root.current);const media=window.matchMedia('(prefers-reduced-motion: reduce)');const motion=()=>{setReduced(media.matches);if(media.matches)setPlaying(false)};motion();media.addEventListener('change',motion);return()=>{resize.disconnect();observer.disconnect();media.removeEventListener('change',motion)}},[]);
+ const move=i=>{const next=(i+stops.current.length)%stops.current.length;track.current?.scrollTo({left:stops.current[next],behavior:reduced?'instant':'smooth'})};
+ useEffect(()=>{if(!playing||paused||!visible||reduced)return;const timer=setInterval(()=>{if(!document.hidden)move(current.current+1)},5500);return()=>clearInterval(timer)},[playing,paused,visible,reduced]);
+ const manual=i=>{setPlaying(false);move(i)};
+ const onScroll=()=>{let next=0,min=Infinity;stops.current.forEach((left,i)=>{const d=Math.abs(left-track.current.scrollLeft);if(d<min){min=d;next=i}});current.current=next;setActive(next)};
+ return <div ref={root} className="riva-reviews-widget" aria-label="Selected Google reviews" aria-roledescription="carousel" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocusCapture={()=>setPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}}>
+  <div className="riva-reviews-toolbar"><div className="riva-reviews-origin"><GoogleMark/><span>Selected Google reviews</span></div><a className="riva-button riva-button-secondary" href={GOOGLE_LISTING} target="_blank" rel="noopener noreferrer">View all reviews on Google</a></div>
+  <div className="riva-reviews-track" ref={track} onScroll={onScroll} onPointerDown={()=>setPlaying(false)} tabIndex={0} aria-label="Patient review cards" onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();manual(current.current+1)}if(e.key==='ArrowLeft'){e.preventDefault();manual(current.current-1)}}}>
+   {reviews.map((review,i)=>{const initials=review.author.trim().split(/\s+/).map(w=>w[0]).filter((_,j,a)=>j===0||j===a.length-1).join('').toUpperCase();return <article key={review.url} className="riva-review-card" aria-label={`Review ${i+1} of ${reviews.length} by ${review.author}`}><div className="riva-review-top"><div className={`riva-review-avatar tone-${i%5}`} aria-hidden="true">{initials}</div><div className="riva-review-person"><h3>{review.author}</h3><time dateTime={new Date(review.date+' 00:00:00 UTC').toISOString().slice(0,10)}>{review.date}</time></div><GoogleMark/></div><div className="riva-review-stars" role="img" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}</div><ReviewText text={review.text} name={review.author}/><a className="riva-review-source" href={review.url} target="_blank" rel="noopener noreferrer">Read original on Google</a></article>})}
+  </div>
+  <div className="riva-reviews-navigation"><div className="riva-reviews-dots" aria-label="Review carousel positions">{Array.from({length:count},(_,i)=><button key={i} type="button" aria-label={`Show review group ${i+1}`} aria-current={active===i?'true':undefined} onClick={()=>manual(i)}><span/></button>)}</div><div className="riva-reviews-buttons"><span aria-live="off">{active+1} / {count}</span><button type="button" aria-label="Previous reviews" onClick={()=>manual(current.current-1)}><Chevron previous/></button><button type="button" aria-label={playing?'Pause reviews':'Play reviews'} onClick={()=>setPlaying(!playing)}>{playing?'Ⅱ':'▷'}</button><button type="button" aria-label="Next reviews" onClick={()=>manual(current.current+1)}><Chevron/></button></div></div>
+ </div>
 }

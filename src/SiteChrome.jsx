@@ -123,10 +123,10 @@ export function ClinicMap({ className = "" }) {
   );
 }
 
-function InstagramIcon() {
+export function InstagramIcon() {
   return <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>;
 }
-function WhatsAppIcon() {
+export function WhatsAppIcon() {
   return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M20.6 11.7a8.7 8.7 0 0 1-12.9 7.6L3 20.6l1.3-4.5A8.7 8.7 0 1 1 20.6 11.7Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><path d="m8.4 7.1 1.5 2.8-1.1 1.2c.7 1.5 1.8 2.6 3.4 3.3l1.1-1.1 2.8 1.5c-.1 1.5-1.2 2.1-2.4 2-4.1-.7-7.1-3.7-7.5-7.2-.1-1.2.8-2.4 2.2-2.5Z" fill="currentColor"/></svg>;
 }
 

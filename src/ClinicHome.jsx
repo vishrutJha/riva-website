@@ -1,12 +1,14 @@
 "use client";
 
+import {getAllTreatments} from './treatmentData.js';
+import FeaturedTreatments from './FeaturedTreatments.jsx';
 import { useEffect, useRef, useState } from "react";
 import { localAreaSchema } from "./localAreas.js";
 import ReviewFeed from "./ReviewFeed.jsx";
 import PracticeInfographic from "./PracticeInfographic.jsx";
 import { RivaMark } from "./Brand.jsx";
-import { FollicleVisual } from "./LaserHairReduction.jsx";
-import { FloatingWhatsApp, APPOINTMENT_URL, DIRECTIONS_URL, ConsultIcon, SiteFooter, SiteHeader, WHATSAPP_URL } from "./SiteChrome.jsx";
+import ConsultationChecklist from "./ConsultationChecklist.jsx";
+import { InstagramIcon, WhatsAppIcon, FloatingWhatsApp, APPOINTMENT_URL, DIRECTIONS_URL, ConsultIcon, SiteFooter, SiteHeader, WHATSAPP_URL } from "./SiteChrome.jsx";
 
 const phone = "+917259218282";
 const address =
@@ -148,6 +150,13 @@ function HomeSchema({ pageUrl }) {
         name: "Riva Skin, Hair and Aesthetics",
         url: pageUrl,
         telephone: phone,
+        image: new URL('/riva-skin.webp', pageUrl).href,
+        logo: new URL('/favicon.svg', pageUrl).href,
+        sameAs: ['https://www.instagram.com/riva.skin/'],
+        hasMap: DIRECTIONS_URL,
+        geo: { '@type':'GeoCoordinates', latitude:13.031171, longitude:77.6353213 },
+        contactPoint: { '@type':'ContactPoint', telephone:phone, email:'info@riva.skin', contactType:'appointments', url:new URL('/contact',pageUrl).href },
+        hasOfferCatalog: { '@id':`${pageUrl}#treatment-catalogue` },
         email: "info@riva.skin",
         medicalSpecialty: "Dermatology",
         areaServed: localAreaSchema,
@@ -173,18 +182,31 @@ function HomeSchema({ pageUrl }) {
             closes: "20:00",
           },
         ],
-        founder: { "@id": `${pageUrl}#doctor` },
+        founder: { "@id": `${new URL("/dermatologist-in-bangalore",pageUrl).href}#physician` },
       },
       {
         "@type": "Physician",
-        "@id": `${pageUrl}#doctor`,
+        "@id": `${new URL("/dermatologist-in-bangalore",pageUrl).href}#physician`,
         name: "Dr Priyanka K",
+        url: new URL('/dermatologist-in-bangalore',pageUrl).href,
         medicalSpecialty: "Dermatology",
         worksFor: { "@id": `${pageUrl}#clinic` },
         alumniOf: [
           { "@type": "CollegeOrUniversity", name: "Bangalore Medical College and Research Institute" },
           { "@type": "Organization", name: "Royal College of Physicians, United Kingdom" },
         ],
+      },
+      {
+        '@type':'WebPage', '@id':`${pageUrl}#webpage`, url:pageUrl,
+        name:'Riva Skin, Hair and Aesthetics | Hennur, Bangalore',
+        description:'Dermatologist-led skin, hair, laser and aesthetic care with Dr Priyanka K at Riva in Hennur, Bengaluru.',
+        inLanguage:'en-IN', dateModified:'2026-12-13',
+        isPartOf:{'@id':`${pageUrl}#website`}, mainEntity:{'@id':`${pageUrl}#clinic`},
+        about:{'@id':`${pageUrl}#clinic`}, publisher:{'@id':`${pageUrl}#clinic`}
+      },
+      {
+        '@type':'OfferCatalog', '@id':`${pageUrl}#treatment-catalogue`, name:'Skin, hair, laser and aesthetic treatments at Riva',
+        itemListElement:getAllTreatments().map(t=>({'@type':'Offer',itemOffered:{'@type':'Service',name:t.label,description:t.description,url:new URL(t.href,pageUrl).href,provider:{'@id':`${pageUrl}#clinic`}}}))
       },
       {
         "@type": "WebSite",
@@ -300,6 +322,7 @@ export default function ClinicHome({ pageUrl }) {
           </div>
         </section>
 
+        <FeaturedTreatments />
         <section className="clinic-treatments" id="treatments" aria-labelledby="treatments-title">
           <div className="clinic-shell">
             <div className="clinic-section-head">
@@ -346,41 +369,10 @@ export default function ClinicHome({ pageUrl }) {
               <p>Understand your options before deciding on a treatment.</p>
             </div>
             <div className="clinic-feature-copy">
-              <dl className="clinic-consultation-steps">
-                <div>
-                  <dt>Understand your concern</dt>
-                  <dd>Discuss your symptoms, history, current routine and what you want to change.</dd>
-                </div>
-                <div>
-                  <dt>Discuss your options</dt>
-                  <dd>Review suitable medical or procedural care, expected benefits, limitations and risks.</dd>
-                </div>
-                <div>
-                  <dt>Plan around your routine</dt>
-                  <dd>Ask about sessions, recovery time, aftercare and costs before you commit.</dd>
-                </div>
-              </dl>
+              <ConsultationChecklist />
               <a className="clinic-button clinic-button-dark riva-button riva-button-secondary" href={bookingUrl} target="_blank" rel="noreferrer">
                 Book a consultation
               </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="clinic-feature clinic-feature-laser" aria-labelledby="laser-feature-title">
-          <div className="clinic-shell clinic-feature-grid clinic-feature-grid-reverse">
-            <div className="clinic-feature-copy">
-              <h2 id="laser-feature-title">Considering laser hair reduction?</h2>
-              <p>
-                Explore Riva’s guide to Reveal laser technology, treatment areas, session planning,
-                safety considerations and current multi-session package offers.
-              </p>
-              <a className="clinic-button clinic-button-dark riva-button riva-button-secondary" href="/treatments/laser-hair-reduction">
-                Explore Laser Hair Reduction <Arrow />
-              </a>
-            </div>
-            <div className="clinic-feature-image clinic-feature-laser-art">
-              <FollicleVisual />
             </div>
           </div>
         </section>
@@ -418,7 +410,7 @@ export default function ClinicHome({ pageUrl }) {
               <div>
                 <h2 id="reviews-title">What patients say about Riva.</h2>
               </div>
-              <p>Patient feedback from Google, with cached copies that refresh periodically.</p>
+              <p>A selection of patient experiences shared on Google.</p>
             </div>
             <ReviewFeed enabled={loadReviews} />
           </div>
@@ -428,6 +420,16 @@ export default function ClinicHome({ pageUrl }) {
           <div className="clinic-shell clinic-visit-grid">
             <div className="clinic-visit-heading">
               <h2 id="visit-title">Your consultation starts here.</h2>
+              <div className="landing-contact-details">
+                <a className="landing-contact-phone" href={`tel:${phone}`}>+91 72592 18282</a>
+                <a className="landing-contact-email" href="mailto:info@riva.skin"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg><span>info@riva.skin</span></a>
+                <nav className="landing-contact-actions" aria-label="Contact Riva">
+                  <a href={`tel:${phone}`} aria-label="Call Riva on +91 72592 18282"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 3 3 5-2 2c1.2 2.4 2.6 3.8 5 5l2-2 5 3c0 3-2 5-4 5C10 20 4 14 3 7c0-2 2-4 5-4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/></svg><span>Call</span></a>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with Riva on WhatsApp"><WhatsAppIcon/><span>WhatsApp</span></a>
+                  <a href="https://www.instagram.com/riva.skin/" target="_blank" rel="noreferrer" aria-label="Riva on Instagram"><InstagramIcon/><span>Instagram</span></a>
+                  <a href="mailto:info@riva.skin" aria-label="Email Riva at info@riva.skin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg><span>Email</span></a>
+                </nav>
+              </div>
             </div>
             <div className="clinic-contact-card">
               <div>
@@ -445,13 +447,6 @@ export default function ClinicHome({ pageUrl }) {
                 <span>Hours</span>
                 <p>Mon-Thu, 11:00 AM-7:30 PM<br />Fri-Sat, 11:00 AM-8:00 PM<br />Sunday closed</p>
               </div>
-              <div>
-                <span>Contact</span>
-                <p><a href={`tel:${phone}`}>+91 72592 18282</a><br /><a href="mailto:info@riva.skin">info@riva.skin</a></p>
-              </div>
-              <a className="clinic-button clinic-button-gold clinic-button-full riva-button riva-button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                WhatsApp the clinic
-              </a>
             </div>
           </div>
         </section>
