@@ -29,7 +29,8 @@ test('sitemap URLs are canonical, use real content dates and omit redirected ali
     assert.equal(resolveTreatmentAlias(url.pathname), null, entry.url);
     assert.match(entry.lastModified, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(Number.isFinite(Date.parse(entry.lastModified)));
-    if (url.pathname.startsWith('/treatments')) assert.equal(entry.lastModified, TREATMENT_UPDATED);
+    if (url.pathname === '/treatments/laser-hair-reduction') assert.equal(entry.lastModified, '2026-12-23');
+    else if (url.pathname.startsWith('/treatments')) assert.equal(entry.lastModified, TREATMENT_UPDATED);
   }
   assert.ok(paths.includes('/treatments/sculptra'));
   assert.ok(!paths.includes('/treatments/sculptra-collagen-biostimulation'));

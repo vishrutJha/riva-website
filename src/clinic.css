@@ -3913,3 +3913,28 @@ main[id] { scroll-margin-top:96px; }
 .clinic-visit .landing-contact-email { color:#e0e6ed; }
 .clinic-visit .landing-contact-actions a { background:#ffffff0a; border-color:#ffffff40; color:#fff3d8; }
 .clinic-visit .landing-contact-actions a:hover { background:#ffffff18; border-color:#d7ac60; }
+
+/* Laser hair reduction: optional captioned explainer and patient guidance. */
+.laser-mechanism { background: var(--riva-ivory); }
+.laser-explainer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; gap: clamp(26px, 5vw, 72px); margin-top: 30px; }
+.laser-explainer-figure { width: 100%; max-width: 550px; min-width: 0; margin: 0 auto; }
+.laser-explainer-figure video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 18px; background: var(--riva-ivory); border: 1px solid var(--riva-line); }
+.laser-explainer-figure figcaption { margin-top: 12px; color: var(--riva-navy); font-weight: 600; line-height: 1.5; }
+.laser-explainer-figure > p { margin: 8px 0 0; font-size: .875rem; color: #566478; line-height: 1.65; }
+.laser-explainer-copy { min-width: 0; }
+.laser-session-guide { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start; margin-block: 24px; padding: 22px; border: 1px solid var(--riva-line); border-radius: 18px; background: var(--riva-powder); }
+.laser-session-guide > strong { font-family: Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--riva-navy); font-weight: 400; }
+.laser-session-guide h3, .laser-between-grid h3 { font-size: 1.2rem; margin: 0 0 10px; }
+.laser-session-guide p, .laser-between-grid p { margin: 0; }
+.laser-evidence-note { font-size: .9rem; color: #566478; line-height: 1.6; }
+.laser-evidence-note a { color: var(--riva-navy); text-decoration: underline; text-underline-offset: 3px; }
+.laser-hormone-note { margin-top: 32px; padding: clamp(22px, 4vw, 38px); background: rgba(255,255,255,.56); border: 1px solid var(--riva-line); border-radius: 18px; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 26px; }
+.laser-hormone-note h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin: 0; }
+.laser-hormone-note p { color: #566478; }
+.laser-between { background: var(--riva-powder); }
+.laser-between-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.laser-between-grid article { border: 1px solid var(--riva-line); border-radius: 18px; background: var(--riva-ivory); padding: 24px; }
+.laser-between-grid p { color: #566478; }
+.laser-aftercare-note { max-width: 920px; margin-top: 28px; }
+.laser-accordion article > p[hidden] { display: none; }
+@media (max-width: 760px) { .laser-explainer-grid, .laser-hormone-note, .laser-between-grid, .laser-session-guide { grid-template-columns: minmax(0, 1fr); } .laser-hormone-note, .laser-session-guide { gap: 14px; } }

@@ -1,6 +1,7 @@
 // Patient education; source links support treatment principles, not guaranteed individual outcomes.
 export const laserContent = {
   "laser-hair-reduction": {
+    updatedAt: "2026-12-23",
     summary: "Laser hair reduction uses light absorbed by pigment in a hair follicle to reduce future growth. It is most useful for suitable pigmented hair and normally requires repeated visits because follicles grow in cycles. A consultation should establish the treatment area, hair characteristics, skin tone and likely maintenance needs. The appropriate goal is sustained reduction, rather than a promise that every hair disappears permanently.",
     goodFor: ["Unwanted pigmented facial or body hair", "Reducing the frequency of shaving", "Selected ingrown-hair concerns after diagnosis"],
     assessment: "The consultation considers hair colour and thickness, recent tanning, previous burns or pigment changes, medicines and active skin disease. New or rapidly increasing facial hair may need evaluation for an underlying hormonal cause. Ask which device and settings are suitable for your skin, how the eyes are protected and whether a test area is appropriate.",
@@ -21,7 +22,12 @@ export const laserContent = {
     ],
     sources: [
       { label: "American Academy of Dermatology: laser hair removal questions", url: "https://www.aad.org/public/cosmetic/hair-removal/laser-hair-removal-faqs" },
-      { label: "DermNet: Nd:YAG laser treatment and uses", url: "https://dermnetnz.org/topics/ndyag-laser-treatment" }
+      { label: "DermNet: Nd:YAG laser treatment and uses", url: "https://dermnetnz.org/topics/ndyag-laser-treatment" },
+      { label: "Mayo Clinic: laser hair removal and typical treatment course", url: "https://www.mayoclinic.org/tests-procedures/laser-hair-removal/about/pac-20394555" },
+      { label: "Kolinko et al.: hair-growth phase and laser response", url: "https://pubmed.ncbi.nlm.nih.gov/10637001/" },
+      { label: "ASPS: laser hair removal procedure and recovery", url: "https://www.plasticsurgery.org/news/blog/laser-hair-removal-a-step-by-step-process" },
+      { label: "Cleveland Clinic: timing, growth phases and expectations", url: "https://my.clevelandclinic.org/health/treatments/21757-laser-hair-removal" },
+      { label: "Snast et al.: systematic review of paradoxical hypertrichosis", url: "https://pubmed.ncbi.nlm.nih.gov/34057666/" }
     ]
   },
   "laser-beard-shaping": {

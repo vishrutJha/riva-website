@@ -1,4 +1,4 @@
-import { TREATMENT_UPDATED } from './treatmentContent/index.js';
+import { TREATMENT_UPDATED, getTreatmentContent } from './treatmentContent/index.js';
 import { createPageMetadata } from './pageMetadata.js';
 import { localAreas, localAreaKeywords } from './localAreas.js';
 export { localAreas } from './localAreas.js';
@@ -12,7 +12,7 @@ export function getTreatmentMetadata(treatment) {
   const description = `${summary} Riva, Hennur, Bangalore.`;
   const metadata = createPageMetadata({title, description, path:treatment.href, type:'article', imageAlt:`${name}: Riva Skin Clinic patient guide`,
     keywords:[name, `${name} Bangalore`, ...localAreaKeywords(name), `${name} cost`, `${name} sessions`, `${name} side effects`]});
-  metadata.openGraph.modifiedTime = `${TREATMENT_UPDATED}T00:00:00+05:30`;
+  metadata.openGraph.modifiedTime = `${getTreatmentContent(treatment.slug)?.updatedAt || TREATMENT_UPDATED}T00:00:00+05:30`;
   return metadata;
 }
 

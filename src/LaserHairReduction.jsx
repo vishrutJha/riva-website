@@ -20,7 +20,7 @@ const faqs = [
   {
     question: "How many laser hair reduction sessions are usually needed?",
     answer:
-      "A series is normally required because hair follicles respond at different stages of the growth cycle. Your session count and interval depend on the body area, hair characteristics, skin type, response and clinical assessment.",
+      "A series is normally required because hair follicles respond at different stages of the growth cycle. Mayo Clinic describes a typical initial course of four to eight visits spaced several weeks apart. Your actual session count and interval depend on the body area, hair characteristics, skin type, response and clinical assessment; maintenance may be needed.",
   },
   {
     question: "Does laser hair reduction work on all hair colours?",
@@ -41,6 +41,22 @@ const faqs = [
     question: "What package offers are available at Riva?",
     answer:
       "Riva currently offers multi-session and multi-area package options. The applicable offer and total cost are confirmed after assessing the treatment areas, hair pattern and expected session plan.",
+  },
+  {
+    question: "Why do I still see hair after my laser session?",
+    answer: "Treated hairs can take time to shed. They may look as though they are still growing while they are being released. Newly visible hair can also come from follicles that were in another phase of growth at treatment. Discuss persistent or unexpected growth at your follow-up.",
+  },
+  {
+    question: "What if I miss a scheduled session?",
+    answer: "Contact the clinic to arrange a suitable next appointment. The treatment area, current regrowth and skin response help determine timing; don't assume that a missed visit can be made up by scheduling sessions closer together.",
+  },
+  {
+    question: "Can laser treat hair caused by hormonal changes?",
+    answer: "Laser can reduce suitable existing hair, but it does not treat a hormonal condition that may drive additional growth. Discuss new or increasing facial hair, other symptoms and any relevant diagnosis or medication so your clinician can assess whether additional care is needed.",
+  },
+  {
+    question: "Can laser sometimes make hair growth worse?",
+    answer: "Uncommonly, yes. Increased hair after laser or light-based hair removal is called paradoxical hypertrichosis. It is more commonly reported in the face or neck than other sites. If hair becomes noticeably denser or coarser, seek clinical review before deciding on further treatment.",
   },
 ];
 
@@ -215,6 +231,32 @@ export default function LaserHairReduction({ pageUrl, treatment, profile, relate
           </div>
         </section>
 
+        <section className="laser-section laser-mechanism" id="how-laser-targets-the-root" aria-labelledby="laser-mechanism-heading">
+          <div className="site-chrome-shell">
+            <p className="laser-index">How it works</p>
+            <h2 id="laser-mechanism-heading">Why laser hair reduction is a series.</h2>
+            <div className="laser-explainer-grid">
+              <figure className="laser-explainer-figure">
+                <video controls playsInline muted preload="none" poster="/laser-hair-reduction/root-mechanism-poster.png" width="1080" height="1080" aria-describedby="laser-video-caption laser-video-description">
+                  <source src="/laser-hair-reduction/root-mechanism.mp4" type="video/mp4" />
+                  Your browser does not support embedded video. Read the explanation alongside it.
+                </video>
+                <figcaption id="laser-video-caption">How laser targets the root • 35-second silent, captioned illustration.</figcaption>
+                <p>Conceptual illustration, not a patient outcome or treatment setting guide.</p>
+              </figure>
+              <div className="laser-copy laser-explainer-copy" id="laser-video-description">
+                <p className="laser-lead">Hair follicles take turns growing and resting. Laser light is absorbed by pigment in suitable hairs, producing heat that can impair the follicle's ability to grow hair. Hairs in the active growth (anagen) phase tend to respond better. Other follicles may enter that phase between visits.</p>
+                <p>This is why appointment spacing matters. The interval varies with the body area and individual response. The aim is sustained reduction in unwanted hair, not a promise that every follicle will stop growing.</p>
+                <div className="laser-session-guide">
+                  <strong>4–8 sessions</strong>
+                  <div><h3>Typical initial course</h3><p>Mayo Clinic describes four to eight visits, usually separated by several weeks. Your clinician will personalise the count and interval. Regrowth may be finer or less dense; some hair may return and maintenance may be helpful.</p></div>
+                </div>
+                <p className="laser-evidence-note">General evidence: <a href="https://www.mayoclinic.org/tests-procedures/laser-hair-removal/about/pac-20394555" target="_blank" rel="noreferrer">Mayo Clinic</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/10637001/" target="_blank" rel="noreferrer">Kolinko et al., hair-growth phase and laser response</a>. These describe general principles, not Reveal-specific outcomes or fixed Riva protocols.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="laser-section laser-tech">
           <div className="site-chrome-shell laser-tech-grid">
             <div className="laser-tech-card">
@@ -259,6 +301,14 @@ export default function LaserHairReduction({ pageUrl, treatment, profile, relate
                 </article>
               ))}
             </div>
+            <aside className="laser-hormone-note" aria-labelledby="laser-hormone-heading">
+              <h3 id="laser-hormone-heading">Facial hair and hormonal factors</h3>
+              <div>
+                <p>Unwanted hair on the chin or upper lip can sometimes be related to an underlying hormonal condition. Laser treatment can reduce suitable existing hair but does not correct the underlying cause. If facial hair has recently increased or is associated with other symptoms, tell your clinician so the need for further assessment can be considered.</p>
+                <p>For facial and neck areas, discuss whether fine hair is an appropriate target and the uncommon possibility of increased hair growth after laser or light-based treatment.</p>
+                <p className="laser-evidence-note">General evidence: <a href="https://www.mayoclinic.org/tests-procedures/laser-hair-removal/about/pac-20394555" target="_blank" rel="noreferrer">Mayo Clinic</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/34057666/" target="_blank" rel="noreferrer">Snast et al., systematic review</a>.</p>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -279,6 +329,22 @@ export default function LaserHairReduction({ pageUrl, treatment, profile, relate
                   <p>{text}</p>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="laser-section laser-between" id="between-sessions" aria-labelledby="laser-between-heading">
+          <div className="site-chrome-shell">
+            <p className="laser-index">Between visits</p>
+            <h2 id="laser-between-heading">What happens between sessions?</h2>
+            <div className="laser-between-grid">
+              <article><h3>Shedding</h3><p>Treated hair may still be visible initially and gradually come away over subsequent days or weeks.</p></article>
+              <article><h3>New growth</h3><p>Hairs in different growth phases may become visible later. Some regrowth can occur even after a course.</p></article>
+              <article><h3>Review over time</h3><p>Compare hair density, thickness and how often hair removal is needed, rather than judging treatment from one day. Discuss the pattern with your clinician before the next session.</p></article>
+            </div>
+            <div className="laser-copy laser-aftercare-note">
+              <p>Mild irritation can settle after treatment. Follow the clinic's sun-protection and skin-care instructions. Contact the clinic promptly if pain worsens, blistering develops or there is a concerning change in skin colour. Some pigment changes can persist.</p>
+              <p className="laser-evidence-note">General evidence: <a href="https://www.aad.org/public/cosmetic/hair-removal/laser-hair-removal-faqs" target="_blank" rel="noreferrer">AAD</a> and <a href="https://www.plasticsurgery.org/news/blog/laser-hair-removal-a-step-by-step-process" target="_blank" rel="noreferrer">ASPS</a>.</p>
             </div>
           </div>
         </section>
@@ -317,11 +383,11 @@ export default function LaserHairReduction({ pageUrl, treatment, profile, relate
                 return (
                   <article className={open ? "is-open" : ""} key={item.question}>
                     <h3>
-                      <button type="button" aria-expanded={open} onClick={() => setActiveFaq(open ? -1 : index)}>
+                      <button type="button" aria-expanded={open} aria-controls={`laser-faq-answer-${index}`} onClick={() => setActiveFaq(open ? -1 : index)}>
                         <span>{item.question}</span><b aria-hidden="true">+</b>
                       </button>
                     </h3>
-                    {open ? <p>{item.answer}</p> : null}
+                    <p id={`laser-faq-answer-${index}`} hidden={!open}>{item.answer}</p>
                   </article>
                 );
               })}

@@ -3,8 +3,8 @@ import { TREATMENT_UPDATED } from './treatmentContent/index.js';
 
 export const CONTENT_UPDATED = TREATMENT_UPDATED;
 
-export function TreatmentProvenance() {
-  return <div className="treatment-provenance"><p>Patient information published by Riva Skin, Hair and Aesthetics · Updated <time dateTime={CONTENT_UPDATED}>{new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(CONTENT_UPDATED))}</time></p><p>Prepared with AI-assisted research. Clinical references are listed with each treatment guide. This guide supports an informed consultation; diagnosis and suitability require clinical assessment. <Link href="/dermatologist-in-bangalore">Meet Dr Priyanka K</Link>.</p></div>;
+export function TreatmentProvenance({updatedAt = CONTENT_UPDATED} = {}) {
+  return <div className="treatment-provenance"><p>Patient information published by Riva Skin, Hair and Aesthetics · Updated <time dateTime={updatedAt}>{new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(updatedAt))}</time></p><p>Prepared with AI-assisted research. Clinical references are listed with each treatment guide. This guide supports an informed consultation; diagnosis and suitability require clinical assessment. <Link href="/dermatologist-in-bangalore">Meet Dr Priyanka K</Link>.</p></div>;
 }
 
 export function TreatmentLocalCare({treatment}) {
@@ -13,7 +13,7 @@ export function TreatmentLocalCare({treatment}) {
 
 export function TreatmentReferences({profile}) {
   if (!profile?.sources?.length) return null;
-  return <section className="treatment-references" id="evidence-sources"><div className="site-chrome-shell"><h2>Sources and further reading</h2><p>References describe general evidence and safety. A linked product, device or procedure is not a confirmation of availability or suitability at Riva.</p><ul>{profile.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul><TreatmentProvenance /></div></section>;
+  return <section className="treatment-references" id="evidence-sources"><div className="site-chrome-shell"><h2>Sources and further reading</h2><p>References describe general evidence and safety. A linked product, device or procedure is not a confirmation of availability or suitability at Riva.</p><ul>{profile.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul><TreatmentProvenance updatedAt={profile.updatedAt} /></div></section>;
 }
 
 export function RelatedTreatmentLinks({related}) {

@@ -1,5 +1,5 @@
 import { getAllTreatments, treatmentCategories } from './treatmentData.js';
-import { TREATMENT_UPDATED } from './treatmentContent/index.js';
+import { TREATMENT_UPDATED, getTreatmentContent } from './treatmentContent/index.js';
 
 export const SITE_ORIGIN = 'https://skintreatments.rivaskinclinic.com';
 export const SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`;
@@ -17,7 +17,7 @@ export function getSitemapEntries() {
     ...clinicPages,
     ['/treatments', TREATMENT_UPDATED],
     ...treatmentCategories.map(category => [`/treatments/${category.slug}`, TREATMENT_UPDATED]),
-    ...getAllTreatments().map(treatment => [treatment.href, TREATMENT_UPDATED]),
+    ...getAllTreatments().map(treatment => [treatment.href, getTreatmentContent(treatment.slug)?.updatedAt || TREATMENT_UPDATED]),
   ];
   // Location and keyword aliases redirect to these canonical pages and stay out.
   return [...new Map(pages.map(([path, lastModified]) => [path, {
