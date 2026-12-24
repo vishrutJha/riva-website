@@ -51,6 +51,7 @@ export const clinicalA = {
     ],
   },
   "pigmentation-treatment": {
+    updatedAt: "2026-12-24",
     summary: "Pigmentation treatment begins by identifying why an area is darker than surrounding skin. Post-inflammatory marks, melasma and sun-related spots can look similar but respond differently. Management may combine treatment of the underlying inflammation, sun protection, topical medicines and carefully selected procedures. The aim is improvement toward a more even natural tone, not changing a person's normal skin colour.",
     goodFor: ["Dark marks after inflammation", "Uneven patches needing diagnosis", "Sun-related spots after examination"],
     assessment: "History covers onset, location, preceding acne or rash, sun exposure, medicines and products that sting or irritate. Examination may include dermoscopy to distinguish diffuse pigmentation from an individual pigmented lesion. A new, changing or irregular spot needs diagnosis before cosmetic treatment; not every dark area should be lasered.",
@@ -68,11 +69,16 @@ export const clinicalA = {
       { question: "Why did a lightening product make the patch darker?", answer: "Irritation can trigger more pigment. Stop escalating products and seek assessment to identify the cause and restore a tolerable routine." },
       { question: "Do all sun spots need removal?", answer: "No. A confirmed benign sun spot can be left untreated. Examination is important when a lesion is new, changing or diagnostically uncertain." },
       { question: "Will pigmentation treatment correct an acne pit?", answer: "Lightening a flat mark does not repair a textural depression. Scars and pigment can coexist and may require separate approaches." },
+      { question: "Can I treat the dark marks while I still have acne or eczema?", answer: "Managing the active skin condition is a priority. A dermatologist can decide whether a suitable pigment treatment can be introduced alongside it. Treatments that worsen the original inflammation may leave more dark marks." },
+      { question: "Why are some dark marks brown and others grey-brown or bluish?", answer: "Colour can be influenced by where pigment lies in the skin, including deeper pigment in the dermis. Lighting, skin tone and other conditions can also affect appearance. A clinician needs to assess the individual mark rather than diagnose its depth by colour alone." },
+      { question: "How long can a flat mark after a pimple take to fade?", answer: "After the cause is controlled, the American Academy of Dermatology notes that some spots only a few shades darker than the natural skin tone fade over roughly six to twelve months. Deeper pigment can take much longer. This is general natural-history information, not a promised Riva treatment timeline or session count." },
+      { question: "Does sun protection matter when I sit next to a bright window?", answer: "Yes, if direct sunlight reaches the skin through the window. The global consensus on pigment disorders recommends indoor photoprotection for people with such exposure, particularly those with PIH or melasma. Shade and appropriate sunscreen can help; the exact routine should suit your skin and daily activities." },
     ],
     sources: [
       { label: "AAD: fading dark spots", url: "https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots" },
       { label: "DermNet: post-inflammatory hyperpigmentation", url: "https://dermnetnz.org/topics/postinflammatory-hyperpigmentation" },
       { label: "DermNet: solar lentigo", url: "https://dermnetnz.org/topics/solar-lentigo" },
+      { label: "Global consensus on management of melanin hyperpigmentation disorders", url: "https://doi.org/10.1111/jdv.70185" },
     ],
   },
   "melasma-treatment": {

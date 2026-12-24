@@ -3938,3 +3938,10 @@ main[id] { scroll-margin-top:96px; }
 .laser-aftercare-note { max-width: 920px; margin-top: 28px; }
 .laser-accordion article > p[hidden] { display: none; }
 @media (max-width: 760px) { .laser-explainer-grid, .laser-hormone-note, .laser-between-grid, .laser-session-guide { grid-template-columns: minmax(0, 1fr); } .laser-hormone-note, .laser-session-guide { gap: 14px; } }
+
+/* Pigmentation guide: scoped, optional patient-education video. */
+.pigmentation-explainer { width: 100%; max-width: 520px; margin: 24px 0 0; min-width: 0; }
+.pigmentation-explainer video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 18px; border: 1px solid var(--riva-line); background: var(--riva-ivory); }
+.pigmentation-explainer figcaption { margin-top: 12px; color: var(--riva-navy); font-size: .875rem; line-height: 1.55; }
+.pigmentation-mechanism .pigmentation-evidence, .pigmentation-care-plan .pigmentation-evidence { font-size: .9rem; line-height: 1.65; }
+.pigmentation-evidence a { text-decoration: underline; text-underline-offset: .2em; }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FloatingWhatsApp, APPOINTMENT_URL, ConsultIcon, SiteFooter, SiteHeader, WHATSAPP_URL } from "./SiteChrome.jsx";
 import { localAreaSchema } from "./localAreas.js";
 import { TREATMENT_UPDATED } from "./treatmentContent/index.js";
+import { PigmentationMechanism, PigmentationCarePlan } from "./PigmentationGuideParts.jsx";
 import { TreatmentLocalCare, TreatmentReferences, RelatedTreatmentLinks } from "./TreatmentGuideParts.jsx";
 
 export function TreatmentSchema({ treatment, pageUrl, faqs, profile }) {
@@ -22,7 +23,7 @@ export function TreatmentSchema({ treatment, pageUrl, faqs, profile }) {
         isPartOf: { "@id": `${origin}/#website` },
         about: { "@id": `${pageUrl}#treatment` },
         mainEntity: { "@id": `${pageUrl}#treatment` },
-        dateModified: profile ? TREATMENT_UPDATED : undefined,
+        dateModified: profile ? (profile.updatedAt || TREATMENT_UPDATED) : undefined,
         author: { "@id": `${origin}/#clinic` },
         citation: profile?.sources?.map(source => ({ "@type": "CreativeWork", name: source.label, url: source.url })),
         publisher: { "@id": `${origin}/#clinic` },
@@ -96,15 +97,18 @@ export function TreatmentSchema({ treatment, pageUrl, faqs, profile }) {
 
 export default function TreatmentDetail({treatment,pageUrl,profile,faqs,related}) {
   const [menuOpen,setMenuOpen] = useState(false);
+  const isPigmentation = treatment.slug === "pigmentation-treatment";
   return <div className="treatment-detail-page">
     <TreatmentSchema treatment={treatment} pageUrl={pageUrl} faqs={faqs} profile={profile}/>
     <a className="clinic-skip" href="#treatment-detail-main">Skip to main content</a>
     <SiteHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} bookingHref={APPOINTMENT_URL}/>
     <main id="treatment-detail-main">
       <section className="treatment-detail-hero"><div className="site-chrome-shell treatment-detail-hero-grid"><div><nav className="treatment-breadcrumbs" aria-label="Breadcrumb"><Link href="/treatments">Treatments</Link><span>/</span><Link href={`/treatments/${treatment.categorySlug}`}>{treatment.categoryTitle}</Link></nav><h1>{treatment.label}</h1><p className="treatment-detail-lede">{profile.summary}</p><div className="treatment-detail-actions"><a className="riva-button riva-button-primary" href={APPOINTMENT_URL} target="_blank" rel="noreferrer">Book appointment</a><a className="riva-button riva-button-secondary" href="#treatment-options">Understand the options</a></div></div><aside className="treatment-detail-summary"><span>Start with the right assessment</span><strong>Who might discuss this?</strong><ul>{profile.goodFor.map(x=><li key={x}>{x}</li>)}</ul><p>These concerns are starting points for a consultation, not confirmation that a procedure is appropriate.</p></aside></div></section>
-      <nav className="site-chrome-shell treatment-jump-links" aria-label="On this page">{[['assessment','Assessment'],['treatment-options','Options'],['course-and-recovery','Sessions & recovery'],['outcomes-and-risks','Results & risks'],['treatment-faq-title','FAQs'],['clinic-and-cost','Cost & location'],['evidence-sources','References']].map(([id,label])=><a key={id} href={`#${id}`}>{label}</a>)}</nav>
+      <nav className="site-chrome-shell treatment-jump-links" aria-label="On this page">{[['assessment','Assessment'],...(isPigmentation ? [['why-dark-marks-persist','Why dark marks persist']] : []),['treatment-options','Options'],...(isPigmentation ? [['pigmentation-care-plan','Stepwise plan']] : []),['course-and-recovery','Sessions & recovery'],['outcomes-and-risks','Results & risks'],['treatment-faq-title','FAQs'],['clinic-and-cost','Cost & location'],['evidence-sources','References']].map(([id,label])=><a key={id} href={`#${id}`}>{label}</a>)}</nav>
       <section className="treatment-detail-section treatment-detail-intro" id="assessment"><div className="site-chrome-shell treatment-detail-split"><div><h2>What should be assessed first?</h2></div><div><p className="treatment-detail-large">{profile.assessment}</p><p>Bring details of medicines, previous procedures, allergies and any changes in symptoms. The examination determines whether treatment, monitoring, investigations or referral is appropriate.</p></div></div></section>
+      {isPigmentation && <PigmentationMechanism/>}
       <section className="treatment-detail-section" id="treatment-options"><div className="site-chrome-shell"><div className="treatment-detail-heading"><h2>How do the options differ?</h2><p>These approaches have different roles. Your plan may use one, combine selected options or begin with further assessment.</p></div><div className="treatment-options-list">{profile.options.map(o=><article key={o.name}><h3>{o.name}</h3><p>{o.detail}</p></article>)}</div></div></section>
+      {isPigmentation && <PigmentationCarePlan/>}
       <section className="treatment-detail-section treatment-detail-process" id="course-and-recovery"><div className="site-chrome-shell treatment-detail-split"><div><h2>What does the course involve?</h2></div><div><h3>Sessions and follow-up</h3><p>{profile.course}</p><h3>Recovery and aftercare</h3><p>{profile.recovery}</p><p>Any session range is general planning information. The diagnosis, skin tone, response and healing may change the schedule.</p></div></div></section>
       <section className="treatment-detail-section treatment-detail-safety" id="outcomes-and-risks"><div className="site-chrome-shell treatment-detail-split"><div><h2>What outcome is realistic?</h2></div><div><h3>Expected response</h3><p>{profile.results}</p><h3>Risks and reasons to pause</h3><p>{profile.risks}</p></div></div></section>
       <section className="treatment-detail-section treatment-detail-faq" aria-labelledby="treatment-faq-title"><div className="site-chrome-shell treatment-detail-split"><div><h2 id="treatment-faq-title">Questions about {treatment.label.toLowerCase()}.</h2></div><div className="treatment-detail-faq-list">{faqs.map(f=><details key={f.question}><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div></div></section>
