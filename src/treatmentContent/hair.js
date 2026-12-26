@@ -2,6 +2,7 @@ const source = (label, url) => ({ label, url });
 
 export const hairContent = {
   "hair-fall-consultation": {
+    updatedAt: "2026-12-26",
     summary: "A hair-fall consultation identifies why hair is shedding, thinning or breaking before treatment is chosen. Temporary shedding after illness, childbirth or major weight change differs from gradual pattern hair loss, autoimmune alopecia and inflammatory scarring disorders. More than one process can occur together. The useful first step is an examination of the scalp and hair, rather than selecting a supplement, injection or shampoo from the amount of hair seen in the shower.",
     goodFor: ["Increased shedding or a widening part", "New patches, recession or reduced density", "Hair breakage or scalp symptoms needing diagnosis"],
     assessment: "Bring the timing of the change, photographs if available, recent illnesses, pregnancy history, weight changes and a list of medicines and supplements. Examination may include trichoscopy, a hair-pull assessment and a review of hair-care practices. Blood tests are selected from clinical findings; a scalp biopsy is reserved for situations where it will clarify the diagnosis.",
@@ -18,9 +19,20 @@ export const hairContent = {
     faqs: [
       { question: "Do I need every hair-fall blood test?", answer: "No. The history and scalp findings determine which tests are useful. A broad panel without a clinical question may not explain shedding or change treatment." },
       { question: "Can shedding and pattern hair loss occur together?", answer: "Yes. A temporary shedding episode can reveal previously subtle pattern thinning. Treating one process does not automatically address the other." },
-      { question: "Does hair on the pillow prove permanent hair loss?", answer: "No. Shed hairs, broken shafts and progressive miniaturisation are different findings. Their pattern and duration matter more than a single day's count." }
+      { question: "Does hair on the pillow prove permanent hair loss?", answer: "No. Shed hairs, broken shafts and progressive miniaturisation are different findings. Their pattern and duration matter more than a single day's count." },
+      { question: "Can I come without previous photographs or blood-test reports?", answer: "Yes, they are helpful if available, but you do not need to arrange a panel of tests in advance. The clinician can begin with the history and examination and decide whether further information is needed." },
+      { question: "Is it worth coming if the shedding has already slowed?", answer: "Yes. If density has changed, shedding has recurred or you have other scalp symptoms, the onset and earlier events may still be useful. A clinician can assess current findings and decide whether monitoring or further assessment is appropriate." },
+      { question: "Why might a dermatologist check my eyebrows or nails as well as my scalp?", answer: "Some conditions that affect scalp hair can also affect other hair-bearing areas or nails. These additional findings may help narrow the diagnosis when relevant; they are not a sign that everyone needs further tests." },
+      { question: "Should I bring the list of products I use on my hair?", answer: "Yes, include medicines, supplements and any scalp products, colouring, straightening or styling practices that have changed. If you use hair fibres or other concealers, tell the clinician so they can examine the scalp appropriately. Do not stop prescribed medicines on your own." }
     ],
-    sources: [source("American Academy of Dermatology: hair-loss diagnosis and treatment", "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat"), source("British Association of Dermatologists: telogen effluvium", "https://www.bad.org.uk/pils/telogen-effluvium"), source("NHS: hair loss", "https://www.nhs.uk/symptoms/hair-loss/")]
+    sources: [source("American Academy of Dermatology: hair-loss diagnosis and treatment", "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat"), source("British Association of Dermatologists: telogen effluvium", "https://www.bad.org.uk/pils/telogen-effluvium"), source("NHS: hair loss", "https://www.nhs.uk/symptoms/hair-loss/"),
+      source("DermNet: telogen effluvium", "https://dermnetnz.org/topics/telogen-effluvium"),
+      source("American Academy of Dermatology: hair loss signs and symptoms", "https://www.aad.org/public/diseases/hair-loss/insider/begin"),
+      source("American Academy of Dermatology: alopecia areata", "https://www.aad.org/public/diseases/hair-loss/types/alopecia"),
+      source("DermNet: traction alopecia", "https://dermnetnz.org/topics/traction-alopecia"),
+      source("DermNet: hair shedding", "https://dermnetnz.org/topics/hair-shedding"),
+      source("DermNet: diffuse alopecia", "https://dermnetnz.org/topics/diffuse-alopecia"),
+      source("DermNet: hair and scalp examination", "https://dermnetnz.org/cme/principles/examination-of-hair-and-scalp")]
   },
   "pattern-hair-loss-treatment": {
     summary: "Pattern hair loss, also called androgenetic alopecia, causes gradual miniaturisation of susceptible follicles. It commonly appears as a receding hairline or crown thinning in men and a widening part or reduced central density in women. Treatment aims to preserve existing hair and improve growth where follicles remain responsive. It is a long-term management problem, not a condition that a single shampoo or procedure reliably cures.",

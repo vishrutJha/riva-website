@@ -1,0 +1,53 @@
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getTreatmentContent } from '../src/treatmentContent/index.js';
+import { treatmentEvidence } from '../src/treatmentSchema.js';
+import { getTreatmentMetadata, getTreatmentFaqs } from '../src/treatmentSeo.js';
+import { getTreatment } from '../src/treatmentData.js';
+
+const read = path => readFileSync(new URL(path, import.meta.url));
+const guide = read('../src/HairFallGuideParts.jsx').toString();
+const page = read('../src/TreatmentDetail.jsx').toString();
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+
+test('hair fall explainer uses approved media, readable type descriptions and consultation CTA', () => {
+  assert.match(page, /const isHairFall = treatment.slug === "hair-fall-consultation"/);
+  assert.match(page, /isHairFall && <HairFallConsultationExplainer\/>/);
+  assert.match(page, /isHairFall && <HairFallConsultationPlan\/>/);
+  assert.match(guide, /id="hair-fall-consultation-walkthrough"/);
+  assert.match(guide, /id="hair-fall-consultation-plan"/);
+  assert.match(guide, /<video controls playsInline muted preload="none" poster="\/hair-fall-consultation\/hair-loss-types-poster.png"/);
+  assert.doesNotMatch(guide, /<video[^>]*(?:autoPlay|loop)/);
+  assert.match(guide, /aria-describedby="hair-fall-video-caption hair-fall-video-description"/);
+  assert.match(guide, /id="hair-fall-video-description"/);
+  assert.match(guide, /<source src="\/hair-fall-consultation\/hair-loss-types.mp4" type="video\/mp4"/);
+  for (const name of ['Telogen effluvium','Pattern hair loss','Alopecia areata','Traction alopecia']) assert.ok(guide.includes(name));
+  assert.match(guide, /href=\{APPOINTMENT_URL\}.*Book a hair and scalp consultation at Riva, Hennur/);
+  const video = read('../public/hair-fall-consultation/hair-loss-types.mp4');
+  assert.equal(video.length, 894428);
+  assert.ok(video.length < 1000000);
+  assert.equal(video.toString('ascii',4,8),'ftyp');
+  assert.equal(hash(video),'0e1e31be79f52e416c148bacc7dfc1f20621e3db4286a26e4cf779805b28b151');
+  const poster = read('../public/hair-fall-consultation/hair-loss-types-poster.png');
+  assert.equal(poster.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(hash(poster),'ad3e4a474a5183f032fd2bfaf45b8fe3ce5fb4a4d0fc9ddeab6012d6dd904822');
+});
+
+test('hair fall FAQ inventory, evidence and page-specific date match the guide', () => {
+  const treatment = getTreatment('hair-fall-consultation');
+  const profile = getTreatmentContent(treatment.slug);
+  const faqs = getTreatmentFaqs(treatment,profile);
+  assert.equal(faqs.length,9);
+  assert.equal(profile.faqs.length,7);
+  for (const question of ['Can I come without previous photographs or blood-test reports?', 'Is it worth coming if the shedding has already slowed?', 'Why might a dermatologist check my eyebrows or nails as well as my scalp?', 'Should I bring the list of products I use on my hair?']) assert.ok(faqs.some(f=>f.question===question));
+  assert.match(page, /mainEntity: faqs\.map/);
+  assert.match(page, /faqs\.map\(f=>/);
+  assert.ok(profile.sources.some(s=>s.url==='https://dermnetnz.org/topics/telogen-effluvium'));
+  assert.ok(profile.sources.some(s=>s.url==='https://dermnetnz.org/topics/traction-alopecia'));
+  assert.equal(treatmentEvidence(profile).dateModified,'2026-12-26');
+  assert.equal(getTreatmentMetadata(treatment).openGraph.modifiedTime,'2026-12-26T00:00:00+05:30');
+  assert.equal(getTreatmentContent('pattern-hair-loss-treatment').updatedAt,undefined);
+  assert.equal(getTreatmentContent('melasma-treatment').updatedAt,'2026-12-26');
+});
