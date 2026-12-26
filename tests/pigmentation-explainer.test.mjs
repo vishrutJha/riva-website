@@ -35,5 +35,5 @@ test('pigmentation FAQs share visible and structured inventory and references', 
   assert.equal(treatmentEvidence(profile).dateModified,'2026-12-24');
   assert.equal(getTreatmentMetadata(treatment).openGraph.modifiedTime,'2026-12-24T00:00:00+05:30');
   assert.match(page, /dateModified: profile \? \(profile.updatedAt \|\| TREATMENT_UPDATED\)/);
-  assert.equal(getTreatmentContent('melasma-treatment').updatedAt,undefined);
+  assert.equal(getTreatmentContent('eczema-treatment').updatedAt,undefined);
 });

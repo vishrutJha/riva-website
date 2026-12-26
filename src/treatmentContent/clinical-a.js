@@ -82,6 +82,7 @@ export const clinicalA = {
     ],
   },
   "melasma-treatment": {
+    updatedAt: "2026-12-26",
     summary: "Melasma treatment manages persistent facial pigmentation, often appearing as similar brown patches on both cheeks, the forehead or upper lip. Ultraviolet and visible light, hormonal influences and individual susceptibility contribute. Daily protection and carefully selected topical treatment form the foundation; procedures are reserved for suitable cases. Melasma commonly relapses, so improvement and maintenance are more realistic goals than a permanent cure.",
     goodFor: ["Symmetrical brown facial patches", "Recurrent light-sensitive pigmentation", "Pigmentation associated with hormonal change"],
     assessment: "Assessment considers the pattern, duration, light exposure, pregnancy or contraception history and previous creams or procedures. Dermoscopy or a Wood's lamp may help evaluate the pigment pattern, but examination also checks lookalikes. Skin irritation and previous rebound darkening are relevant when planning how cautiously to proceed.",
@@ -99,11 +100,17 @@ export const clinicalA = {
       { question: "Why is tinted sunscreen discussed for melasma?", answer: "Visible light can worsen melasma as well as ultraviolet light. Iron-oxide-containing tinted sunscreen can support visible-light protection alongside other protective measures." },
       { question: "Does recurrence mean I need stronger laser treatment?", answer: "No. Reassess triggers, adherence and irritation first. Repeated aggressive procedures can aggravate pigment rather than solve the tendency to relapse." },
       { question: "Should I stop contraception to treat melasma?", answer: "Discuss a possible hormonal contribution with the prescribing clinician. Do not stop contraception or other prescribed treatment without an appropriate alternative and medical advice." },
+      { question: "Can I stop all treatment as soon as my patches look lighter?", answer: "Do not assume that improvement means the underlying susceptibility has gone away. Ask your dermatologist which active products should end or change, and which protection or maintenance measures should continue. Continued sun protection helps reduce the risk of darkening again." },
+      { question: "How should I take photographs to judge improvement?", answer: "Use the same room and lighting, camera distance, angle and clean skin without makeup when possible. Bring the photographs to a review rather than judging treatment from a day-to-day mirror check. Clinical assessment remains important." },
+      { question: "What if a prescribed product stings or makes my skin red?", answer: "Burning, persistent redness or peeling can indicate irritation, which may aggravate darkening. Don't add exfoliating products or increase application to force faster results. Contact your clinician for advice about adjusting or pausing the product; severe symptoms need prompt assessment." },
+      { question: "Can I wear makeup over my melasma treatment?", answer: "Yes, camouflage makeup can be an option while pigment changes gradually. In general, the AAD advises applying prescribed topical medication, then sunscreen, then makeup. Check the timing and order for your individual prescription and avoid products that irritate your skin." },
     ],
     sources: [
       { label: "AAD: melasma diagnosis and treatment", url: "https://www.aad.org/public/diseases/a-z/melasma-treatment" },
       { label: "AAD: melasma self-care", url: "https://www.aad.org/public/diseases/a-z/melasma-self-care" },
       { label: "DermNet: melasma", url: "https://dermnetnz.org/topics/melasma" },
+      { label: "AAD: melasma overview", url: "https://www.aad.org/public/diseases/a-z/melasma-overview" },
+      { label: "DermNet: clinical photography guide", url: "https://dermnetnz.org/assets/Uploads/ATA-Teledermatology-poster.pdf" },
     ],
   },
   "eczema-treatment": {
