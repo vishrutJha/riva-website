@@ -35,6 +35,7 @@ export const hairContent = {
       source("DermNet: hair and scalp examination", "https://dermnetnz.org/cme/principles/examination-of-hair-and-scalp")]
   },
   "pattern-hair-loss-treatment": {
+    updatedAt: "2026-12-28",
     summary: "Pattern hair loss, also called androgenetic alopecia, causes gradual miniaturisation of susceptible follicles. It commonly appears as a receding hairline or crown thinning in men and a widening part or reduced central density in women. Treatment aims to preserve existing hair and improve growth where follicles remain responsive. It is a long-term management problem, not a condition that a single shampoo or procedure reliably cures.",
     goodFor: ["Gradual crown or hairline thinning", "Widening part and reduced central density", "A confirmed diagnosis of pattern hair loss"],
     assessment: "The dermatologist reviews the distribution and pace of thinning, family history, scalp findings, medicines and previous treatments. Pregnancy plans and relevant hormonal symptoms affect prescribing decisions. Trichoscopy helps identify miniaturised hairs; sudden shedding, marked inflammation or discrete patches may indicate an additional diagnosis requiring separate care.",
@@ -51,9 +52,16 @@ export const hairContent = {
     faqs: [
       { question: "Can pattern hair loss be permanently cured?", answer: "There is no treatment that reliably removes the inherited tendency. Many treatments work only while continued, so long-term maintenance should be discussed before starting." },
       { question: "Will PRP replace daily medical treatment?", answer: "Not automatically. PRP may be an adjunct for selected patients; whether to combine it with medicines depends on diagnosis, stage, tolerability and treatment preference." },
-      { question: "Is a widening part always a hormone problem?", answer: "No. Female pattern hair loss can occur without a detectable hormone disorder. Tests are chosen when symptoms or examination suggest an additional cause." }
+      { question: "Is a widening part always a hormone problem?", answer: "No. Female pattern hair loss can occur without a detectable hormone disorder. Tests are chosen when symptoms or examination suggest an additional cause." },
+      { question: "Can I have pattern hair loss if I hardly notice any hairs falling?", answer: "Yes. As follicles produce narrower and shorter strands, the scalp can become more visible without a dramatic increase in shed hairs. Other causes can look similar; examination is needed." },
+      { question: "Can minoxidil initially make shedding worse?", answer: "Some people experience a temporary increase in shedding when starting topical minoxidil. It does not prove treatment is working. Tell your clinician if it is marked or persistent, if you develop irritation, or if your scalp symptoms change." },
+      { question: "Can I have pattern hair loss if neither parent is visibly bald?", answer: "Yes. Susceptibility can involve multiple inherited factors, and relatives may have different patterns or severity of thinning. Family history is useful, but a lack of obvious family hair loss does not rule it out." },
+      { question: "Do I need a different plan if I am trying to conceive or breastfeeding?", answer: "Yes, bring this up before starting or continuing hair-loss medicines. Some treatments are unsuitable during pregnancy or breastfeeding, and individual medicines have different restrictions. Your dermatologist can discuss which approaches can safely be considered. Do not change prescribed medicines without medical advice." }
     ],
-    sources: [source("American Academy of Dermatology: male pattern hair loss", "https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment"), source("American Academy of Dermatology: female pattern hair loss", "https://www.aad.org/public/diseases/hair-loss/types/female-pattern")]
+    sources: [source("American Academy of Dermatology: male pattern hair loss", "https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment"), source("American Academy of Dermatology: female pattern hair loss", "https://www.aad.org/public/diseases/hair-loss/types/female-pattern"),
+      source("DermNet: trichoscopy of generalised noncicatricial hair loss", "https://dermnetnz.org/topics/trichoscopy-of-generalised-noncicatricial-hair-loss"),
+      source("DermNet: female pattern hair loss", "https://dermnetnz.org/topics/female-pattern-hair-loss"),
+      source("American Academy of Dermatology: hair-loss diagnosis and treatment", "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat")]
   },
   "alopecia-treatment": {
     summary: "Alopecia means hair loss, rather than a single diagnosis. Patchy alopecia areata is an immune-mediated condition; scarring alopecias involve inflammation that can permanently damage follicles. Pattern loss and temporary shedding have other mechanisms. Treatment must therefore follow an assessment of the type and activity of loss. A growth-promoting procedure alone is not an adequate substitute for controlling an active inflammatory or scarring process.",

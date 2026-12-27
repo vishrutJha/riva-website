@@ -48,6 +48,7 @@ test('hair fall FAQ inventory, evidence and page-specific date match the guide',
   assert.ok(profile.sources.some(s=>s.url==='https://dermnetnz.org/topics/traction-alopecia'));
   assert.equal(treatmentEvidence(profile).dateModified,'2026-12-26');
   assert.equal(getTreatmentMetadata(treatment).openGraph.modifiedTime,'2026-12-26T00:00:00+05:30');
-  assert.equal(getTreatmentContent('pattern-hair-loss-treatment').updatedAt,undefined);
+  assert.equal(getTreatmentContent('pattern-hair-loss-treatment').updatedAt,'2026-12-28');
+  assert.equal(getTreatmentContent('alopecia-treatment').updatedAt,undefined);
   assert.equal(getTreatmentContent('melasma-treatment').updatedAt,'2026-12-26');
 });
