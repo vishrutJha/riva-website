@@ -3821,7 +3821,7 @@ main[id] { scroll-margin-top:96px; }
 .featured-card { position:relative; display:block; aspect-ratio:4/5.3; overflow:hidden; border-radius:18px; background:#132033; color:white; text-decoration:none; isolation:isolate; }
 .featured-card > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .featured-card::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,14,27,.18),transparent 30%,rgba(7,18,34,.12) 44%,rgba(7,18,34,.92) 79%,#071222); z-index:0; }
-.featured-card[data-image="clinical-care"]::after { background:linear-gradient(180deg,rgba(5,14,27,.10),transparent 16%,rgba(7,18,34,.28) 24%,rgba(7,18,34,.83) 38%,rgba(7,18,34,.94) 70%,#071222); }
+.featured-card[data-image="clinical-eczema"]::after { background:linear-gradient(180deg,rgba(5,14,27,.10),transparent 18%,rgba(7,18,34,.16) 30%,rgba(7,18,34,.84) 49%,rgba(7,18,34,.94) 70%,#071222); }
 .featured-card:hover > img { transform:scale(1.035); }
 .featured-brand { position:absolute; top:20px; left:20px; z-index:1; display:flex; gap:8px; align-items:center; padding:8px 12px 8px 8px; border:1px solid #ffffff30; border-radius:9px; background:#0c192bc4; backdrop-filter:blur(12px); }
 .featured-brand > svg { width:38px; height:38px; flex:none; }
@@ -3964,3 +3964,10 @@ main[id] { scroll-margin-top:96px; }
 .hair-fall-consultation-cta, .pattern-hair-loss-cta { margin-top: 20px; max-width: 100%; white-space: normal; text-align: center; }
 .hair-fall-mechanism #hair-fall-video-description ul { padding-left: 1.25rem; margin: 0 0 1rem; }
 .hair-fall-mechanism #hair-fall-video-description li { margin-bottom: .65rem; line-height: 1.55; }
+
+/* Keep the longer clinical tag readable on the narrowest mobile cards. */
+@media (max-width: 360px) {
+  .featured-card[data-image="clinical-eczema"]::after {
+    background:linear-gradient(180deg,rgba(5,14,27,.10),transparent 17%,rgba(7,18,34,.28) 29%,rgba(7,18,34,.86) 37%,rgba(7,18,34,.94) 70%,#071222);
+  }
+}

@@ -8,6 +8,7 @@ const css=readFileSync(new URL('../src/clinic.css',import.meta.url),'utf8');
 test('carousel puts hair fall, clinical skin concerns and pigmentation ahead of procedure-only cards',()=>{
   assert.equal(slides[0].slug,'hair-fall-consultation');
   assert.equal(slides[1].href,'/treatments/clinical-dermatology');
+  assert.equal(slides[1].image,'clinical-eczema');
   assert.equal(slides[2].slug,'pigmentation-treatment');
   assert.match(slides[1].tag,/Acne.*Eczema.*Psoriasis.*Infections/);
   const targets=slides.map(s=>s.href||getTreatment(s.slug).href);
