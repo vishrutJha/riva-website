@@ -1,6 +1,7 @@
+import { SITE_ORIGIN } from "../src/siteOrigin.js";
 // Email-only adapter. Add Supabase persistence here when the database is ready.
 export const ENQUIRY_RECIPIENT = 'info@riva.skin';
-const FORM_ORIGIN = 'https://skintreatments.rivaskinclinic.com';
+const FORM_ORIGIN = SITE_ORIGIN;
 export const ENQUIRY_SUBJECTS = ['Skin consultation', 'Hair consultation', 'Laser treatments', 'Aesthetic treatments', 'Appointments and other questions'];
 const WINDOW_MS = 15 * 60 * 1000;
 const attempts = new Map(); // Best-effort per-isolate throttling; no patient data stored.

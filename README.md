@@ -1,8 +1,10 @@
 # Riva Skin, Hair and Aesthetic Clinic
 
-Primary clinic landing page and treatment-information website for Riva Skin, Hair and Aesthetic Clinic, led by Dr Priyanka K in Hennur, Bengaluru. Built with React, Vinext and Vite, and published through ChatGPT Sites as a Cloudflare Worker.
+Primary clinic landing page and treatment-information website for Riva Skin, Hair and Aesthetic Clinic, led by Dr Priyanka K in Hennur, Bengaluru. Built with React, Vinext and Vite, and served by the GitHub-connected Cloudflare Worker on the main clinic domain. The legacy ChatGPT Sites deployment is a separate host used for previous releases.
 
-Production: https://skintreatments.rivaskinclinic.com
+Production (canonical): https://www.rivaskinclinic.com
+
+Legacy entry points: https://rivaskinclinic.com and https://skintreatments.rivaskinclinic.com (redirect to the corresponding canonical page; confirm the edge configuration before changing domains). GitHub main is production-connected; prepare unapproved work on a branch or local checkout. See [agent instructions](AGENTS.md) and [search, video and AI discovery](docs/discovery/README.md).
 
 ## Site contents
 
@@ -37,7 +39,7 @@ The build performs bounded Vinext compilation and validates the Worker entry poi
 ## Content and UI
 
 - `src/ClinicHome.jsx`: clinic landing page, contact actions and landing JSON-LD.
-- `src/FeaturedTreatments.jsx`: treatment carousel, responsive WebP sources and accessible playback controls.
+- `src/FeaturedTreatments.jsx`: treatment carousel, responsive WebP sources and user-controlled swipe/arrow navigation.
 - `src/ConsultationChecklist.jsx`: one-time checklist animation with reduced-motion support.
 - `src/ReviewFeed.jsx` and `src/selectedReviews.json`: clinic-supplied review carousel and review selection.
 - `src/treatmentData.js`: treatment catalogue and category routes.
@@ -120,7 +122,7 @@ pnpm exec wrangler secret put RESEND_FROM --config wrangler.direct.jsonc
 
 Enter the Resend API key and verified sender at the prompts; do not add them to Git or frontend environment variables. Use a sender on the domain verified in Resend. The receiving inbox remains `info@riva.skin`. Configure **both** values before accepting enquiries. GitHub Actions secrets and Sites runtime secrets are not copied into your Cloudflare account automatically. Read `server/README.md` for provider behavior and delivery checks.
 
-Use the returned `workers.dev` URL to check the deployment before moving a domain. Canonical metadata still points to the production domain by design. Do not submit real patient data during testing.
+Use the returned `workers.dev` URL to check the deployment before moving a domain (do not redirect arbitrary preview hosts). Canonical metadata still points to the production domain by design. Do not submit real patient data during testing.
 
 ### 5. Attach the production domain
 
@@ -130,11 +132,11 @@ To manage the binding in config instead, add this to `wrangler.direct.jsonc` onl
 
 ```json
 "routes": [
-  { "pattern": "skintreatments.rivaskinclinic.com", "custom_domain": true }
+  { "pattern": "www.rivaskinclinic.com", "custom_domain": true }
 ]
 ```
 
-Then rerun the deploy command. Preserve the existing hostname to keep treatment URLs, canonicals and shared links stable. If you intentionally choose another hostname, update hard-coded origins in the metadata, schema, sitemap, LLM index, redirects and enquiry code before publishing it as production.
+Then rerun the deploy command. Keep www.rivaskinclinic.com as the canonical origin in src/siteOrigin.js. Preserve paths and query strings from legacy hosts. If a future hostname migration is explicitly approved, update the single origin, metadata/feeds and redirects together, and verify old URLs before cutting over.
 
 ### 6. Verify and maintain
 

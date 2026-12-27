@@ -20,8 +20,8 @@ test('all canonical page metadata and service-area schema retain the four nearby
 });
 test('Thanisandra URL spellings consolidate to existing canonical pages and preserve campaigns',()=>{
  for(const treatment of getAllTreatments())for(const location of ['thanisandra','thanisandra-main-road','thannisandra'])for(const prefix of ['/','/treatments/'])assert.equal(resolveTreatmentAlias(`${prefix}${treatment.slug}-in-${location}`),treatment.href);
- const r=getTreatmentAliasResponse(new Request('https://skintreatments.rivaskinclinic.com/pigmentation-treatment-in-thanisandra?utm_source=local'));
- assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://skintreatments.rivaskinclinic.com/treatments/pigmentation-treatment?utm_source=local');
+ const r=getTreatmentAliasResponse(new Request('https://www.rivaskinclinic.com/pigmentation-treatment-in-thanisandra?utm_source=local'));
+ assert.equal(r.status,301);assert.equal(r.headers.get('location'),'https://www.rivaskinclinic.com/treatments/pigmentation-treatment?utm_source=local');
 });
 test('area searches find clinic directions and treatment combinations within the local JSON index',()=>{
  for(const area of [...localAreas,'Thannisandra'])assert.equal(searchSite(index,area)[0].href,'/visit',area);

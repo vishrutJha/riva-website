@@ -1,5 +1,6 @@
 import { localAreaKeywords } from './localAreas.js';
-export const SITE_ORIGIN = 'https://skintreatments.rivaskinclinic.com';
+import { SITE_ORIGIN } from './siteOrigin.js';
+export { SITE_ORIGIN };
 export const SITE_NAME = 'Riva Skin, Hair and Aesthetics';
 
 export function createPageMetadata({title, description, path, type = 'website', image = '/og-riva-clinic-consultation.jpg', imageAlt = 'Riva Skin, Hair and Aesthetics — gold Riva branding with natural skin detail', keywords = []}) {

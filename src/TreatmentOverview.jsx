@@ -1,5 +1,7 @@
 "use client";
 
+import { SITE_ORIGIN } from "./siteOrigin.js";
+
 import { useState } from "react";
 import FeaturedTreatments from './FeaturedTreatments.jsx';
 import Link from "next/link";
@@ -24,12 +26,12 @@ function TreatmentSchema({ category, pageUrl }) {
         description: guide.answer,
         inLanguage: "en-IN",
         dateModified: "2026-11-22",
-        publisher: { "@id": "https://skintreatments.rivaskinclinic.com/#clinic" },
+        publisher: { "@id": `${SITE_ORIGIN}/#clinic` },
         mainEntity: { "@id": `${pageUrl}#treatments` },
       },
       { "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://skintreatments.rivaskinclinic.com/" },
-        { "@type": "ListItem", position: 2, name: "Treatments", item: "https://skintreatments.rivaskinclinic.com/treatments" },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "Treatments", item: `${SITE_ORIGIN}/treatments` },
         ...(category ? [{ "@type": "ListItem", position: 3, name: category.title, item: pageUrl }] : [])
       ] },
       { "@type": "FAQPage", "@id": `${pageUrl}#questions`, mainEntity: guide.faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) },

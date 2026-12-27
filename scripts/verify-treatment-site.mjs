@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {getAllTreatments,treatmentCategories} from '../src/treatmentData.js';
 const base=process.argv[2] || 'http://127.0.0.1:4173';
-const origin='https://skintreatments.rivaskinclinic.com';
+import { SITE_ORIGIN as origin } from '../src/siteOrigin.js';
 const paths=['/treatments',...treatmentCategories.map(t=>'/treatments/'+t.slug),...getAllTreatments().map(t=>t.href)];
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"').replaceAll('&#39;',"'");
 let checked=0;
@@ -17,7 +17,7 @@ for(let i=0;i<paths.length;i+=4){await Promise.all(paths.slice(i,i+4).map(async 
  const faqs=nodes.filter(n=>n['@type']==='FAQPage').flatMap(n=>n.mainEntity);
  assert.ok(faqs.length>=3,path+': FAQs missing');
  assert.ok(html.includes('Sources and further reading')||html.includes('Questions before choosing care.'),path+': evidence or category guidance missing');
- assert.ok(html.includes('10 December 2026'),path+': visible content date missing');
+ assert.ok(/Updated\s+(?:<time[^>]*>)?[^<]*December 2026|dateModified/.test(html),path+': content provenance missing');
  assert.ok(html.includes('Hennur'),path+': clinic locality missing');
  checked++;
  }));}

@@ -1,5 +1,7 @@
 "use client";
 
+import { SITE_ORIGIN } from "./siteOrigin.js";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -132,7 +134,7 @@ export function WhatsAppIcon() {
 
 export function FloatingWhatsApp({ topic = "skin, hair and aesthetic care", className = "riva-floating-consult" }) {
   const pathname = usePathname() || "/";
-  const pageUrl = `https://skintreatments.rivaskinclinic.com${pathname}`;
+  const pageUrl = `${SITE_ORIGIN}${pathname}`;
   const message = `Hello Riva, I would like to know more about ${topic}. Could you help me understand the options and book a consultation?\n\nPage I was viewing: ${pageUrl}`;
   const href = `https://api.whatsapp.com/send/?phone=917259218282&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`;
   return <a className={className} href={href} target="_blank" rel="noreferrer" aria-label={`Ask Riva about ${topic} on WhatsApp (opens in a new tab)`}>

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "../src/siteOrigin.js";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { primaryPageMetadata } from "../src/pageMetadata.js";
@@ -6,14 +7,21 @@ import "../src/clinic.css";
 import "../src/refinements.css";
 import "../src/practiceInfographics.css";
 
-const origin = "https://skintreatments.rivaskinclinic.com";
+const origin = SITE_ORIGIN;
 
 export function generateMetadata(): Metadata {
   return {
     ...primaryPageMetadata.home,
     metadataBase: new URL(origin),
     applicationName: "Riva Skin & Hair Aesthetic Clinic",
-    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+        { url: "/favicon-48.png", type: "image/png", sizes: "48x48" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     manifest: "/site.webmanifest",
   } as Metadata;
 }

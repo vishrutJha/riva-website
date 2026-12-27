@@ -4,6 +4,7 @@ import handler from "vinext/server/app-router-entry";
 import { handleEnquiry } from "../server/enquiries.js";
 import { handleReviews } from "../server/reviews.js";
 import { getTreatmentAliasResponse } from "../src/treatmentAliases.js";
+import { getCanonicalHostRedirect } from "../src/canonicalRedirect.js";
 
 interface Env {
   ASSETS: Fetcher;
@@ -32,6 +33,8 @@ interface ExecutionContext {
 
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const hostRedirect = getCanonicalHostRedirect(request);
+    if (hostRedirect) return hostRedirect;
     const url = new URL(request.url);
     if (url.pathname === "/api/enquiries") return handleEnquiry(request, { env });
     if (url.pathname === "/api/reviews") return handleReviews(request, {cache:caches.default,waitUntil:promise=>ctx.waitUntil(promise)});

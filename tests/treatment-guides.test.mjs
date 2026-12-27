@@ -38,9 +38,9 @@ test('all location entries and keyword synonyms resolve directly to existing can
 });
 test('permanent redirects preserve campaign parameters and do not redirect unknown or unsafe paths',()=>{
   for(const method of ['GET','HEAD']){
-    const r=getTreatmentAliasResponse(new Request('https://skintreatments.rivaskinclinic.com/pigmentation-treatment-in-kalyan-nagar?utm_source=instagram&campaign=skin',{method}));
+    const r=getTreatmentAliasResponse(new Request('https://www.rivaskinclinic.com/pigmentation-treatment-in-kalyan-nagar?utm_source=instagram&campaign=skin',{method}));
     assert.equal(r.status,301);
-    assert.equal(r.headers.get('Location'),'https://skintreatments.rivaskinclinic.com/treatments/pigmentation-treatment?utm_source=instagram&campaign=skin');
+    assert.equal(r.headers.get('Location'),'https://www.rivaskinclinic.com/treatments/pigmentation-treatment?utm_source=instagram&campaign=skin');
   }
   assert.equal(getTreatmentAliasResponse(new Request('https://example.com/pigmentation-treatment-in-bangalore',{method:'POST'})),null);
   for(const path of ['/missing-treatment-in-bangalore','/treatments/missing-in-hennur','/treatments/acne-treatment/extra','//evil.example/acne-treatment-in-hennur'])assert.equal(resolveTreatmentAlias(path),null);

@@ -4,7 +4,8 @@ import { localAreas, localAreaKeywords } from './localAreas.js';
 export { localAreas } from './localAreas.js';
 import { treatmentSearchCopy } from './treatmentSearchCopy.js';
 
-export const SITE_ORIGIN = 'https://skintreatments.rivaskinclinic.com';
+import { SITE_ORIGIN } from './siteOrigin.js';
+export { SITE_ORIGIN };
 
 export function getTreatmentMetadata(treatment) {
   const [name, summary] = treatmentSearchCopy[treatment.slug] || [treatment.label, treatment.description];

@@ -1,7 +1,8 @@
 import { getAllTreatments, treatmentCategories } from './treatmentData.js';
 import { TREATMENT_UPDATED, getTreatmentContent } from './treatmentContent/index.js';
 
-export const SITE_ORIGIN = 'https://skintreatments.rivaskinclinic.com';
+import { SITE_ORIGIN } from './siteOrigin.js';
+export { SITE_ORIGIN };
 export const SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`;
 
 // Dates describe substantive page updates, never the time a crawler requests XML.

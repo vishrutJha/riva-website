@@ -26,6 +26,7 @@ export const clinicalA = {
     ],
   },
   "acne-scar-treatment": {
+    updatedAt: "2026-12-22",
     summary: "Acne-scar treatment aims to soften persistent changes in skin texture after acne, rather than promise complete removal. Rolling, boxcar, ice-pick and raised scars require different approaches. A combination may address tethering beneath the skin, deep individual pits and broader surface unevenness. Flat brown or red marks are not the same as scars, although both can occur together.",
     goodFor: ["Depressed scars after acne", "Mixed pits and uneven texture", "Raised scars needing separate assessment"],
     assessment: "Examination maps scar shape, depth, distribution and tethering, alongside skin tone and remaining active acne. Previous procedures, current or recent acne medicines, keloid tendency and healing history affect suitability. Discuss the change that matters to you, acceptable recovery time and limitations before choosing a device or procedure.",

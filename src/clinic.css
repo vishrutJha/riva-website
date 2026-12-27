@@ -3971,3 +3971,12 @@ main[id] { scroll-margin-top:96px; }
     background:linear-gradient(180deg,rgba(5,14,27,.10),transparent 17%,rgba(7,18,34,.28) 29%,rgba(7,18,34,.86) 37%,rgba(7,18,34,.94) 70%,#071222);
   }
 }
+.scar-subcision-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 5vw, 64px); margin-top: 28px; }
+.scar-subcision-copy { min-width: 0; color: var(--riva-body); font-size: 1.05rem; line-height: 1.75; }
+.scar-subcision-copy p { margin: 0 0 18px; }
+.scar-subcision-copy a, .scar-callout a { color: var(--riva-navy); text-underline-offset: 3px; }
+.scar-subcision-figure { min-width: 0; width: 100%; max-width: 680px; margin: 0 auto; }
+.scar-subcision-figure video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 18px; background: var(--riva-ivory); border: 1px solid var(--riva-border); }
+.scar-subcision-figure figcaption { margin-top: 12px; font-size: .95rem; font-weight: 600; color: var(--riva-navy); line-height: 1.5; }
+.scar-subcision-figure p { margin: 8px 0 0; font-size: .875rem; color: var(--riva-body); line-height: 1.65; }
+@media (max-width: 760px) { .scar-subcision-grid { grid-template-columns: minmax(0, 1fr); } }

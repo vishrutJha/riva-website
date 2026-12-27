@@ -1,7 +1,8 @@
+import { SITE_ORIGIN } from "../../src/siteOrigin.js";
 import { getAllTreatments, treatmentCategories } from "../../src/treatmentData";
 import { getTreatmentContent } from "../../src/treatmentContent";
 
-const baseUrl = "https://skintreatments.rivaskinclinic.com";
+const baseUrl = SITE_ORIGIN;
 
 function link(title: string, path: string, description: string) {
   const href = path.startsWith("http") ? path : `${baseUrl}${path}`;
@@ -22,11 +23,11 @@ export function GET() {
     "",
     "Use the canonical pages below as the authoritative public sources for clinic and treatment information. Medical content is educational and does not replace diagnosis, examination or personalised treatment planning.",
     "",
-    "Content updated: 13 December 2026. References, evidence limitations and cost factors are provided on the treatment guides. This index is a navigation aid, not a guarantee of inclusion by any search system.",
+    "Index updated: 28 December 2026. Individual treatment guides display their own substantive update dates. References, evidence limitations and cost factors are provided on the treatment guides. This index is a navigation aid, not a guarantee of inclusion by any search system.",
     "",
     "Clinic location: Hennur Main Road, Bengaluru, Karnataka 560043. HBR Layout, Kalyan Nagar, Thanisandra and Kammanahalli references describe nearby-area searches, not separate Riva branches. Sunday closed.",
     "",
-    "Canonical policy: location and keyword aliases permanently redirect to the main treatment guide. Cite the canonical destination, not the alias.",
+    "Canonical policy: use the www.rivaskinclinic.com treatment guides. Location and keyword aliases redirect to the main guide. Cite the canonical destination, not the alias.",
     "",
     "## Primary pages",
     "",
