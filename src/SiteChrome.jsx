@@ -56,6 +56,15 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
       <div className="site-chrome-shell site-chrome-header-inner">
         <BrandLockup href="/" theme="dark" />
         <SiteSearch onOpen={closeMenu} />
+        <nav id="riva-main-navigation" className={menuOpen ? "site-chrome-nav is-open" : "site-chrome-nav"} aria-label="Main navigation">
+          <Link href="/treatments" onClick={closeMenu}>Treatments</Link>
+          <Link href="/dermatologist-in-bangalore" onClick={closeMenu}>Dr Priyanka</Link>
+          <Link href="/contact" onClick={closeMenu}>Contact &amp; visit</Link>
+        </nav>
+        <a className="site-chrome-header-book site-chrome-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer" onClick={closeMenu} aria-label="Book appointment">
+          <span className="site-chrome-book-full">Book appointment</span>
+          <span className="site-chrome-book-short" aria-hidden="true">Book</span>
+        </a>
         <button
           ref={menuButton}
           className="site-chrome-menu"
@@ -63,20 +72,18 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="riva-main-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={(event) => {
+            const opening = !menuOpen;
+            setMenuOpen(opening);
+            // Keyboard activation should lead into the newly visible navigation.
+            if (opening && event.detail === 0) {
+              requestAnimationFrame(() => headerRef.current?.querySelector("#riva-main-navigation a")?.focus());
+            }
+          }}
         >
           <span />
           <span />
         </button>
-        <nav id="riva-main-navigation" className={menuOpen ? "site-chrome-nav is-open" : "site-chrome-nav"} aria-label="Main navigation">
-          <Link href="/treatments" onClick={closeMenu}>Treatments</Link>
-          <Link href="/videos" className="site-chrome-feature" onClick={closeMenu}>Videos</Link>
-          <Link href="/dermatologist-in-bangalore" onClick={closeMenu}>Dr Priyanka</Link>
-          <Link href="/contact" onClick={closeMenu}>Contact & visit</Link>
-          <a className="site-chrome-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer" onClick={closeMenu}>
-            Book appointment
-          </a>
-        </nav>
       </div>
     </header>
   );
