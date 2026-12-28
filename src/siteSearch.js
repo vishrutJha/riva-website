@@ -5,6 +5,7 @@ export function searchSite(index, query, kind='all') {
   const q=normalizeSearch(query).slice(0,160);
   const words=q.split(' ').filter(Boolean);
   const entries=index.filter(item=>kind==='all'||item.kind===kind);
+  if(!q && kind==='video') return entries.slice(0,12);
   if(!q) return entries.filter(item=>popular.includes(item.href)).sort((a,b)=>popular.indexOf(a.href)-popular.indexOf(b.href));
   return entries.map(item=>{
     const title=normalizeSearch(item.title), aliases=(item.keywords||[]).map(normalizeSearch);

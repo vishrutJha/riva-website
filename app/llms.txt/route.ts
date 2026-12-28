@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from "../../src/siteOrigin.js";
 import { getAllTreatments, treatmentCategories } from "../../src/treatmentData";
 import { getTreatmentContent } from "../../src/treatmentContent";
+import { videoRegistry, videoPath } from "../../src/videoRegistry.js";
 
 const baseUrl = SITE_ORIGIN;
 
@@ -42,9 +43,16 @@ export function GET() {
     ...treatmentCategories.map((category) => link(category.title, `/treatments/${category.slug}`, category.summary)),
     "",
     ...treatmentSections,
+    "## Patient education videos",
+    "",
+    link("All videos", "/videos", "Short illustrated videos, each with a written explanation and a related treatment guide."),
+    ...videoRegistry.map(video => link(video.title, videoPath(video), video.description)),
+    "",
     "## Machine-readable resources",
     "",
     link("XML sitemap", "/sitemap.xml", "Canonical URL inventory for the public site."),
+    link("Video sitemap", "/video-sitemap.xml", "Canonical video watch pages and media metadata."),
+    link("Video feed", "/video-feed.xml", "Media RSS feed for video discovery."),
     link("Robots policy", "/robots.txt", "Crawler access and sitemap declaration."),
     "",
     "## Additional resources",

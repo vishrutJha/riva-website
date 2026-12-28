@@ -1,5 +1,7 @@
 "use client";
 
+import TreatmentVideoLink from "./TreatmentVideoLink.jsx";
+
 import { SpecialistTreatmentContext } from "./TreatmentGuideParts.jsx";
 
 import { useState } from "react";
@@ -71,6 +73,7 @@ export default function AcneScarTreatmentDetail({ treatment, pageUrl, profile, r
                 Your browser does not support embedded video.
               </video>
               <figcaption id="subcision-caption">See how subcision addresses tethering beneath selected depressed scars. This schematic illustrates the mechanism, not a predicted outcome.</figcaption>
+              <TreatmentVideoLink slug="acne-scar-treatment"/>
               <p id="subcision-description">A cross-section shows a depressed scar held down by fibrous bands. The bands separate to illustrate release, not cosmetic improvement. A dermatologist reviews the skin after healing.</p>
             </figure>
           </div>

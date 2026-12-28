@@ -1,3 +1,4 @@
+import TreatmentVideoLink from "./TreatmentVideoLink.jsx";
 export function MelasmaMaintenanceExplainer() {
   return (
     <section className="treatment-detail-section melasma-mechanism" id="why-melasma-needs-maintenance" aria-labelledby="melasma-mechanism-heading">
@@ -10,6 +11,7 @@ export function MelasmaMaintenanceExplainer() {
               Your browser does not support embedded video. Read the explanation alongside it.
             </video>
             <figcaption id="melasma-video-caption">Why melasma can return: a 20-second schematic of excess pigment, possible gradual improvement and ongoing maintenance; not a patient result.</figcaption>
+              <TreatmentVideoLink slug="melasma-treatment"/>
           </figure>
         </div>
         <div>

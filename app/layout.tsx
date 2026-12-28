@@ -6,6 +6,7 @@ import "../src/styles.css";
 import "../src/clinic.css";
 import "../src/refinements.css";
 import "../src/practiceInfographics.css";
+import "../src/videoLibrary.css";
 
 const origin = SITE_ORIGIN;
 

@@ -1,3 +1,4 @@
+import TreatmentVideoLink from "./TreatmentVideoLink.jsx";
 import { APPOINTMENT_URL } from "./SiteChrome.jsx";
 
 export function HairFallConsultationExplainer() {
@@ -13,6 +14,7 @@ export function HairFallConsultationExplainer() {
               Your browser does not support embedded video. Read the explanation alongside it.
             </video>
             <figcaption id="hair-fall-video-caption">Hair fall or hair loss? A 34-second illustrated guide to common hair loss patterns and why scalp assessment matters. Illustrations show possible clues, not confirmed diagnoses.</figcaption>
+              <TreatmentVideoLink slug="hair-fall-consultation"/>
           </figure>
           <a className="riva-button riva-button-primary hair-fall-consultation-cta" href={APPOINTMENT_URL} target="_blank" rel="noreferrer">Book a hair and scalp consultation at Riva, Hennur</a>
         </div>

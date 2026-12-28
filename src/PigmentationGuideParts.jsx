@@ -1,3 +1,4 @@
+import TreatmentVideoLink from "./TreatmentVideoLink.jsx";
 export function PigmentationMechanism() {
   return (
     <section className="treatment-detail-section pigmentation-mechanism" id="why-dark-marks-persist" aria-labelledby="pigmentation-mechanism-heading">
@@ -10,6 +11,7 @@ export function PigmentationMechanism() {
               Your browser does not support embedded video. Read the explanation alongside it.
             </video>
             <figcaption id="pigmentation-video-caption">Why marks can outlast inflammation. 20-second silent, captioned illustration of post-inflammatory hyperpigmentation; individual pigment patterns and response vary.</figcaption>
+              <TreatmentVideoLink slug="pigmentation-treatment"/>
           </figure>
         </div>
         <div>

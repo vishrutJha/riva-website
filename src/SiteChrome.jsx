@@ -70,6 +70,7 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
         </button>
         <nav id="riva-main-navigation" className={menuOpen ? "site-chrome-nav is-open" : "site-chrome-nav"} aria-label="Main navigation">
           <Link href="/treatments" onClick={closeMenu}>Treatments</Link>
+          <Link href="/videos" className="site-chrome-feature" onClick={closeMenu}>Videos</Link>
           <Link href="/dermatologist-in-bangalore" onClick={closeMenu}>Dr Priyanka</Link>
           <Link href="/contact" onClick={closeMenu}>Contact & visit</Link>
           <a className="site-chrome-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer" onClick={closeMenu}>
@@ -175,7 +176,7 @@ export function SiteFooter({ bookingHref, evidenceNote }) {
         </div>
         <details className="site-chrome-explore">
           <summary>Explore Riva<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></summary>
-          <nav aria-label="Footer navigation"><Link href="/">Clinic home</Link><Link href="/dermatologist-in-bangalore">Dr Priyanka</Link><Link href="/treatments">All treatments</Link><Link href="/treatments/laser-hair-reduction">Laser hair reduction</Link><Link href="/treatments/sculptra">Sculptra</Link><Link href="/contact">Contact us</Link><Link href="/visit">Visit the clinic</Link></nav>
+          <nav aria-label="Footer navigation"><Link href="/">Clinic home</Link><Link href="/dermatologist-in-bangalore">Dr Priyanka</Link><Link href="/treatments">All treatments</Link><Link href="/videos">Treatment videos</Link><Link href="/treatments/laser-hair-reduction">Laser hair reduction</Link><Link href="/treatments/sculptra">Sculptra</Link><Link href="/contact">Contact us</Link><Link href="/visit">Visit the clinic</Link></nav>
         </details>
       </div>
       <div className="site-chrome-shell site-chrome-footer-bottom">

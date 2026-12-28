@@ -358,6 +358,7 @@ export default function ClinicHome({ pageUrl }) {
               <a className="riva-button riva-button-secondary" href="/treatments">
                 View all treatments at Riva <Arrow size={17} />
               </a>
+              <a className="riva-button riva-button-secondary" href="/videos">Watch treatment videos</a>
             </div>
           </div>
         </section>

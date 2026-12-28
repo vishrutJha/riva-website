@@ -151,6 +151,14 @@ For GitHub-connected Workers Builds, use repository root `/`, build command `pnp
 
 Official references: [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/), [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/), [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
+## Video discovery and webmaster setup
+
+The video registry is `src/videoRegistry.js`. After approval, add one actual video entry (unique watch and treatment slug, stable local MP4/poster, actual dimensions, duration and bytes, publication date, title, description, accessible written explanation and citations), plus a contextually placed link from the corresponding treatment guide. The watch routes, `VideoObject`, internal search and XML/feed outputs derive from this registry; no manual duplicate page metadata is needed. See [video release contract](docs/discovery/03-video-and-release.md).
+
+- Video library: [https://www.rivaskinclinic.com/videos](https://www.rivaskinclinic.com/videos)
+- Standard sitemap: `/sitemap.xml`; video sitemap: `/video-sitemap.xml`; Bing media RSS: `/video-feed.xml`.
+- After approved publication, submit canonical sitemaps in authorized Google Search Console and Bing Webmaster Tools, and verify the media routes. See [webmaster checklist](docs/discovery/04-webmaster-baseline.md). Indexing and ranking are not guaranteed. Keep pending submissions and unavailable access explicit.
+
 ## Medical content maintenance
 
 Update treatment claims from appropriate primary sources and local device or product information. Discuss suitability, expected response, limitations and risks without guaranteed outcomes. Add a named clinical reviewer or review date only after an actual documented review. Maintain accurate clinic contact details, hours, service availability and canonical URLs across the visible pages and structured data.

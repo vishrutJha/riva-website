@@ -1,5 +1,7 @@
 "use client";
 
+import TreatmentVideoLink from "./TreatmentVideoLink.jsx";
+
 import { localAreaSchema } from "./localAreas.js";
 import { treatmentEvidence } from "./treatmentSchema.js";
 
@@ -242,6 +244,7 @@ export default function LaserHairReduction({ pageUrl, treatment, profile, relate
                   Your browser does not support embedded video. Read the explanation alongside it.
                 </video>
                 <figcaption id="laser-video-caption">How laser targets the root • 35-second silent, captioned illustration.</figcaption>
+              <TreatmentVideoLink slug="laser-hair-reduction"/>
                 <p>Conceptual illustration, not a patient outcome or treatment setting guide.</p>
               </figure>
               <div className="laser-copy laser-explainer-copy" id="laser-video-description">

@@ -8,11 +8,11 @@ import {getSitemapEntries} from '../src/sitemapData.js';
 const treatments=getAllTreatments();
 const metadata=[...Object.values(primaryPageMetadata),getCategoryMetadata(),...treatmentCategories.map(getCategoryMetadata),...treatments.map(getTreatmentMetadata)];
 
-test('all 58 canonical pages have distinct, complete search and sharing metadata',()=>{
+test('all 58 original treatment and clinic pages have distinct, complete search and sharing metadata',()=>{
   assert.equal(metadata.length,58);
   assert.equal(new Set(metadata.map(m=>m.title)).size,58);
   assert.equal(new Set(metadata.map(m=>m.description)).size,58);
-  assert.deepEqual(new Set(metadata.map(m=>m.alternates.canonical)),new Set(getSitemapEntries().map(e=>new URL(e.url).pathname)));
+  assert.deepEqual(new Set(metadata.map(m=>m.alternates.canonical)),new Set(getSitemapEntries().map(e=>new URL(e.url).pathname).filter(p=>p!=='/videos'&&!p.startsWith('/videos/'))));
   for(const m of metadata){
     assert.ok(m.title.length>25&&m.title.length<=85,m.title);
     assert.ok(m.description.length>=110&&m.description.length<=180,`${m.alternates.canonical}: ${m.description.length}`);

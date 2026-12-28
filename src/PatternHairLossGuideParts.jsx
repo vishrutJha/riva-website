@@ -1,3 +1,4 @@
+import TreatmentVideoLink from "./TreatmentVideoLink.jsx";
 import { APPOINTMENT_URL } from "./SiteChrome.jsx";
 
 export function PatternHairLossExplainer() {
@@ -12,6 +13,7 @@ export function PatternHairLossExplainer() {
               Your browser does not support embedded video. Read the explanation alongside it.
             </video>
             <figcaption id="pattern-hair-loss-video-caption">Why does my hair look thinner? An illustration of follicle miniaturisation, not a patient result. Pattern hair loss can change the thickness and length of each strand.</figcaption>
+              <TreatmentVideoLink slug="pattern-hair-loss-treatment"/>
           </figure>
           <a className="riva-button riva-button-primary pattern-hair-loss-cta" href={APPOINTMENT_URL} target="_blank" rel="noreferrer">Book a hair and scalp consultation at Riva, Hennur</a>
         </div>

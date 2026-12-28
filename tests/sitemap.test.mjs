@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { getSitemapEntries, SITE_ORIGIN, SITEMAP_URL } from '../src/sitemapData.js';
 import { getAllTreatments, treatmentCategories } from '../src/treatmentData.js';
 import { TREATMENT_UPDATED } from '../src/treatmentContent/index.js';
+import { videoRegistry, videoPath } from '../src/videoRegistry.js';
 import { resolveTreatmentAlias } from '../src/treatmentAliases.js';
 
 const entries = getSitemapEntries();
@@ -13,10 +14,10 @@ test('sitemap includes every concrete public page and dynamic treatment exactly 
   const concretePages = readdirSync(new URL('../app/', import.meta.url), {recursive: true})
     .filter(path => path.endsWith('page.tsx') && !path.includes('['))
     .map(path => '/' + path.replace(/(^|\/)page\.tsx$/, ''));
-  const expected = new Set([...concretePages, ...getAllTreatments().map(t => t.href)]);
+  const expected = new Set([...concretePages, ...getAllTreatments().map(t => t.href), ...videoRegistry.map(videoPath)]);
   assert.deepEqual(new Set(paths), expected);
   assert.equal(paths.length, expected.size);
-  assert.equal(entries.length, 58);
+  assert.equal(entries.length, 59 + videoRegistry.length);
   for (const category of treatmentCategories) assert.ok(paths.includes(`/treatments/${category.slug}`));
 });
 
@@ -44,6 +45,6 @@ test('robots and framework XML route use the same sitemap source', () => {
   assert.equal(SITEMAP_URL, `${SITE_ORIGIN}/sitemap.xml`);
   const robots = readFileSync(new URL('../app/robots.ts', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../app/sitemap.ts', import.meta.url), 'utf8');
-  assert.match(robots, /sitemap: SITEMAP_URL/);
+  assert.match(robots, /sitemap: \[SITEMAP_URL, VIDEO_SITEMAP_URL\]/);
   assert.match(sitemap, /return getSitemapEntries\(\)/);
 });

@@ -1,0 +1,71 @@
+.riva-video-page { background:#faf8f3; color:var(--riva-navy); font-family:var(--riva-font); }
+.riva-video-page * { box-sizing:border-box; }
+.riva-video-page main { min-width:0; }
+.riva-video-hub,.riva-video-watch { padding-top:32px; padding-bottom:64px; }
+.riva-video-breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:.9375rem; color:var(--riva-body); margin-bottom:20px; }
+.riva-video-breadcrumb a,.riva-video-related-heading a { color:var(--riva-navy); text-underline-offset:.2em; }
+.riva-video-hub-heading { max-width:720px; margin-bottom:32px; }
+.riva-video-hub-heading h1,.riva-video-watch-heading h1 { font-family:Georgia,serif; font-weight:400; line-height:1.08; letter-spacing:-.035em; margin:0 0 14px; font-size:clamp(2.2rem,5.4vw,4rem); }
+.riva-video-hub-heading p,.riva-video-watch-meta { color:var(--riva-body); font-size:1.0625rem; line-height:1.6; margin:0; }
+.riva-video-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.riva-video-card { min-width:0; border:1px solid var(--riva-border); background:#fffdf9; border-radius:16px; overflow:hidden; }
+.riva-video-card-link { display:flex; flex-direction:column; height:100%; color:inherit; text-decoration:none; }
+.riva-video-card-link:focus-visible { outline:3px solid #8c601c; outline-offset:-3px; }
+.riva-video-thumb { position:relative; padding:14px; background:#f3efe6; border-bottom:1px solid var(--riva-border); }
+.riva-video-thumb img { display:block; width:100%; aspect-ratio:1; height:auto; object-fit:contain; border-radius:9px; }
+.riva-video-duration { position:absolute; bottom:12px; right:12px; background:#142238; color:#fff; padding:5px 9px; font-weight:600; border-radius:5px; font-size:.875rem; font-variant-numeric:tabular-nums; }
+.riva-video-card-copy { padding:20px; display:flex; flex-direction:column; gap:9px; flex:1; }
+.riva-video-topic { margin:0; color:#88573e; font-size:.875rem; font-weight:650; }
+.riva-video-card-copy h2 { font-family:Georgia,serif; font-weight:400; font-size:1.55rem; line-height:1.18; letter-spacing:-.02em; margin:0; }
+.riva-video-card-copy p:not(.riva-video-topic) { margin:0; color:var(--riva-body); font-size:1rem; line-height:1.55; }
+.riva-video-watch-label { margin-top:auto; padding-top:8px; display:inline-flex; align-items:center; gap:8px; color:#142238; font-size:.9375rem; font-weight:650; }
+.riva-video-card-link:hover h2 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.riva-video-hub-note { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin-top:30px; padding-top:22px; border-top:1px solid var(--riva-border); }
+.riva-video-hub-note p { margin:0; color:var(--riva-body); max-width:660px; }
+.riva-video-watch-heading { margin-bottom:20px; max-width:none; }
+.riva-video-watch-heading h1 { font-size:clamp(2rem,3.8vw,3rem); }
+.riva-video-watch-meta { font-size:.9375rem; }
+.riva-watch-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); align-items:start; gap:clamp(22px,4vw,55px); }
+.riva-watch-player { width:100%; max-width:680px; min-width:0; margin:0; }
+.riva-watch-player video { display:block; width:100%; aspect-ratio:1; height:auto; object-fit:contain; background:#f3efe6; border:1px solid var(--riva-border); border-radius:15px; }
+.riva-watch-player figcaption { color:var(--riva-body); font-size:.9375rem; margin-top:10px; line-height:1.55; }
+.riva-watch-info { padding:18px 0; min-width:0; }
+.riva-watch-info h2,.riva-watch-text h2,.riva-video-related-heading h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(1.55rem,3vw,2.15rem); letter-spacing:-.025em; margin:0 0 12px; }
+.riva-watch-info p,.riva-watch-text p,.riva-watch-text li { color:var(--riva-body); font-size:1.0625rem; line-height:1.65; }
+.riva-watch-actions { display:grid; gap:12px; margin:24px 0; }
+.riva-watch-actions .riva-button { white-space:normal; text-align:center; justify-content:center; min-height:48px; }
+.riva-watch-location { font-size:.9375rem!important; }
+.riva-watch-text { max-width:760px; margin:40px 0; padding-top:26px; border-top:1px solid var(--riva-border); }
+.riva-watch-text h2:not(:first-child) { margin-top:28px; }
+.riva-watch-text a,.riva-treatment-video-link { color:var(--riva-navy); text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere; }
+.riva-watch-text ul { padding-left:20px; }
+.riva-video-related { padding-top:25px; border-top:1px solid var(--riva-border); }
+.riva-video-related-heading { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.riva-video-related-heading h2 { margin:0; }
+.riva-treatment-video-link { display:inline-block; min-height:44px; padding:8px 0; margin-top:6px; font-size:.9375rem; font-weight:600; line-height:1.45; }
+.riva-treatment-video-link:focus-visible { outline:3px solid #8c601c; outline-offset:3px; }
+.clinic-all-treatments-link { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+@media(min-width:721px) { .riva-video-watch { padding-top:20px; } .riva-video-watch .riva-video-breadcrumb { margin-bottom:14px; } .riva-watch-player { max-width:min(620px,max(320px,calc(100vh - 285px))); } }
+@media(max-width:900px) { .riva-video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:720px) {
+  .riva-video-hub,.riva-video-watch { padding-top:20px; padding-bottom:40px; }
+  .riva-video-breadcrumb { margin-bottom:16px; }
+  .riva-video-watch-heading { margin-bottom:16px; }
+  .riva-watch-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .riva-watch-info { padding:4px 0; }
+  .riva-watch-text { margin:28px 0; }
+}
+@media(max-width:560px) {
+  .riva-video-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .riva-video-hub-heading { margin-bottom:20px; }
+  .riva-video-card-link { display:grid; grid-template-columns:minmax(96px,34%) minmax(0,1fr); align-items:stretch; }
+  .riva-video-thumb { padding:8px; border-bottom:0; border-right:1px solid var(--riva-border); display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+  .riva-video-thumb img { border-radius:5px; }
+  .riva-video-duration { position:static; align-self:flex-end; padding:3px 7px; }
+  .riva-video-card-copy { padding:12px; gap:6px; min-width:0; }
+  .riva-video-card-copy h2 { font-size:1.25rem; }
+  .riva-video-card-copy p:not(.riva-video-topic) { font-size:.9375rem; line-height:1.48; }
+  .riva-video-watch-label { padding-top:4px; }
+  .riva-watch-actions .riva-button { width:100%; }
+  .riva-video-hub-note .riva-button { width:100%; text-align:center; justify-content:center; }
+}

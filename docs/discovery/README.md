@@ -11,6 +11,7 @@
 | [01-foundation.md](01-foundation.md) | One-time migration, technical video infrastructure, measurement and local profile setup. |
 | [02-ongoing-workflow.md](02-ongoing-workflow.md) | Daily improvement loop and weekly measurement; content, local, video and AI/agent discovery. |
 | [03-video-and-release.md](03-video-and-release.md) | Reusable content record, watch-page metadata, verification and release acceptance. |
+| [04-webmaster-baseline.md](04-webmaster-baseline.md) | One-time submission and consistent weekly baseline; track actual access. |
 
 A foundation task is finished only after its acceptance check passes on production. The ongoing workflow starts with useful research and review drafts even while infrastructure is being completed; never create an indexable placeholder page. After each approved publication, update the actual discovery artifacts and verify them instead of changing dates merely to simulate freshness.
 
