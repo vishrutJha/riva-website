@@ -5,7 +5,7 @@ This is a one-time setup with weekly reporting. It does not authorize external s
 ## Prerequisites and status
 
 - [x] Production canonical: https://www.rivaskinclinic.com; legacy redirects verified 28 Dec 2026.
-- [ ] Video hub, six watch pages, structured data and both feeds released and verified at production URLs.
+- [x] Video hub, six initial watch pages, structured data and both feeds released and verified at production URLs on 28 Dec 2026.
 - [ ] Authenticated access to the correct Riva property in Google Search Console and Bing Webmaster Tools. Current access check (28 Dec 2026 IST): both services opened to signed-out public landing pages; no authenticated property or metrics available. Do not create duplicate properties or infer traffic from search snapshots.
 - [ ] Authorized access to the correct existing analytics property, preserving consent and no patient information.
 

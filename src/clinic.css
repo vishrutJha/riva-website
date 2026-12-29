@@ -3968,9 +3968,9 @@ main[id] { scroll-margin-top:96px; }
 @media (max-width: 760px) { .laser-explainer-grid, .laser-hormone-note, .laser-between-grid, .laser-session-guide { grid-template-columns: minmax(0, 1fr); } .laser-hormone-note, .laser-session-guide { gap: 14px; } }
 
 /* Pigmentation guide: scoped, optional patient-education video. */
-.pigmentation-explainer, .melasma-explainer, .hair-fall-explainer, .pattern-hair-loss-explainer { width: 100%; max-width: 520px; margin: 24px 0 0; min-width: 0; }
-.pigmentation-explainer video, .melasma-explainer video, .hair-fall-explainer video, .pattern-hair-loss-explainer video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 18px; border: 1px solid var(--riva-line); background: var(--riva-ivory); }
-.pigmentation-explainer figcaption, .melasma-explainer figcaption, .hair-fall-explainer figcaption, .pattern-hair-loss-explainer figcaption { margin-top: 12px; color: var(--riva-navy); font-size: .875rem; line-height: 1.55; }
+.pigmentation-explainer, .melasma-explainer, .hair-fall-explainer, .pattern-hair-loss-explainer, .gfc-explainer { width: 100%; max-width: 520px; margin: 24px 0 0; min-width: 0; }
+.pigmentation-explainer video, .melasma-explainer video, .hair-fall-explainer video, .pattern-hair-loss-explainer video, .gfc-explainer video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 18px; border: 1px solid var(--riva-line); background: var(--riva-ivory); }
+.pigmentation-explainer figcaption, .melasma-explainer figcaption, .hair-fall-explainer figcaption, .pattern-hair-loss-explainer figcaption, .gfc-explainer figcaption { margin-top: 12px; color: var(--riva-navy); font-size: .875rem; line-height: 1.55; }
 .pigmentation-mechanism .pigmentation-evidence, .pigmentation-care-plan .pigmentation-evidence, .melasma-mechanism .melasma-evidence, .melasma-maintenance-review .melasma-evidence, .hair-fall-mechanism .hair-fall-evidence, .hair-fall-consultation-plan .hair-fall-evidence, .pattern-hair-loss-mechanism .pattern-hair-loss-evidence, .pattern-hair-loss-review .pattern-hair-loss-evidence { font-size: .9rem; line-height: 1.65; }
 .pigmentation-evidence a, .melasma-evidence a, .hair-fall-evidence a, .pattern-hair-loss-evidence a { text-decoration: underline; text-underline-offset: .2em; }
 .hair-fall-consultation-cta, .pattern-hair-loss-cta { margin-top: 20px; max-width: 100%; white-space: normal; text-align: center; }
@@ -3992,3 +3992,9 @@ main[id] { scroll-margin-top:96px; }
 .scar-subcision-figure figcaption { margin-top: 12px; font-size: .95rem; font-weight: 600; color: var(--riva-navy); line-height: 1.5; }
 .scar-subcision-figure p { margin: 8px 0 0; font-size: .875rem; color: var(--riva-body); line-height: 1.65; }
 @media (max-width: 760px) { .scar-subcision-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* GFC comparison uses the same responsive, user-controlled video frame as the other guides. */
+.gfc-comparison-cta { margin-top: 20px; max-width: 100%; white-space: normal; text-align: center; }
+.gfc-evidence { font-size: .9rem; line-height: 1.6; }
+.gfc-evidence a { text-decoration: underline; text-underline-offset: .2em; }
+.gfc-comparison-review h3 { margin-top: 24px; }

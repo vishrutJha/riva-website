@@ -127,6 +127,7 @@ export const hairContent = {
     sources: [source("Gentile and colleagues: randomized placebo-controlled PRP hair-regrowth trial", "https://pubmed.ncbi.nlm.nih.gov/26400925/"), source("Alves and Grimalt: randomized double-blind half-head PRP study", "https://pubmed.ncbi.nlm.nih.gov/27035501/")]
   },
   "gfc-hair-treatment": {
+    updatedAt: "2026-12-29",
     summary: "GFC stands for growth factor concentrate: an autologous preparation intended to concentrate platelet-derived signalling factors from a blood sample. It is discussed for selected hair-loss patterns, but GFC products and processing methods are not identical. Published hair studies include small and uncontrolled reports. A GFC label alone therefore does not establish predictable regrowth, a universally optimal treatment schedule or superiority to PRP and established medical options.",
     goodFor: ["Selected pattern-loss cases after clinical assessment", "Patients comparing autologous injection options", "An adjunct discussion with realistic evidence expectations"],
     assessment: "Confirm the diagnosis before comparing GFC packages. The consultation should review miniaturisation, active scalp disease, baseline photographs, medication use and any condition affecting blood sampling or injections. Ask which processing system will be used and whether the evidence cited actually studies that preparation rather than a different platelet product.",
@@ -145,7 +146,7 @@ export const hairContent = {
       { question: "Is GFC proven better than PRP?", answer: "A general superiority claim is not established by the available limited, preparation-specific literature. A fair comparison should explain evidence quality and the actual products being compared." },
       { question: "Does GFC replace a diagnosis of hair loss?", answer: "No. Injections may be inappropriate when shedding reflects a temporary trigger or when an inflammatory scalp disorder needs a different treatment." }
     ],
-    sources: [source("Bhargava and colleagues: small growth-factor concentrate hair-loss report", "https://pubmed.ncbi.nlm.nih.gov/39070330/"), source("Cao and colleagues: retrospective concentrated-growth-factor study", "https://pubmed.ncbi.nlm.nih.gov/39169643/")]
+    sources: [source("Bhargava and colleagues: small growth-factor concentrate hair-loss report", "https://pubmed.ncbi.nlm.nih.gov/39070330/"), source("Cao and colleagues: retrospective concentrated-growth-factor study", "https://pubmed.ncbi.nlm.nih.gov/39169643/"), source("Choubey and colleagues: randomized GFC versus PRP comparison with concurrent minoxidil", "https://doi.org/10.25259/JCAS_46_2026"), source("AAD: hair loss diagnosis and treatment", "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat")]
   },
   "qr678-hair-treatment": {
     summary: "QR678 and QR678 Neo are proprietary hair-growth-factor formulations administered through scalp injections. Published studies have reported improvements in selected pattern-hair-loss populations, including a comparative trial and an open-label multicentre study. These reports do not establish a guaranteed response or universal superiority over established care. The exact formulation, diagnosis and quality of supporting evidence should be discussed before choosing an injection programme.",

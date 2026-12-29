@@ -3,7 +3,7 @@ import { SITE_ORIGIN } from './siteOrigin.js';
 // One source of truth for the watch library, HTML, metadata, search and feeds.
 // Date-only values reflect documented release days, not invented clock times.
 // New records must be explicitly approved before entering this production registry.
-export const VIDEO_LIBRARY_UPDATED = '2026-12-28';
+export const VIDEO_LIBRARY_UPDATED = '2026-12-29';
 export const VIDEO_HUB_PATH = '/videos';
 const sources = (entries) => entries.map(([label,url])=>({label,url}));
 export const videoRegistry = [
@@ -94,6 +94,22 @@ export const videoRegistry = [
     ],
     sources:sources([['DermNet: trichoscopy of hair loss','https://dermnetnz.org/topics/trichoscopy-of-generalised-noncicatricial-hair-loss'],['DermNet: female pattern hair loss','https://dermnetnz.org/topics/female-pattern-hair-loss'],['AAD: hair loss diagnosis and treatment','https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat']]),
     keywords:['pattern hair loss','androgenetic alopecia','hair thinning','follicle miniaturisation','widening part'],
+  },
+  {
+    id:'gfc-versus-prp', watchSlug:'gfc-vs-prp-hair-treatment', treatmentSlug:'gfc-hair-treatment', treatmentAnchor:'gfc-versus-prp',
+    topic:'GFC hair treatment', title:'GFC vs PRP for hair loss: what is the difference?',
+    description:'See how PRP retains platelets while GFC collects released growth factors, their shared goal of supporting viable follicles, and why diagnosis and a review plan matter more than marketing labels.',
+    contentPath:'/gfc-hair-treatment/gfc-versus-prp.mp4', posterPath:'/gfc-hair-treatment/gfc-versus-prp-poster.png', durationSeconds:34, byteLength:605142,
+    firstPublishedAt:'2026-12-29', watchModifiedAt:'2026-12-29', width:1080, height:1080, language:'en-IN',
+    transcript:[
+      'PRP or GFC? Same blood, different preparation. What actually reaches the scalp? A blood drop branches to PRP and GFC.',
+      'Platelets versus released signals. PRP, platelet-rich plasma, contains platelets. GFC, growth factor concentrate, collects released factors. Both come from your blood. Processing systems vary. The vials illustrate platelet and signal symbols, not a concentration scale.',
+      'Different preparation, shared goal. Growth-factor signals may support existing, viable follicles. The scalp schematic is not a prediction of regrowth.',
+      'Concentrated does not mean guaranteed. Which type of hair loss is it? What other treatment is needed? How will progress be measured? Studies are promising, but no preparation is proven best for everyone.',
+      'Which option fits your hair loss? Book a dermatologist-led hair consultation in Hennur, or learn more on the Riva GFC treatment page.'
+    ],
+    sources:sources([['Choubey and colleagues: randomized GFC versus PRP comparison','https://doi.org/10.25259/JCAS_46_2026'],['Bhargava and colleagues: small GFC report','https://pubmed.ncbi.nlm.nih.gov/39070330/'],['AAD: hair loss diagnosis and treatment','https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat']]),
+    keywords:['GFC hair treatment difference','PRP vs GFC','growth factor concentrate','platelet rich plasma','pattern hair loss'],
   },
 ];
 

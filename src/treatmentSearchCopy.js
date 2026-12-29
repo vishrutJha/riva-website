@@ -20,7 +20,7 @@ export const treatmentSearchCopy = {
   'alopecia-treatment':['Alopecia Treatment','Alopecia care begins with the cause: patchy, diffuse or scarring hair loss, examination, investigations and diagnosis-led treatment.'],
   'dandruff-and-scalp-treatment':['Dandruff & Scalp Treatment','Dandruff and itchy scalp care: diagnosis, medicated shampoos, inflammatory scalp conditions, flare control and when to seek review.'],
   'prp-hair-treatment':['PRP Hair Treatment','PRP hair treatment: who may benefit, blood preparation and scalp injections, session planning, recovery, evidence and realistic results.'],
-  'gfc-hair-treatment':['GFC Hair Treatment','GFC hair treatment explained: growth-factor concentrate, suitability, procedure steps, session planning, aftercare and evidence limits.'],
+  'gfc-hair-treatment':['GFC Hair Treatment','GFC hair treatment explained: PRP versus GFC, suitability, evidence, recovery and how progress is reviewed.'],
   'qr678-hair-treatment':['QR678 Hair Treatment','QR678 hair treatment: understand the proprietary formulation, suitability, scalp injection course, possible risks and evidence limits.'],
   'scalp-microneedling':['Scalp Microneedling','Scalp microneedling for selected hair-loss plans: its role alongside medical care, treatment spacing, recovery and safety considerations.'],
   'low-level-light-therapy':['Low-Level Light Therapy for Hair','Low-level light therapy for hair loss: device selection, regular use, evidence, expected timelines and its role alongside medical treatment.'],

@@ -1,0 +1,44 @@
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getTreatmentContent } from '../src/treatmentContent/index.js';
+import { getTreatment } from '../src/treatmentData.js';
+import { getTreatmentMetadata } from '../src/treatmentSeo.js';
+import { treatmentEvidence } from '../src/treatmentSchema.js';
+import { getTreatmentVideo,videoPath } from '../src/videoRegistry.js';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url));
+const guide=read('src/GfcTreatmentDetail.jsx').toString();
+const hash=b=>createHash('sha256').update(b).digest('hex');
+
+test('GFC custom guide replaces automatic animation with opt-in approved comparison video',()=>{
+  assert.match(guide,/id="gfc-versus-prp"/);
+  assert.match(guide,/id="gfc-compare-response"/);
+  assert.match(guide,/<video controls playsInline muted preload="metadata" poster="\/gfc-hair-treatment\/gfc-versus-prp-poster.png"/);
+  assert.doesNotMatch(guide,/<video[^>]*(?:autoPlay|loop)/);
+  assert.doesNotMatch(guide,/GfcMechanismAnimation/);
+  assert.match(guide,/aria-describedby="gfc-video-caption gfc-video-description"/);
+  assert.match(guide,/id="gfc-video-description"/);
+  assert.match(guide,/href=\{APPOINTMENT_URL\}[^>]*>Book a hair and scalp consultation at Riva, Hennur/);
+  const v=getTreatmentVideo('gfc-hair-treatment');
+  assert.equal(videoPath(v),'/videos/gfc-vs-prp-hair-treatment');
+  assert.equal(v.treatmentAnchor,'gfc-versus-prp');
+  assert.equal(v.firstPublishedAt,'2026-12-29');
+  const video=read('public'+v.contentPath),poster=read('public'+v.posterPath);
+  assert.equal(video.length,605142);
+  assert.equal(hash(video),'c3172ecca2a2ff283ffdf48cdb4bd2136a2d3df5eb3fad78c0c3768fe82b55d0');
+  assert.equal(hash(poster),'45129b7a50e8673fe178b32723a48d881ac9e180a6ce67fca105eb925bad1bed');
+});
+test('GFC FAQ and evidence use matching shared visible and schema inventory',()=>{
+  const block=guide.split('const faqs = [')[1].split('];')[0];
+  const questions=[...block.matchAll(/question: "([^"]+)"/g)].map(m=>m[1]);
+  const profile=getTreatmentContent('gfc-hair-treatment');
+  const all=[...questions,...profile.faqs.map(f=>f.question)];
+  assert.equal(questions.length,12); assert.equal(all.length,15); assert.equal(new Set(all).size,15);
+  assert.match(guide,/mainEntity: \[\.\.\.faqs, \s*\.\.\.\(profile\?\.faqs \|\| \[\]\)\]\.map/);
+  assert.match(guide,/faqs\.map\(item=>/);
+  assert.ok(profile.sources.some(s=>s.url==='https://doi.org/10.25259/JCAS_46_2026'));
+  assert.equal(treatmentEvidence(profile).dateModified,'2026-12-29');
+  assert.equal(getTreatmentMetadata(getTreatment('gfc-hair-treatment')).openGraph.modifiedTime,'2026-12-29T00:00:00+05:30');
+  assert.equal(getTreatmentContent('prp-hair-treatment').updatedAt,undefined);
+});
