@@ -9,6 +9,7 @@ import SiteSearch from "./SiteSearch.jsx";
 import { BrandLockup } from "./Brand.jsx";
 import { TreatmentMenu, ExploreMenu, GroupedFooterNavigation, NavigationChevron } from "./NavigationGroups.jsx";
 import { treatmentNavigationGroups } from "./navigationGroups.js";
+import { nextHeaderFloatingState } from "./headerScrollState.js";
 
 export const APPOINTMENT_URL = "https://www.eka.care/doctor/priyanka-karagaiah-dermatologist-bangalore/calendar";
 export const DIRECTIONS_URL = "https://www.google.com/maps/dir/?api=1&destination=13.031171%2C77.6353213&travelmode=driving&dir_action=navigate";
@@ -36,6 +37,7 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
   const treatmentsButton = useRef(null);
   const exploreButton = useRef(null);
   const [activeMenu, setActiveMenu] = useState(null);
+  const [floating, setFloating] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const closeMenu = () => { setMenuOpen(false); setActiveMenu(null); setSelectedCategory(null); };
 
@@ -82,8 +84,33 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
     return () => desktop.removeEventListener("change", onBreakpoint);
   }, [setMenuOpen]);
 
+  useEffect(() => {
+    // Only update React when crossing a threshold, not on every scroll frame.
+    let current = false;
+    let frame = null;
+    const sync = () => {
+      frame = null;
+      const next = nextHeaderFloatingState(window.scrollY, current);
+      if (next !== current) {
+        current = next;
+        setFloating(next);
+      }
+    };
+    const onScroll = () => {
+      if (frame === null) frame = window.requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pageshow", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pageshow", onScroll);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <header className="site-chrome-header" ref={headerRef} onBlur={event => { if (event.relatedTarget && !headerRef.current?.contains(event.relatedTarget)) closeMenu(); }}>
+    <header className="site-chrome-header" data-floating={floating ? "true" : undefined} ref={headerRef} onBlur={event => { if (event.relatedTarget && !headerRef.current?.contains(event.relatedTarget)) closeMenu(); }}>
       <div className="site-chrome-shell site-chrome-header-inner">
         <BrandLockup href="/" theme="dark" />
         <SiteSearch onOpen={closeMenu} />

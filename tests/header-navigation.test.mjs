@@ -55,3 +55,22 @@ test('footer groups and video links target actual canonical routes and remain di
  assert.match(read('src/ClinicHome.jsx'),/href="\/videos">Watch treatment videos/);
  assert.ok(getVideoSearchEntries().some(x=>x.href==='/videos'));
 });
+
+test('floating header has hysteresis and preserves its document slot and accessible controls',async()=>{
+ const {nextHeaderFloatingState,HEADER_FLOAT_ENTER,HEADER_FLOAT_EXIT}=await import('../src/headerScrollState.js');
+ assert.equal(nextHeaderFloatingState(0,false),false);
+ assert.equal(nextHeaderFloatingState(HEADER_FLOAT_ENTER-1,false),false);
+ assert.equal(nextHeaderFloatingState(HEADER_FLOAT_ENTER,false),true);
+ assert.equal(nextHeaderFloatingState(HEADER_FLOAT_ENTER-1,true),true);
+ assert.equal(nextHeaderFloatingState(HEADER_FLOAT_EXIT+1,true),true);
+ assert.equal(nextHeaderFloatingState(HEADER_FLOAT_EXIT,true),false);
+ const chrome=read('src/SiteChrome.jsx');
+ assert.match(chrome,/data-floating=\{floating \? "true" : undefined\}/);
+ assert.match(chrome,/addEventListener\("scroll", onScroll, \{ passive: true \}\)/);
+ assert.match(chrome,/cancelAnimationFrame\(frame\)/);
+ const css=read('src/clinic.css');
+ assert.match(css,/height:var\(--riva-header-slot\)/);
+ assert.match(css,/--riva-header-slot:77px/);
+ assert.match(css,/\.site-chrome-header\[data-floating="true"\] \.site-chrome-header-inner\s*\{[\s\S]*?pointer-events:auto/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\) \{\s*\.site-chrome-header,\.site-chrome-header-inner \{ transition:none; \}/);
+});
