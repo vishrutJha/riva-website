@@ -52,6 +52,6 @@ test('pattern hair-loss FAQ, sources, and update date are page-specific', () => 
   assert.ok(profile.sources.some(s=>s.url==='https://dermnetnz.org/topics/female-pattern-hair-loss'));
   assert.equal(treatmentEvidence(profile).dateModified,'2026-12-28');
   assert.equal(getTreatmentMetadata(treatment).openGraph.modifiedTime,'2026-12-28T00:00:00+05:30');
-  assert.equal(getTreatmentContent('hair-fall-consultation').updatedAt,'2026-12-26');
+  assert.equal(getTreatmentContent('hair-fall-consultation').updatedAt,'2026-12-29');
   assert.equal(getTreatmentContent('alopecia-treatment').updatedAt,undefined);
 });

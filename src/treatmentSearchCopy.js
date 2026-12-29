@@ -15,7 +15,7 @@ export const treatmentSearchCopy = {
   'wart-corn-skin-tag-and-mole-removal':['Wart, Skin Tag & Mole Removal','Wart, corn, skin-tag and mole removal: assessment before removal, technique choices, healing, scarring risks and when testing is needed.'],
   'cyst-excision':['Cyst Excision','Skin cyst excision explained: assessment, local anaesthesia, removal, wound care, stitches, scarring and the possibility of recurrence.'],
   'milia-and-comedone-extraction':['Milia & Comedone Extraction','Milia and comedone extraction: identify suitable bumps and blocked pores, understand professional removal, aftercare and recurrence.'],
-  'hair-fall-consultation':['Hair Fall Consultation','Hair fall assessment: shedding patterns, scalp examination, relevant blood tests and medical or procedural options after diagnosis.'],
+  'hair-fall-consultation':['Hair Fall & Hair Loss Treatment','Consult Dr Priyanka for hair fall, thinning or alopecia. Explore causes, personalised medical care, PRP, GFC and hair restoration.'],
   'pattern-hair-loss-treatment':['Pattern Hair Loss Treatment','Pattern hair loss care for women and men: diagnosis, medical treatments, selected procedures, response timelines and maintenance.'],
   'alopecia-treatment':['Alopecia Treatment','Alopecia care begins with the cause: patchy, diffuse or scarring hair loss, examination, investigations and diagnosis-led treatment.'],
   'dandruff-and-scalp-treatment':['Dandruff & Scalp Treatment','Dandruff and itchy scalp care: diagnosis, medicated shampoos, inflammatory scalp conditions, flare control and when to seek review.'],

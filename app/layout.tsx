@@ -7,6 +7,7 @@ import "../src/clinic.css";
 import "../src/refinements.css";
 import "../src/practiceInfographics.css";
 import "../src/videoLibrary.css";
+import "../src/hairFallGuide.css";
 
 const origin = SITE_ORIGIN;
 

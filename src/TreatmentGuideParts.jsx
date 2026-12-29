@@ -13,7 +13,7 @@ export function TreatmentLocalCare({treatment}) {
 
 export function TreatmentReferences({profile}) {
   if (!profile?.sources?.length) return null;
-  return <section className="treatment-references" id="evidence-sources"><div className="site-chrome-shell"><h2>Sources and further reading</h2><p>References describe general evidence and safety. A linked product, device or procedure is not a confirmation of availability or suitability at Riva.</p><ul>{profile.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul><TreatmentProvenance updatedAt={profile.updatedAt} /></div></section>;
+  return <section className="treatment-references" id="evidence-sources"><div className="site-chrome-shell"><h2>Sources and further reading</h2><p>References describe general evidence and safety. A linked product, device or procedure is not a confirmation of availability or suitability at Riva.</p>{profile.compactReferences ? <details className="hair-fall-reference-details"><summary>View clinical references</summary><ul>{profile.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></details> : <ul>{profile.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>}<TreatmentProvenance updatedAt={profile.updatedAt} /></div></section>;
 }
 
 export function RelatedTreatmentLinks({related}) {
