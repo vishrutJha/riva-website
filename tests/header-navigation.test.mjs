@@ -71,6 +71,24 @@ test('floating header has hysteresis and preserves its document slot and accessi
  const css=read('src/clinic.css');
  assert.match(css,/height:var\(--riva-header-slot\)/);
  assert.match(css,/--riva-header-slot:77px/);
- assert.match(css,/\.site-chrome-header\[data-floating="true"\] \.site-chrome-header-inner\s*\{[\s\S]*?pointer-events:auto/);
- assert.match(css,/@media\(prefers-reduced-motion:reduce\) \{\s*\.site-chrome-header,\.site-chrome-header-inner \{ transition:none; \}/);
+ assert.match(css,/\.site-chrome-header-inner\s*\{[^}]*pointer-events:auto/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\) \{\s*\.site-chrome-header,\.site-chrome-header::before,[^}]*transition:none/);
+});
+
+test('floating header morphs the same glass surface and preserves the dropdown containing block',()=>{
+ const css=read('src/clinic.css').split('/* A single, persistent glass surface')[1];
+ assert.ok(css);
+ const base=css.match(/\.site-chrome-header::before\s*\{([^}]+)\}/)?.[1];
+ const floating=css.match(/\.site-chrome-header\[data-floating="true"\]::before\s*\{([^}]+)\}/)?.[1];
+ assert.match(base,/content:""/);
+ assert.match(base,/inset:0/);
+ assert.match(base,/transition:top var\(--riva-header-motion\).*border-radius/);
+ assert.match(floating,/top:var\(--riva-island-inset\)/);
+ assert.match(floating,/border-radius:var\(--riva-island-radius\)/);
+ assert.doesNotMatch(floating,/content:|backdrop-filter:|position:/);
+ assert.doesNotMatch(css,/\.site-chrome-header\[data-floating="true"\] \.site-chrome-header-inner\s*\{[^}]*position:/);
+ assert.match(css,/transition:flex-basis var\(--riva-header-motion\)/);
+ assert.match(css,/transition:width var\(--riva-header-motion\),height var\(--riva-header-motion\)/);
+ assert.match(css,/transition:font-size var\(--riva-header-motion\),letter-spacing/);
+ assert.match(css,/transition:top var\(--riva-header-motion\),border-radius/);
 });
