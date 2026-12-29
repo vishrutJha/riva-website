@@ -3998,3 +3998,81 @@ main[id] { scroll-margin-top:96px; }
 .gfc-evidence { font-size: .9rem; line-height: 1.6; }
 .gfc-evidence a { text-decoration: underline; text-underline-offset: .2em; }
 .gfc-comparison-review h3 { margin-top: 24px; }
+
+/* Patient-first navigation: layered treatment catalogue and an education/clinic disclosure. */
+.site-chrome-nav .riva-nav-toggle { display:inline-flex; align-items:center; justify-content:space-between; gap:6px; min-height:44px; padding:0; border:0; background:transparent; color:var(--riva-navy); font:inherit; font-size:.875rem; font-weight:750; white-space:nowrap; cursor:pointer; }
+.site-chrome-nav .riva-nav-toggle:hover,.site-chrome-nav .riva-nav-toggle[aria-expanded="true"] { color:#80570f; }
+.riva-navigation-chevron { flex:none; transition:transform 150ms ease; }
+.riva-navigation-chevron.is-right { transform:rotate(-90deg); }
+.riva-nav-toggle[aria-expanded="true"] > .riva-navigation-chevron { transform:rotate(180deg); }
+.riva-nav-panel[hidden],.riva-category-panel[hidden] { display:none !important; }
+.site-chrome-nav :is(a,button):focus-visible,.riva-footer-navigation :is(a,summary):focus-visible { outline:3px solid #a66e08; outline-offset:3px; border-radius:4px; }
+.riva-nav-panel { position:absolute; top:100%; left:50%; transform:translateX(-50%); width:min(1040px,calc(100vw - 48px)); max-height:calc(100dvh - 98px); overflow-y:auto; overscroll-behavior:contain; border:1px solid var(--riva-border); border-radius:0 0 16px 16px; padding:24px 28px 26px; background:#fffdf9; box-shadow:0 16px 36px rgba(20,34,56,.15); color:var(--riva-navy); }
+.riva-nav-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding:0 0 18px; margin-bottom:18px; border-bottom:1px solid var(--riva-border); }
+.riva-nav-panel h2 { margin:0 0 4px; font-family:var(--riva-font); font-size:1.125rem; font-weight:700; line-height:1.35; letter-spacing:-.01em; color:var(--riva-navy); }
+.riva-nav-panel p { margin:0; color:#536276; font-size:.875rem; line-height:1.55; }
+.site-chrome-nav .riva-nav-overview { min-height:44px; color:#80570f; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.riva-treatment-menu-grid { display:grid; grid-template-columns:minmax(210px,.78fr) minmax(0,2fr); grid-template-rows:repeat(var(--category-count),minmax(48px,auto)); column-gap:26px; align-items:start; }
+.riva-treatment-menu-group { display:contents; }
+.riva-category-toggle { grid-column:1; grid-row:var(--category-row); display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; width:100%; min-height:48px; padding:10px 12px; border:0; border-radius:8px; text-align:left; background:transparent; color:var(--riva-navy); font-family:var(--riva-font); font-size:.9375rem; font-weight:650; cursor:pointer; }
+.riva-category-toggle:hover { background:#f4f1eb; color:#80570f; }
+.riva-category-toggle[aria-expanded="true"] { background:#eee8db; color:var(--riva-navy); }
+.riva-category-panel { grid-column:2; grid-row:1 / -1; min-width:0; padding:0 0 0 24px; border-left:1px solid var(--riva-border); align-self:stretch; }
+.riva-category-heading h3 { margin:0; font-family:var(--riva-font); font-size:1rem; font-weight:700; }
+.site-chrome-nav .riva-category-heading h3 a { gap:4px; font-weight:700; min-height:36px; color:#80570f; }
+.riva-category-heading p { margin:2px 0 10px; }
+.riva-navigation-links { display:grid; gap:0; margin:0; padding:0; list-style:none; }
+.riva-category-panel .riva-navigation-links { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:22px; }
+.site-chrome-nav .riva-navigation-links a { display:flex; align-items:center; min-height:44px; padding:8px 0; font-size:.875rem; font-weight:550; line-height:1.4; white-space:normal; overflow-wrap:anywhere; }
+.site-chrome-nav .riva-navigation-links a:hover { text-decoration:underline; text-underline-offset:3px; }
+.riva-explore-panel { width:min(710px,calc(100vw - 48px)); }
+.riva-explore-menu-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:28px; }
+.riva-explore-menu-grid > section + section { border-left:1px solid var(--riva-border); padding-left:25px; }
+.site-chrome-nav .riva-video-hub-link { display:flex; justify-content:space-between; align-items:center; font-size:1rem; font-weight:700; color:#80570f; text-decoration:underline; text-underline-offset:3px; }
+.riva-explore-menu-grid p { margin:0 0 8px; }
+
+/* Footer: one always-visible video hub action, grouped canonical links below. */
+.site-chrome-footer-main { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px 72px; }
+.riva-footer-navigation { grid-column:1 / -1; min-width:0; border-top:1px solid #c9c8c1; padding-top:22px; }
+.riva-footer-navigation-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin:0 0 16px; }
+.riva-footer-navigation-heading h2 { margin:0; color:var(--riva-navy); font-family:var(--riva-font); font-size:1.25rem; font-weight:700; letter-spacing:-.015em; }
+.site-chrome-footer .riva-footer-video-link { display:inline-flex; align-items:center; gap:7px; min-height:44px; font-size:.9375rem; color:#80570f; text-decoration:underline; text-underline-offset:3px; font-weight:700; }
+.riva-footer-navigation-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px 28px; }
+.riva-footer-group { min-width:0; }
+.riva-footer-group summary { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; margin:0 0 5px; padding:8px 0; font-family:var(--riva-font); font-size:1rem; line-height:1.25; color:var(--riva-navy); font-weight:700; list-style:none; cursor:pointer; }
+.riva-footer-group summary::-webkit-details-marker { display:none; }
+.riva-footer-group[open] summary svg { transform:rotate(180deg); }
+.site-chrome-footer .riva-footer-group .riva-navigation-links a { display:flex; align-items:center; min-height:44px; padding:6px 0; font-size:.9rem; line-height:1.5; font-weight:500; overflow-wrap:anywhere; }
+.site-chrome-footer .riva-footer-group .riva-navigation-links a:hover { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:1120px) {
+  .site-chrome-nav.is-open { align-items:start; }
+  .site-chrome-nav .riva-nav-toggle,.site-chrome-nav .riva-nav-direct { width:100%; min-height:48px; padding:12px 8px; border-bottom:1px solid var(--riva-border); font-size:1rem; }
+  .riva-nav-panel { position:static; transform:none; width:100%; max-height:none; overflow:visible; border:0; border-radius:0; box-shadow:none; background:transparent; padding:14px 8px 18px; }
+  .riva-nav-panel-heading { gap:10px; padding-bottom:12px; margin-bottom:7px; flex-wrap:wrap; }
+  .site-chrome-nav .riva-nav-overview { padding:0; border:0; }
+  .riva-treatment-menu-grid { display:block; }
+  .riva-treatment-menu-group { display:block; border-bottom:1px solid var(--riva-border); }
+  .riva-category-toggle { padding:12px 4px; border-radius:0; }
+  .riva-category-toggle[aria-expanded="true"] > svg { transform:rotate(180deg); }
+  .riva-category-toggle[aria-expanded="false"] > svg { transform:none; }
+  .riva-category-panel { padding:4px 4px 12px 12px; border-left:0; }
+  .riva-category-panel .riva-navigation-links { grid-template-columns:1fr; }
+  .site-chrome-nav .riva-category-heading h3 a { min-height:44px; padding:6px 0; border:0; white-space:normal; }
+  .site-chrome-nav .riva-navigation-links a { font-size:.9375rem; min-height:44px; padding:8px 0; border-bottom:0; }
+  .riva-explore-menu-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .riva-explore-menu-grid > section + section { border-left:0; border-top:1px solid var(--riva-border); padding:16px 0 0; }
+  .site-chrome-nav .riva-video-hub-link { padding:6px 0; border-bottom:0; }
+  .riva-footer-navigation-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:820px) {
+  .site-chrome-footer-main { grid-template-columns:minmax(0,1fr); gap:28px; padding-top:36px; }
+  .riva-footer-navigation { padding-top:14px; }
+  .riva-footer-navigation-heading { margin-bottom:6px; }
+  .riva-footer-navigation-grid { display:block; }
+  .riva-footer-group { border-top:1px solid #c9c8c1; }
+  .riva-footer-group summary { min-height:52px; margin:0; }
+  .riva-footer-group[open] .riva-navigation-links { padding:0 0 10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .riva-navigation-chevron { transition:none; }
+}

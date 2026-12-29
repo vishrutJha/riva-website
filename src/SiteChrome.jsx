@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import SiteSearch from "./SiteSearch.jsx";
 import { BrandLockup } from "./Brand.jsx";
+import { TreatmentMenu, ExploreMenu, GroupedFooterNavigation, NavigationChevron } from "./NavigationGroups.jsx";
+import { treatmentNavigationGroups } from "./navigationGroups.js";
 
 export const APPOINTMENT_URL = "https://www.eka.care/doctor/priyanka-karagaiah-dermatologist-bangalore/calendar";
 export const DIRECTIONS_URL = "https://www.google.com/maps/dir/?api=1&destination=13.031171%2C77.6353213&travelmode=driving&dir_action=navigate";
@@ -31,17 +33,39 @@ export function ConsultIcon({ size = 19 }) {
 export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
   const menuButton = useRef(null);
   const headerRef = useRef(null);
-  const closeMenu = () => setMenuOpen(false);
+  const treatmentsButton = useRef(null);
+  const exploreButton = useRef(null);
+  const [activeMenu, setActiveMenu] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const closeMenu = () => { setMenuOpen(false); setActiveMenu(null); setSelectedCategory(null); };
+
+  const toggleMenu = (name) => {
+    const desktop = window.matchMedia("(min-width: 1121px)").matches;
+    if (activeMenu === name) { setActiveMenu(null); setSelectedCategory(null); return; }
+    setActiveMenu(name);
+    setSelectedCategory(name === "treatments" && desktop ? treatmentNavigationGroups[0]?.slug : null);
+  };
+
+  const chooseCategory = (slug) => {
+    const desktop = window.matchMedia("(min-width: 1121px)").matches;
+    setSelectedCategory(current => !desktop && current === slug ? null : slug);
+  };
 
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    if (!menuOpen && !activeMenu) return undefined;
     const onKeyDown = (event) => {
       if (event.key !== "Escape") return;
-      setMenuOpen(false);
-      menuButton.current?.focus();
+      if (activeMenu) {
+        setActiveMenu(null);
+        setSelectedCategory(null);
+        (activeMenu === "treatments" ? treatmentsButton : exploreButton).current?.focus();
+      } else {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
     };
     const onPointerDown = (event) => {
-      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+      if (!headerRef.current?.contains(event.target)) closeMenu();
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
@@ -49,17 +73,30 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [menuOpen, setMenuOpen]);
+  }, [menuOpen, activeMenu, setMenuOpen]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1121px)");
+    const onBreakpoint = () => { setMenuOpen(false); setActiveMenu(null); setSelectedCategory(null); };
+    desktop.addEventListener("change", onBreakpoint);
+    return () => desktop.removeEventListener("change", onBreakpoint);
+  }, [setMenuOpen]);
 
   return (
-    <header className="site-chrome-header" ref={headerRef}>
+    <header className="site-chrome-header" ref={headerRef} onBlur={event => { if (event.relatedTarget && !headerRef.current?.contains(event.relatedTarget)) closeMenu(); }}>
       <div className="site-chrome-shell site-chrome-header-inner">
         <BrandLockup href="/" theme="dark" />
         <SiteSearch onOpen={closeMenu} />
         <nav id="riva-main-navigation" className={menuOpen ? "site-chrome-nav is-open" : "site-chrome-nav"} aria-label="Main navigation">
-          <Link href="/treatments" onClick={closeMenu}>Treatments</Link>
-          <Link href="/dermatologist-in-bangalore" onClick={closeMenu}>Dr Priyanka</Link>
-          <Link href="/contact" onClick={closeMenu}>Contact &amp; visit</Link>
+          <div className="riva-nav-disclosure">
+            <button ref={treatmentsButton} className="riva-nav-toggle" type="button" aria-expanded={activeMenu === "treatments"} aria-controls="riva-treatments-menu" onClick={() => toggleMenu("treatments")}>Treatments <NavigationChevron/></button>
+            <TreatmentMenu open={activeMenu === "treatments"} selectedCategory={selectedCategory} onCategory={chooseCategory} onNavigate={closeMenu}/>
+          </div>
+          <div className="riva-nav-disclosure">
+            <button ref={exploreButton} className="riva-nav-toggle" type="button" aria-expanded={activeMenu === "explore"} aria-controls="riva-explore-menu" onClick={() => toggleMenu("explore")}>Explore Riva <NavigationChevron/></button>
+            <ExploreMenu open={activeMenu === "explore"} onNavigate={closeMenu}/>
+          </div>
+          <Link className="riva-nav-direct" href="/contact" onClick={closeMenu}>Contact &amp; visit</Link>
         </nav>
         <a className="site-chrome-header-book site-chrome-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer" onClick={closeMenu} aria-label="Book appointment">
           <span className="site-chrome-book-full">Book appointment</span>
@@ -74,10 +111,10 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
           aria-controls="riva-main-navigation"
           onClick={(event) => {
             const opening = !menuOpen;
-            setMenuOpen(opening);
+            if (opening) { setMenuOpen(true); } else { closeMenu(); }
             // Keyboard activation should lead into the newly visible navigation.
             if (opening && event.detail === 0) {
-              requestAnimationFrame(() => headerRef.current?.querySelector("#riva-main-navigation a")?.focus());
+              requestAnimationFrame(() => headerRef.current?.querySelector("#riva-main-navigation button, #riva-main-navigation a")?.focus());
             }
           }}
         >
@@ -181,10 +218,7 @@ export function SiteFooter({ bookingHref, evidenceNote }) {
           <address>Second Floor, #18, next to Hennur Gate<br />Hennur Main Road, Lakshmi Ramaiah Layout<br />HBR Layout 4th Block, Hennur Gardens<br />Bengaluru, Karnataka 560043</address>
           <a className="site-chrome-book site-chrome-footer-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer">Book an appointment</a>
         </div>
-        <details className="site-chrome-explore">
-          <summary>Explore Riva<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></summary>
-          <nav aria-label="Footer navigation"><Link href="/">Clinic home</Link><Link href="/dermatologist-in-bangalore">Dr Priyanka</Link><Link href="/treatments">All treatments</Link><Link href="/videos">Treatment videos</Link><Link href="/treatments/laser-hair-reduction">Laser hair reduction</Link><Link href="/treatments/sculptra">Sculptra</Link><Link href="/contact">Contact us</Link><Link href="/visit">Visit the clinic</Link></nav>
-        </details>
+        <GroupedFooterNavigation />
       </div>
       <div className="site-chrome-shell site-chrome-footer-bottom">
         <p>{evidenceNote || "Educational information only. Consultation is required for diagnosis and treatment."}</p>

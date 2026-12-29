@@ -1,25 +1,57 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {getVideoSearchEntries} from '../src/videoRegistry.js';
+import {getVideoSearchEntries,videoRegistry,videoPath} from '../src/videoRegistry.js';
+import {treatmentCategories,getAllTreatments} from '../src/treatmentData.js';
+import {getSitemapEntries} from '../src/sitemapData.js';
+import {treatmentNavigationGroups,clinicNavigationLinks,videoHubLink,recentVideoLinks,popularTreatmentLinks,footerNavigationGroups} from '../src/navigationGroups.js';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-test('primary header prioritizes patient actions, not video promotion',()=>{
+test('primary navigation groups treatments and education without a showcased video item',()=>{
  const chrome=read('src/SiteChrome.jsx');
  const header=chrome.slice(chrome.indexOf('export function SiteHeader'),chrome.indexOf('export function ClinicMap'));
  const nav=header.match(/<nav id="riva-main-navigation"[\s\S]*?<\/nav>/)?.[0];
  assert.ok(nav);
- assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/treatments','/dermatologist-in-bangalore','/contact']);
- assert.doesNotMatch(header,/href="\/videos"/);
+ assert.match(nav,/aria-controls="riva-treatments-menu".*>Treatments/);
+ assert.match(nav,/aria-controls="riva-explore-menu".*>Explore Riva/);
+ assert.match(nav,/href="\/contact"[^>]*>Contact &amp; visit/);
+ assert.doesNotMatch(nav,/href="\/videos"/);
  assert.match(header,/<SiteSearch onOpen=\{closeMenu\}/);
  assert.match(header,/<\/nav>\s*<a className="site-chrome-header-book[^"]+" href=\{bookingHref\}[^>]*aria-label="Book appointment"/);
  assert.match(header,/aria-expanded=\{menuOpen\}/);
+ assert.match(header,/event.key !== "Escape"/);
+ assert.match(header,/onPointerDown/);
+ assert.match(header,/riva-main-navigation button, #riva-main-navigation a/);
  const css=read('src/clinic.css');
  assert.match(css,/\.site-chrome-header-book\.riva-button\s*\{\s*min-height:44px/);
  assert.match(css,/\.site-chrome-header-book \.site-chrome-book-short\s*\{\s*display:inline/);
+ assert.match(css,/\.riva-nav-panel\[hidden\],\.riva-category-panel\[hidden\]/);
 });
-test('video library remains linked contextually and available through search',()=>{
- const footer=read('src/SiteChrome.jsx').split('export function SiteFooter')[1];
- assert.match(footer,/href="\/videos">Treatment videos/);
+test('every treatment is represented exactly once in the catalogue-derived multilevel groups',()=>{
+ assert.deepEqual(treatmentNavigationGroups.map(g=>g.slug),treatmentCategories.map(c=>c.slug));
+ const links=treatmentNavigationGroups.flatMap(g=>g.links.map(l=>l.href));
+ assert.deepEqual(links,getAllTreatments().map(t=>t.href));
+ assert.equal(new Set(links).size,links.length);
+ const nav=read('src/NavigationGroups.jsx');
+ assert.match(nav,/aria-expanded=\{selected\}/);
+ assert.match(nav,/aria-controls=\{\x60riva-category-\$\{group.slug\}\x60\}/);
+ assert.match(nav,/hidden=\{!selected\}/);
+ assert.match(nav,/hidden=\{!open\}/);
+ assert.match(nav,/href="\/treatments"/);
+});
+test('footer groups and video links target actual canonical routes and remain discoverable',()=>{
+ const canonicalPaths=new Set(getSitemapEntries().map(e=>new URL(e.url).pathname));
+ const links=[...clinicNavigationLinks,videoHubLink,...recentVideoLinks,...popularTreatmentLinks,...footerNavigationGroups.flatMap(g=>g.links)];
+ for(const l of links)assert.ok(canonicalPaths.has(l.href),l.href);
+ assert.equal(videoHubLink.href,'/videos');
+ assert.equal(recentVideoLinks.length,Math.min(5,videoRegistry.length));
+ assert.ok(recentVideoLinks.every(l=>videoRegistry.some(v=>videoPath(v)===l.href)));
+ assert.ok(recentVideoLinks.some(l=>l.href==='/videos/gfc-vs-prp-hair-treatment'));
+ assert.equal(footerNavigationGroups.length,4);
+ const nav=read('src/NavigationGroups.jsx');
+ assert.match(nav,/<nav className="riva-footer-navigation" aria-label="Explore Riva">/);
+ assert.match(nav,/<Link href=\{videoHubLink.href\} className="riva-footer-video-link">/);
+ assert.match(nav,/<details className="riva-footer-group" ref=\{details\} open>/);
+ assert.match(nav,/details.current.open = desktop.matches/);
  assert.match(read('src/ClinicHome.jsx'),/href="\/videos">Watch treatment videos/);
  assert.ok(getVideoSearchEntries().some(x=>x.href==='/videos'));
 });
