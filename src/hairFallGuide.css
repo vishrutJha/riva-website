@@ -1,0 +1,88 @@
+/* Hair-fall consultation: diagnosis-led information, a visible doctor-led pathway,
+   and a semantic causes table that reflows into readable records on phones. */
+.hair-fall-riva-approach { padding-block:36px clamp(42px,6vw,78px); }
+.hair-fall-approach-surface { padding:clamp(26px,4.1vw,56px); background:#142238; color:#f6f2e9; border-radius:24px; }
+.hair-fall-approach-intro { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:start; gap:clamp(28px,4vw,60px); }
+.hair-fall-approach-surface h2 { color:#fffaf1; font-size:clamp(2rem,3.4vw,3.5rem); }
+.hair-fall-approach-surface .hair-fall-approach-lead { color:#ffe0a4; font-size:clamp(1.15rem,1.8vw,1.45rem); line-height:1.45; margin:16px 0 0; }
+.hair-fall-doctor-profile { display:grid; grid-template-columns:100px minmax(0,1fr); align-items:start; gap:18px; }
+.hair-fall-doctor-profile img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:12px; }
+.hair-fall-approach-surface .hair-fall-doctor-profile h3 { margin:0 0 7px; color:#fffaf1; font-size:1.35rem; font-weight:700; }
+.hair-fall-approach-surface .hair-fall-doctor-profile p { color:#e9e4da; margin:0 0 10px; font-size:.9375rem; line-height:1.65; }
+.hair-fall-approach-surface .hair-fall-doctor-profile .hair-fall-doctor-qualifications { color:#ffe0a4; font-weight:600; }
+.hair-fall-doctor-link { display:inline-flex; align-items:center; min-height:44px; color:#ffe0a4; text-decoration:underline; text-underline-offset:.22em; font-weight:650; font-size:.9375rem; }
+.hair-fall-approach-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; padding:25px 0; margin:30px 0 0; border-block:1px solid #ffffff2e; list-style:none; }
+.hair-fall-approach-steps li { min-width:0; }
+.hair-fall-step-number { display:block; margin:0 0 10px; color:#ffe0a4; font-size:.875rem; font-weight:750; font-variant-numeric:tabular-nums; letter-spacing:.08em; }
+.hair-fall-approach-surface .hair-fall-approach-steps h3 { margin:0 0 8px; color:#fffaf1; font-size:1.12rem; font-weight:700; line-height:1.35; }
+.hair-fall-approach-surface .hair-fall-approach-steps p { margin:0; color:#e9e4da; line-height:1.65; font-size:.9375rem; }
+.hair-fall-approach-action { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:24px; }
+.hair-fall-approach-surface .hair-fall-approach-action p { color:#f6f2e9; max-width:63ch; margin:0; line-height:1.6; }
+.hair-fall-approach-action .riva-button { flex-shrink:0; white-space:normal; text-align:center; }
+.hair-fall-signs-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin:28px 0 32px; }
+.hair-fall-signs-grid article { border-top:1px solid var(--riva-border); padding-top:18px; }
+.hair-fall-signs-grid h3 { margin:0 0 12px; font-size:1.25rem; }
+.hair-fall-signs-grid ul,.hair-fall-care-list { padding-left:1.2rem; margin:0; color:var(--riva-body); line-height:1.7; }
+.hair-fall-signs-grid li,.hair-fall-care-list li { padding-left:.25rem; margin-bottom:.65rem; }
+.hair-fall-prompt { background:#f2e9dc; border-radius:14px; padding:22px 24px; }
+.hair-fall-prompt h3 { margin:0 0 8px; color:#78521c; font-size:1.15rem; }
+.hair-fall-prompt p { margin:0; color:var(--riva-navy); max-width:96ch; }
+.hair-fall-causes { background:#f6f3ec; }
+.hair-fall-table-wrap { border:1px solid var(--riva-border); border-radius:16px; margin:28px 0 16px; overflow:hidden; background:#fffdf9; }
+.hair-fall-causes-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:1rem; line-height:1.55; }
+.hair-fall-causes-table caption { text-align:left; color:#536276; padding:16px 20px; font-size:.875rem; font-weight:600; }
+.hair-fall-causes-table thead { background:#142238; color:#fffaf1; }
+.hair-fall-causes-table thead th { text-align:left; padding:15px 20px; font-weight:650; }
+.hair-fall-causes-table thead th:first-child { width:25%; }
+.hair-fall-causes-table thead th:nth-child(2) { width:36%; }
+.hair-fall-causes-table tbody th,.hair-fall-causes-table tbody td { padding:19px 20px; border-top:1px solid var(--riva-border); vertical-align:top; text-align:left; overflow-wrap:anywhere; }
+.hair-fall-causes-table tbody th { color:var(--riva-navy); font-weight:700; }
+.hair-fall-causes-table tbody td { color:var(--riva-body); }
+.hair-fall-causes-table tbody tr:nth-child(even) { background:#faf8f2; }
+.hair-table-mobile-label { display:none; }
+.hair-fall-evidence { font-size:.875rem; line-height:1.6; }
+.hair-fall-option-links { display:flex; gap:0 20px; flex-wrap:wrap; padding:0; list-style:none; margin:8px 0 0; }
+.hair-fall-option-links a { display:inline-flex; align-items:center; min-height:44px; font-size:.9375rem; font-weight:650; color:#80570f; text-decoration:underline; text-underline-offset:.2em; }
+@media(max-width:980px) {
+  .hair-fall-approach-intro { grid-template-columns:1fr; }
+  .hair-fall-approach-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hair-fall-causes-table thead th,.hair-fall-causes-table tbody th,.hair-fall-causes-table tbody td { padding-inline:14px; }
+}
+@media(max-width:680px) {
+  .hair-fall-riva-approach { padding-block:20px 40px; }
+  .hair-fall-approach-surface { padding:24px 18px; border-radius:18px; }
+  .hair-fall-doctor-profile { grid-template-columns:76px minmax(0,1fr); gap:12px; }
+  .hair-fall-approach-steps { grid-template-columns:1fr; gap:18px; }
+  .hair-fall-approach-steps li { display:grid; grid-template-columns:30px minmax(0,1fr); column-gap:12px; }
+  .hair-fall-step-number { grid-row:1 / span 2; padding-top:3px; }
+  .hair-fall-approach-steps li p { grid-column:2; }
+  .hair-fall-approach-action { align-items:stretch; flex-direction:column; gap:15px; }
+  .hair-fall-signs-grid { grid-template-columns:1fr; gap:18px; }
+  .hair-fall-prompt { padding:17px; }
+  .hair-fall-causes-table,.hair-fall-causes-table tbody,.hair-fall-causes-table tr,.hair-fall-causes-table th,.hair-fall-causes-table td { display:block; width:100%; }
+  .hair-fall-causes-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .hair-fall-causes-table caption { display:block; padding:14px 16px; }
+  .hair-fall-causes-table tbody tr { padding:16px; border-top:1px solid var(--riva-border); }
+  .hair-fall-causes-table tbody th,.hair-fall-causes-table tbody td { border:0; padding:0; }
+  .hair-fall-causes-table tbody td { margin-top:10px; }
+  .hair-fall-causes-table tbody th { font-size:1.04rem; line-height:1.4; }
+  .hair-table-mobile-label { display:block; margin-bottom:3px; color:#78521c; font-weight:650; font-size:.84rem; }
+}
+.hair-fall-reference-details { margin-block:16px 24px; border-block:1px solid var(--riva-border); }
+.hair-fall-reference-details summary { padding:12px 0; color:var(--riva-navy); font-weight:650; cursor:pointer; min-height:44px; }
+/* Override legacy comparison-table defaults only within this new guide. */
+.hair-fall-causes-table { min-width:0; max-width:100%; }
+.hair-fall-causes-table thead th { background:transparent; font-size:.9375rem; letter-spacing:0; text-transform:none; }
+.hair-fall-causes-table tbody :is(th,td) { width:auto; border-right:0; border-bottom:0; }
+.hair-fall-causes-table tbody th { font-size:.95rem; }
+.hair-fall-causes-table tbody td:nth-child(2) { background:transparent; font-weight:400; color:var(--riva-body); }
+.hair-fall-approach-action .riva-button-primary { background:#ffe0a4; color:#142238!important; border-color:#ffe0a4; box-shadow:none; }
+.hair-fall-approach-action .riva-button-primary:hover { background:#fff0cb; color:#142238!important; border-color:#fff0cb; }
+@media(max-width:680px) {
+  .hair-fall-causes-table tbody :is(th,td) { width:100%; min-width:0; box-sizing:border-box; }
+  .hair-fall-causes-table tbody th { font-size:1.04rem; }
+  .hair-fall-doctor-profile > div { display:contents; }
+  .hair-fall-doctor-profile img { grid-row:1 / 3; }
+  .hair-fall-doctor-profile h3,.hair-fall-doctor-profile .hair-fall-doctor-qualifications { grid-column:2; }
+  .hair-fall-doctor-profile p:not(.hair-fall-doctor-qualifications),.hair-fall-doctor-profile .hair-fall-doctor-link { grid-column:1 / -1; }
+}

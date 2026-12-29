@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { hairFallCauses, hairFallSigns, hairFallApproach } from "./hairFallGuideContent.js";
 import TreatmentVideoLink from "./TreatmentVideoLink.jsx";
 import { APPOINTMENT_URL } from "./SiteChrome.jsx";
 
@@ -57,4 +59,64 @@ export function HairFallConsultationPlan() {
       </div>
     </section>
   );
+}
+
+export function HairFallRivaApproach() {
+  return (
+    <section className="treatment-detail-section hair-fall-riva-approach" id="why-riva">
+      <div className="site-chrome-shell">
+        <div className="hair-fall-approach-surface">
+          <div className="hair-fall-approach-intro">
+            <div><h2>Why choose Riva for hair loss?</h2><p className="hair-fall-approach-lead">The right treatment starts with the right diagnosis.</p></div>
+            <div className="hair-fall-doctor-profile"><img src="/riva-doctor.jpg" alt="Dr Priyanka K, Founder and Chief Dermatologist at Riva" width="980" height="980" loading="lazy"/><div><h3>Dr Priyanka K</h3><p className="hair-fall-doctor-qualifications">MBBS · MD DVL · DNB Dermatology · MRCP SCE Dermatology</p><p>Founder and Chief Dermatologist at Riva since 2023. Dr Priyanka trained at Bangalore Medical College and Research Institute, served as a Senior Resident at Mandya Institute of Medical Sciences, and worked as a Consultant Dermatologist at Oliva Skin and Hair Clinics. Her practice spans clinical hair and scalp care, medical dermatology and procedures.</p><Link href="/dermatologist-in-bangalore" className="hair-fall-doctor-link">Meet Dr Priyanka and view her experience</Link></div></div>
+          </div>
+          <ol className="hair-fall-approach-steps">
+            {hairFallApproach.map((step,index)=><li key={step.title}><span className="hair-fall-step-number" aria-hidden="true">{String(index+1).padStart(2,"0")}</span><h3>{step.title}</h3><p>{step.detail}</p></li>)}
+          </ol>
+          <div className="hair-fall-approach-action"><p>Your consultation comes first. A plan is selected for your diagnosis, scalp health, stage of loss, preferences and medical history, not a fixed package.</p><a className="riva-button riva-button-primary" href={APPOINTMENT_URL} target="_blank" rel="noreferrer">Book a hair-loss consultation</a></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HairFallSymptomsAndCauses() {
+  return <>
+    <section className="treatment-detail-section hair-fall-signs" id="hair-loss-signs" aria-labelledby="hair-loss-signs-heading">
+      <div className="site-chrome-shell">
+        <div className="treatment-detail-heading"><h2 id="hair-loss-signs-heading">Signs of hair loss to look out for</h2><p>Hair loss (alopecia) can involve the scalp, beard, brows or other hair-bearing areas. It can affect people at any age and may appear as shedding, thinning, patches or breakage.</p></div>
+        <div className="hair-fall-signs-grid">{hairFallSigns.map(group=><article key={group.title}><h3>{group.title}</h3><ul>{group.points.map(point=><li key={point}>{point}</li>)}</ul></article>)}</div>
+        <aside className="hair-fall-prompt"><h3>When should you seek prompt assessment?</h3><p>New or rapidly spreading bald patches, a painful or inflamed scalp, swelling, sores, pus, significant scaling or eyebrow loss should be checked rather than waiting for a hair-growth product to work. Inflammatory and infectious conditions can sometimes cause permanent damage.</p></aside>
+        <p className="hair-fall-evidence"><a href="#evidence-sources">Clinical references</a> describe these signs and why assessment is important.</p>
+      </div>
+    </section>
+    <section className="treatment-detail-section hair-fall-causes" id="hair-loss-causes" aria-labelledby="hair-loss-causes-heading">
+      <div className="site-chrome-shell">
+        <div className="treatment-detail-heading"><h2 id="hair-loss-causes-heading">What causes hair fall and hair loss?</h2><p>Hair loss is not a single diagnosis. One person can have several contributing factors, for example temporary shedding over pre-existing pattern hair loss. The table explains common and less common causes, possible clues and why assessment differs.</p></div>
+        <div className="hair-fall-table-wrap">
+          <table className="hair-fall-causes-table" role="table">
+            <caption>Possible causes, visible or reported clues and clinical assessment</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" id="hair-cause-column">Cause or type</th><th scope="col" id="hair-clue-column">What you may notice</th><th scope="col" id="hair-assessment-column">What a dermatologist considers</th></tr></thead>
+            <tbody role="rowgroup">{hairFallCauses.map((row,index)=><tr key={row.cause} role="row"><th scope="row" role="rowheader" id={`hair-cause-${index}`} headers="hair-cause-column">{row.cause}</th><td role="cell" headers={`hair-cause-${index} hair-clue-column`}><span className="hair-table-mobile-label" aria-hidden="true">What you may notice</span>{row.clue}</td><td role="cell" headers={`hair-cause-${index} hair-assessment-column`}><span className="hair-table-mobile-label" aria-hidden="true">What the doctor considers</span>{row.assessment}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p className="hair-fall-evidence">Clues are not diagnoses. More information: <a href="#evidence-sources">clinical references</a>.</p>
+      </div>
+    </section>
+  </>;
+}
+
+export function HairFallCarePointers() {
+  return <section className="treatment-detail-section hair-fall-care" id="hair-loss-care">
+    <div className="site-chrome-shell treatment-detail-split">
+      <div><h2>Protect your hair while the cause is being assessed.</h2><p>Good hair-care habits may reduce avoidable breakage and traction. They cannot reverse every medical cause of hair loss.</p></div>
+      <div><ul className="hair-fall-care-list">
+        <li><strong>Choose gentle styling.</strong> Avoid repeated tight ponytails, braids and extensions; reduce excessive heat and chemical processing that can weaken shafts.</li>
+        <li><strong>Eat a balanced diet.</strong> Adequate energy, protein and nutrients matter. Avoid crash diets or automatically taking high-dose supplements.</li>
+        <li><strong>Look after the scalp.</strong> Use gentle cleaning and conditioning as suitable. Persistent itching, scaling or sores need diagnosis, not simply a stronger shampoo.</li>
+        <li><strong>Keep a timeline.</strong> Note illnesses, childbirth, weight changes, medicines or symptoms, and bring photos if available. Do not stop prescription medicines without advice.</li>
+        <li><strong>Seek early assessment.</strong> A changing hairline, widening part or recurrent shedding deserves attention even if the daily hair count seems small.</li>
+      </ul><p className="hair-fall-evidence">Source: <a href="https://www.aad.org/public/diseases/hair-loss/treatment/tips" target="_blank" rel="noreferrer">AAD, dermatologist tips for managing hair loss</a>.</p></div>
+    </div>
+  </section>;
 }

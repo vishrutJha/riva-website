@@ -48,7 +48,7 @@ test('permanent redirects preserve campaign parameters and do not redirect unkno
 test('metadata and FAQ inventories match canonical guide identities',()=>{
   for(const t of treatments){const m=getTreatmentMetadata(t);assert.equal(m.alternates.canonical,t.href);assert.equal(m.openGraph.url,t.href);assert.ok(m.title.length<=110);assert.ok(m.description.length<=180);
     assert.equal(m.authors[0].name,'Riva Skin, Hair and Aesthetics');
-    const faqs=getTreatmentFaqs(t,getTreatmentContent(t.slug));assert.equal(faqs.length,['pigmentation-treatment','melasma-treatment','hair-fall-consultation','pattern-hair-loss-treatment'].includes(t.slug)?9:5);assert.equal(new Set(faqs.map(f=>f.question)).size,faqs.length);
+    const faqs=getTreatmentFaqs(t,getTreatmentContent(t.slug));assert.equal(faqs.length,t.slug==='hair-fall-consultation'?15:['pigmentation-treatment','melasma-treatment','pattern-hair-loss-treatment'].includes(t.slug)?9:5);assert.equal(new Set(faqs.map(f=>f.question)).size,faqs.length);
   }
 });
 test('each category provides a distinct introduction and useful selection questions',()=>{
