@@ -35,6 +35,7 @@ test('sitemap URLs are canonical, use real content dates and omit redirected ali
     else if (url.pathname === '/treatments/pigmentation-treatment') assert.equal(entry.lastModified, '2026-12-24');
     else if (url.pathname === '/treatments/melasma-treatment') assert.equal(entry.lastModified, '2026-12-26');
     else if (['/treatments/gfc-hair-treatment','/treatments/hair-fall-consultation'].includes(url.pathname)) assert.equal(entry.lastModified, '2026-12-29');
+    else if (url.pathname === '/treatments/fractional-co2-laser-resurfacing') assert.equal(entry.lastModified, '2026-12-30');
     else if (url.pathname === '/treatments/pattern-hair-loss-treatment') assert.equal(entry.lastModified, '2026-12-28');
     else if (url.pathname.startsWith('/treatments')) assert.equal(entry.lastModified, TREATMENT_UPDATED);
   }

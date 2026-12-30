@@ -3,7 +3,7 @@ import { SITE_ORIGIN } from './siteOrigin.js';
 // One source of truth for the watch library, HTML, metadata, search and feeds.
 // Date-only values reflect documented release days, not invented clock times.
 // New records must be explicitly approved before entering this production registry.
-export const VIDEO_LIBRARY_UPDATED = '2026-12-29';
+export const VIDEO_LIBRARY_UPDATED = '2026-12-30';
 export const VIDEO_HUB_PATH = '/videos';
 const sources = (entries) => entries.map(([label,url])=>({label,url}));
 export const videoRegistry = [
@@ -110,6 +110,23 @@ export const videoRegistry = [
     ],
     sources:sources([['Choubey and colleagues: randomized GFC versus PRP comparison','https://doi.org/10.25259/JCAS_46_2026'],['Bhargava and colleagues: small GFC report','https://pubmed.ncbi.nlm.nih.gov/39070330/'],['AAD: hair loss diagnosis and treatment','https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat']]),
     keywords:['GFC hair treatment difference','PRP vs GFC','growth factor concentrate','platelet rich plasma','pattern hair loss'],
+  },
+  {
+    id:'fractional-co2', watchSlug:'why-fractional-co2-uses-tiny-treatment-zones', treatmentSlug:'fractional-co2-laser-resurfacing', treatmentAnchor:'how-fractional-co2-works',
+    topic:'Laser resurfacing', title:'Why fractional CO₂ laser treats skin in tiny zones',
+    description:'See how fractional CO₂ creates microscopic treatment columns, why the skin between them matters for healing, and how scar type and pigment risk guide dermatologist-led resurfacing. Includes an illustrative scar texture comparison.',
+    contentPath:'/fractional-co2-laser-resurfacing/fractional-co2-zones.mp4', posterPath:'/fractional-co2-laser-resurfacing/fractional-co2-zones-poster.png', durationSeconds:40, byteLength:1005568,
+    firstPublishedAt:'2026-12-30', watchModifiedAt:'2026-12-30', width:1080, height:1080, language:'en-IN',
+    transcript:[
+      'Why tiny dots instead of one big laser pass? A dotted pattern shows separate treatment zones. The spaces between the dots are the important part.',
+      'Small zones, skin in between. A cross-section illustrates microscopic ablated columns. Surrounding untreated skin supports repair.',
+      'Healing is not the same as the final result. Controlled treatment zones are followed by surface repair; over time collagen remodels. Texture may gradually improve. Early swelling is not proof of scar correction.',
+      'More intense is not always better. Scar pattern, pigment history and healing guide the choice. Darker or lighter marks can occur, particularly in pigment-prone skin. A dermatologist balances treatment depth, risk and recovery.',
+      'An illustrative comparison shows acne scar texture before and after healing, with partial softening of scar edges, remaining scars and pores. Individual results vary. No patient photograph is used.',
+      'Is CO₂ the right laser for your scars? Understand your scar type and pigmentation risk with a dermatologist. Explore fractional CO₂ care at Riva, Hennur.'
+    ],
+    sources:sources([['Human-skin histology study','https://pubmed.ncbi.nlm.nih.gov/17311274/'],['AAD: acne scar treatment','https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment'],['Clinical trial in Asian skin','https://pubmed.ncbi.nlm.nih.gov/20633798/'],['AAD: laser care and skin of colour','https://www.aad.org/public/diseases/a-z/skin-conditions-lasers-treat']]),
+    keywords:['fractional CO2 laser','CO2 laser for acne scars','laser resurfacing','fractional treatment zones','CO2 laser healing','pigment risk'],
   },
 ];
 

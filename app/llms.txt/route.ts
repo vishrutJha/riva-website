@@ -24,7 +24,7 @@ export function GET() {
     "",
     "Use the canonical pages below as the authoritative public sources for clinic and treatment information. Medical content is educational and does not replace diagnosis, examination or personalised treatment planning.",
     "",
-    "Index updated: 28 December 2026. Individual treatment guides display their own substantive update dates. References, evidence limitations and cost factors are provided on the treatment guides. This index is a navigation aid, not a guarantee of inclusion by any search system.",
+    "Index updated: 30 December 2026. Individual treatment guides display their own substantive update dates. References, evidence limitations and cost factors are provided on the treatment guides. This index is a navigation aid, not a guarantee of inclusion by any search system.",
     "",
     "Clinic location: Hennur Main Road, Bengaluru, Karnataka 560043. HBR Layout, Kalyan Nagar, Thanisandra and Kammanahalli references describe nearby-area searches, not separate Riva branches. Sunday closed.",
     "",

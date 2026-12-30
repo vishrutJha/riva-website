@@ -51,6 +51,7 @@ export const equipmentContent = {
     ]
   },
   "fractional-co2-laser-resurfacing": {
+    "updatedAt": "2026-12-30",
     "summary": "Fractional CO2 laser resurfacing creates spaced microscopic treatment zones in the skin to support repair and collagen remodelling. It can improve selected acne scars, uneven texture and fine lines. Treatment intensity and recovery are planned around the skin type, scar pattern and tolerance for downtime.",
     "goodFor": [
       "Selected atrophic acne scars",
@@ -89,7 +90,11 @@ export const equipmentContent = {
       {
         "question": "Can the CO2 machine remove skin growths?",
         "answer": "Selected benign lesions may be treated if the device has a suitable mode. Diagnosis comes first; suspicious or changing lesions may need biopsy rather than laser destruction."
-      }
+      },
+      {"question": "Why are the treatment marks arranged in a dotted pattern?", "answer": "The fractional laser treats separate microscopic columns rather than the entire surface continuously. Skin between the columns supports repair. Small dots or crusts can be part of early healing; their intensity does not tell you how much scars will improve. Ask for review if healing is unexpected."},
+      {"question": "Can fractional CO₂ laser make my acne marks darker?", "answer": "Yes. Post-inflammatory hyperpigmentation can occur, especially in pigment-prone skin. Some colour changes fade, others may persist, and lightening is also possible. A dermatologist assesses previous reactions, skin type and suitability and monitors recovery. A flat dark mark may need a different plan from an indented scar."},
+      {"question": "My skin looks smoother just after the treatment. Is that the result?", "answer": "Not necessarily. Early swelling can temporarily change the appearance of a scar. Meaningful evaluation follows healing and occurs over time as collagen remodels. Your dermatologist can compare photographs taken in similar lighting and assess the need for additional treatment."},
+      {"question": "Should I plan fractional CO₂ before a wedding or important event?", "answer": "Discuss the event date before booking. Visible healing and pigment changes vary substantially with treatment, skin and recovery. Avoid scheduling an aggressive resurfacing procedure close to an event without a dermatologist’s assessment. Depending on your skin and available time, postponing may be preferable."}
     ],
     "sources": [
       {
@@ -99,7 +104,11 @@ export const equipmentContent = {
       {
         "label": "American Academy of Dermatology: laser scar treatment",
         "url": "https://www.aad.org/public/cosmetic/scars-stretch-marks/laser-treatment-scar"
-      }
+      },
+      {"label": "Hantash et al.: human-skin histology of ablative fractional resurfacing", "url": "https://pubmed.ncbi.nlm.nih.gov/17311274/"},
+      {"label": "AAD: acne scar treatment", "url": "https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment"},
+      {"label": "Clinical trial: fractional CO₂ in Asian skin", "url": "https://pubmed.ncbi.nlm.nih.gov/20633798/"},
+      {"label": "AAD: laser treatment and skin of colour", "url": "https://www.aad.org/public/diseases/a-z/skin-conditions-lasers-treat"}
     ]
   },
   "hydrofacial": {
