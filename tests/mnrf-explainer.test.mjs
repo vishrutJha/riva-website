@@ -13,6 +13,9 @@ test('MNRF dedicated guide uses an accessible patient journey and the approved v
  const guide=read('src/MnrfTreatmentDetail.jsx').toString(),route=read('app/treatments/[slug]/page.tsx').toString();
  assert.match(route,/slug==='mnrf'.*MnrfTreatmentDetail/);
  assert.match(guide,/<h1>MNRF treatment in Bangalore<\/h1>/);
+ assert.doesNotMatch(guide,/mnrf-hero-facts|At a glance/);
+ assert.match(guide,/id="course-and-recovery"/);
+ assert.match(guide,/className="mnrf-range"/);
  for(const id of ['meet-your-dermatologist','how-mnrf-delivers-energy','assessment','mnrf-treatment-journey','course-and-recovery','clinic-and-cost','why-riva','treatment-faq-title'])assert.ok(guide.includes('id="'+id+'"'),id);
  assert.match(guide,/<video controls playsInline muted preload="metadata"/);
  assert.doesNotMatch(guide,/<video[^>]*(autoPlay|loop)/);
