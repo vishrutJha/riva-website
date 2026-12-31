@@ -20,7 +20,7 @@ export default function MnrfTreatmentDetail({treatment,profile,faqs,related,page
     <SiteHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} bookingHref={APPOINTMENT_URL}/>
     <main id="treatment-detail-main">
       <section className="treatment-detail-hero mnrf-hero">
-        <div className="site-chrome-shell treatment-detail-hero-grid">
+        <div className="site-chrome-shell mnrf-hero-inner">
           <div>
             <nav className="treatment-breadcrumbs" aria-label="Breadcrumb"><Link href="/treatments">Treatments</Link><span>/</span><Link href="/treatments/lasers-devices">Lasers &amp; devices</Link></nav>
             <p className="mnrf-eyebrow">Hennur · Bangalore · Dermatologist-led care</p>
@@ -28,12 +28,6 @@ export default function MnrfTreatmentDetail({treatment,profile,faqs,related,page
             <p className="treatment-detail-lede">Microneedling radiofrequency for selected acne scars and uneven skin texture. At Riva, Hennur, your dermatologist considers the scar pattern, skin type and recovery before choosing the treatment.</p>
             <div className="treatment-detail-actions"><a className="riva-button riva-button-primary" href={APPOINTMENT_URL} target="_blank" rel="noreferrer">Book a consultation</a><a className="riva-button riva-button-secondary" href="#mnrf-treatment-journey">Explore the treatment journey</a></div>
           </div>
-          <aside className="mnrf-hero-facts" aria-label="Treatment at a glance">
-            <p className="mnrf-eyebrow">At a glance</p>
-            <div className="mnrf-fact-primary"><strong>{mnrfPlanningRange}</strong><span>Indicative sessions for suitable acne-scar plans</span></div>
-            <dl><div><dt>Concern</dt><dd>Selected depressed scars and texture</dd></div><div><dt>Planning</dt><dd>After a dermatologist assessment</dd></div><div><dt>Recovery</dt><dd>Varies with skin and treatment</dd></div></dl>
-            <p>Not a fixed package or a guaranteed result. Some patients need a different course or combination care.</p>
-          </aside>
         </div>
       </section>
       <nav className="site-chrome-shell treatment-jump-links" aria-label="On this page">{jumpLinks.map(([id,label])=><a key={id} href={"#"+id}>{label}</a>)}</nav>
