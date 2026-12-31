@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import TreatmentDetail from '../../../src/TreatmentDetail';
 import AcneScarTreatmentDetail from '../../../src/AcneScarTreatmentDetail';
 import GfcTreatmentDetail from '../../../src/GfcTreatmentDetail';
+import MnrfTreatmentDetail from '../../../src/MnrfTreatmentDetail';
 import { getAllTreatments, getTreatment } from '../../../src/treatmentData';
 import { getTreatmentContent } from '../../../src/treatmentContent';
 import { getTreatmentMetadata, getTreatmentFaqs, SITE_ORIGIN } from '../../../src/treatmentSeo';
@@ -26,5 +27,6 @@ export default async function TreatmentPage({params}:PageProps) {
   const shared={treatment,profile,related,pageUrl:`${SITE_ORIGIN}${treatment.href}`};
   if(slug==='acne-scar-treatment') return <AcneScarTreatmentDetail {...shared}/>;
   if(slug==='gfc-hair-treatment') return <GfcTreatmentDetail {...shared}/>;
+  if(slug==='mnrf') return <MnrfTreatmentDetail {...shared} faqs={getTreatmentFaqs(treatment,profile)}/>;
   return <TreatmentDetail {...shared} faqs={getTreatmentFaqs(treatment,profile)}/>;
 }

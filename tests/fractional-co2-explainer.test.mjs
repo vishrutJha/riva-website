@@ -36,5 +36,5 @@ test('fractional CO2 adds four distinct FAQ answers with accurate clinical refer
  assert.ok(p.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/17311274/'));
  assert.equal(p.updatedAt,'2026-12-30');
  assert.equal(getTreatmentMetadata(t).openGraph.modifiedTime,'2026-12-30T00:00:00+05:30');
- assert.equal(getTreatmentContent('mnrf').updatedAt,undefined);
+ assert.equal(getTreatmentContent('laser-tattoo-removal').updatedAt,undefined);
 });

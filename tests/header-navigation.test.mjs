@@ -16,7 +16,7 @@ test('primary navigation groups treatments and education without a showcased vid
  assert.match(nav,/href="\/contact"[^>]*>Contact &amp; visit/);
  assert.doesNotMatch(nav,/href="\/videos"/);
  assert.match(header,/<SiteSearch onOpen=\{closeMenu\}/);
- assert.match(header,/<\/nav>\s*<a className="site-chrome-header-book[^"]+" href=\{bookingHref\}[^>]*aria-label="Book appointment"/);
+ assert.match(header,/<\/nav>\s*<a className="site-chrome-header-book[^"]+" href=\{bookingHref\}[^>]*aria-label="Book appointment via WhatsApp"/);
  assert.match(header,/aria-expanded=\{menuOpen\}/);
  assert.match(header,/event.key !== "Escape"/);
  assert.match(header,/onPointerDown/);

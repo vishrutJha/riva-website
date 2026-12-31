@@ -1,0 +1,31 @@
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { getTreatmentContent } from '../src/treatmentContent/index.js';
+import { getTreatment } from '../src/treatmentData.js';
+import { getTreatmentMetadata,getTreatmentFaqs } from '../src/treatmentSeo.js';
+import { getTreatmentVideo,videoPath } from '../src/videoRegistry.js';
+import { mnrfPlanningRange,mnrfJourney,mnrfComparison,mnrfRecovery } from '../src/mnrfGuideContent.js';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+test('MNRF dedicated guide uses an accessible patient journey and the approved video',()=>{
+ const guide=read('src/MnrfTreatmentDetail.jsx').toString(),route=read('app/treatments/[slug]/page.tsx').toString();
+ assert.match(route,/slug==='mnrf'.*MnrfTreatmentDetail/);
+ assert.match(guide,/<h1>MNRF treatment in Bangalore<\/h1>/);
+ for(const id of ['meet-your-dermatologist','how-mnrf-delivers-energy','assessment','mnrf-treatment-journey','course-and-recovery','clinic-and-cost','why-riva','treatment-faq-title'])assert.ok(guide.includes('id="'+id+'"'),id);
+ assert.match(guide,/<video controls playsInline muted preload="metadata"/);
+ assert.doesNotMatch(guide,/<video[^>]*(autoPlay|loop)/);
+ assert.match(guide,/aria-describedby="mnrf-video-caption mnrf-video-description"/);
+ assert.match(guide,/mnrfJourney\.map/);assert.match(guide,/<TreatmentSchema.*faqs=\{faqs\}/);
+ assert.deepEqual(mnrfJourney.map(s=>s.id),['before-mnrf','during-mnrf','after-mnrf']);
+ assert.equal(mnrfJourney[1].steps.length,5);assert.equal(mnrfComparison.length,3);assert.equal(mnrfRecovery.length,5);
+ const v=getTreatmentVideo('mnrf');assert.equal(videoPath(v),'/videos/how-rf-microneedling-works');assert.equal(v.treatmentAnchor,'how-mnrf-delivers-energy');assert.equal(v.durationSeconds,34);
+ assert.equal(hash(read('public'+v.contentPath)),'e3a56678f4ffa8049431054b302d545a252fc0e85808ec945239c063950cda40');assert.equal(hash(read('public'+v.posterPath)),'0ed4af110cf9eae1285abc8d1e4af1a9e0f9a0ae3f4ccab2b9300a08fd05ce19');
+});
+test('MNRF adds eight distinct FAQs and retains serious risks with an indicative owner-provided range',()=>{
+ const p=getTreatmentContent('mnrf'), t=getTreatment('mnrf'), faqs=getTreatmentFaqs(t,p);
+ assert.equal(mnrfPlanningRange,'4–10');assert.match(p.course,/4–10 sessions/);assert.match(p.course,/different course or combination/);
+ assert.equal(p.faqs.length,11);assert.equal(faqs.length,13);assert.equal(new Set(faqs.map(f=>f.question)).size,13);
+ assert.match(p.risks,/fat loss.*nerve damage/);assert.ok(p.compactReferences);assert.equal(p.updatedAt,'2026-12-31');assert.equal(getTreatmentMetadata(t).openGraph.modifiedTime,'2026-12-31T00:00:00+05:30');
+});

@@ -153,6 +153,8 @@ export const laserContent = {
     ]
   },
   "mnrf": {
+    updatedAt: "2026-12-31",
+    compactReferences: true,
     summary: "MNRF means microneedling radiofrequency. Fine electrodes enter the skin and deliver radiofrequency energy at selected depths, creating controlled thermal injury intended to stimulate remodelling. It may be considered for some atrophic acne scars or textural concerns. It is a medical procedure with device- and technique-dependent risks, not simply an enhanced facial. Evidence of benefit must be weighed against the possibility of burns, scarring and damage beneath the skin.",
     goodFor: ["Selected rolling or boxcar acne scars", "Texture concerns with an appropriate clinical target", "Patients considering a staged combination scar plan"],
     assessment: "The consultation should identify scar type, tissue thickness and whether tethering needs release. Medical history, implants, medicines, active infection, previous procedures and pigment response matter. Ask which device will be used, the clinician’s relevant training and how depth is selected. A label such as safe for all skin types should not replace an individual risk assessment.",
@@ -161,20 +163,31 @@ export const laserContent = {
       { name: "Mechanical microneedling", detail: "Needling without radiofrequency has a different injury mechanism and risk profile; it should not be described as the same procedure." },
       { name: "Scar-directed alternatives", detail: "Subcision, fractional laser or focal scar techniques may be more appropriate for parts of a mixed scar pattern." }
     ],
-    course: "Published studies commonly assess a short series with later follow-up, but no single schedule fits all devices, scars or anatomical areas. Reassess healing before repeat exposure. More sessions or deeper energy delivery should not be assumed to produce a better result.",
+    course: "A suitable acne-scar treatment course may range from 4–10 sessions. The dermatologist personalises the number and spacing of visits to scar depth, number, size, area, skin thickness, healing response and realistic expectations. Some patients may need a different course or combination care. Reassess healing before repeating; more sessions or deeper energy do not automatically mean better results.",
     recovery: "Redness, tenderness, swelling and small crusts can occur, with recovery influenced by settings and the area. Follow gentle aftercare and avoid unapproved products on recently treated skin. Persistent worsening pain, blistering or an unexpected change in facial contour warrants clinical review.",
     results: "Some patients obtain softer acne-scar texture over time; the degree of response varies. It does not reliably erase scars, release all tethering or replace surgery for substantial laxity. Compare healed photographs after the planned remodelling interval rather than relying on early swelling.",
     risks: "The FDA’s October 2025 safety communication describes reports of serious harm with certain RF-microneedling uses, including burns, scarring, fat loss, disfigurement and nerve damage. Ordinary short-term redness is not the only relevant risk. Product clearance, operator training and anatomical judgment all require discussion.",
-    alternatives: ["acne-scar-treatment", "erbium-glass-laser", "microneedling-with-dermapen"],
+    alternatives: ["acne-scar-treatment", "fractional-co2-laser-resurfacing", "erbium-glass-laser", "microneedling-with-dermapen"],
     faqs: [
       { question: "Is MNRF the same as Dermapen microneedling?", answer: "No. Mechanical microneedling creates punctures without delivering radiofrequency heat. MNRF combines penetration and energy delivery, so its risks, settings and suitability must be assessed separately." },
       { question: "Can MNRF cause unwanted facial fat loss?", answer: "Fat loss has been reported among serious complications of certain RF-microneedling uses. It should not be dismissed as impossible. Discuss anatomy, depth, the actual device and alternatives with a qualified clinician." },
-      { question: "Does darker skin make MNRF risk-free?", answer: "No. Some studies explore its usefulness in darker skin, but pigment change and other complications remain possible. Skin tone is one factor in a broader assessment, not a guarantee of safety." }
+      { question: "Does darker skin make MNRF risk-free?", answer: "No. Some studies explore its usefulness in darker skin, but pigment change and other complications remain possible. Skin tone is one factor in a broader assessment, not a guarantee of safety." },
+      {"question": "Is MNRF a better choice than fractional CO₂ laser for acne scars?", "answer": "Neither is better for everyone. Both may soften selected atrophic scars. Studies of particular techniques suggest RF microneedling may involve less visible recovery or pigment change for some patients; it is not risk-free. Choose based on scar structure, anatomy and healing history with a dermatologist."},
+      {"question": "Do I need a new microneedle cartridge at every session?", "answer": "Yes. A new sterile cartridge for each patient and treatment session is the FDA’s safety recommendation. Ask about the specific device instructions and infection-prevention practices. Reusing cartridges can pose an infection risk."},
+      {"question": "Can MNRF alone release a tethered rolling acne scar?", "answer": "Not reliably. Some scars are anchored by fibrous bands. A dermatologist may consider subcision or another focal intervention for that component and combine or stage other procedures if appropriate."},
+      {"question": "What symptoms should prompt a call after RF microneedling?", "answer": "Temporary redness or tenderness can occur, but worsening pain, blistering, spreading redness, discharge, unusual facial contour changes or persistent new numbness or weakness should be assessed promptly. Severe or rapidly worsening symptoms warrant urgent care."},
+      {"question": "How many MNRF sessions are needed for acne scars?", "answer": "For suitable patients, an indicative course may range from 4 to 10 sessions, depending on scar depth, number, area, size, skin thickness, healing response and realistic expectations. Some patients need a different course or combination care. The dermatologist reassesses progress before further treatment."},
+      {"question": "Do I need to prepare my skin before MNRF?", "answer": "The dermatologist decides whether priming or treatment of active acne, infection or skin irritation is needed. Discuss current skin products, medicines, recent procedures and sun exposure. Follow individual instructions rather than changing prescription products yourself."},
+      {"question": "When can I restart retinol, acids and makeup after MNRF?", "answer": "Restart gradually when healing has progressed and your dermatologist confirms it is appropriate. Recovery and sensitivity vary. During recovery, use the recommended gentle skin-care plan and sun protection."},
+      {"question": "Does MNRF hurt?", "answer": "A topical numbing agent may be used when appropriate. Some people still experience heat, pressure or discomfort; tell the clinician if pain is unexpected. Comfort varies."}
     ],
     sources: [
       { label: "FDA: potential serious risks of RF microneedling, October 2025", url: "https://www.fda.gov/medical-devices/safety-communications/potential-risks-certain-uses-radiofrequency-rf-microneedling-fda-safety-communication" },
       { label: "JCAS: clinical study of MNRF for acne scars", url: "https://jcasonline.com/efficacy-and-safety-of-microneedling-radiofrequency-in-acne-scars/" },
-      { label: "FDA: microneedling devices and treatment limitations", url: "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices" }
+      { label: "FDA: microneedling devices and treatment limitations", url: "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices" },
+      {"label": "Min et al.: clinical RF microneedling mechanism study", "url": "https://pubmed.ncbi.nlm.nih.gov/26472097/"},
+      {"label": "Randomized split-face comparison of MNRF and CO₂", "url": "https://pubmed.ncbi.nlm.nih.gov/42312398/"},
+      {"label": "FDA: microneedling benefits, risks and skin care", "url": "https://www.fda.gov/consumers/consumer-updates/microneedling-devices-getting-point-benefits-risks-and-safety"}
     ]
   },
   "skin-tightening-devices": {

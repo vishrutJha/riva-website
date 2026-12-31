@@ -1,0 +1,76 @@
+/* Riva MNRF: calm clinical editorial layout, one numbered patient-journey timeline. */
+.mnrf-page {color:#142238}
+.mnrf-page .mnrf-eyebrow {margin:0 0 12px;color:#805927;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;line-height:1.5}
+.mnrf-page .mnrf-hero {padding:clamp(42px,7vw,92px) 0;background:linear-gradient(130deg,#edf2f4,#faf8f3 58%,#f2e7dc)}
+.mnrf-page .mnrf-hero h1 {font-size:clamp(2.65rem,5vw,5rem);margin-bottom:20px}
+.mnrf-hero-facts {padding:clamp(24px,4vw,40px);background:#faf8f3;border:1px solid #e0d6c5;border-radius:22px;min-width:0}
+.mnrf-fact-primary {display:flex;flex-direction:column;gap:6px;padding-bottom:20px;border-bottom:1px solid #e0d6c5}
+.mnrf-fact-primary strong,.mnrf-range strong {font-family:Georgia,serif;font-size:clamp(3rem,5.6vw,5.2rem);font-weight:400;line-height:1;color:#142238}
+.mnrf-fact-primary span,.mnrf-range span {font-weight:650;font-size:1rem;line-height:1.4}
+.mnrf-hero-facts dl {margin:20px 0}
+.mnrf-hero-facts dl>div {display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid #e8e1d4}
+.mnrf-hero-facts dt {font-weight:650;color:#695b49}.mnrf-hero-facts dd {margin:0}
+.mnrf-hero-facts>p:last-child {font-size:.88rem;line-height:1.5;margin-bottom:0}
+.mnrf-page .mnrf-doctor {padding-block:0 clamp(28px,5vw,65px)}
+.mnrf-doctor-card {background:#142238;color:#faf8f3;display:grid;grid-template-columns:clamp(95px,13vw,170px) minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(18px,3vw,42px);padding:clamp(20px,4vw,42px);border-radius:22px;align-items:start}
+.mnrf-doctor-card img {width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.mnrf-page .mnrf-doctor-card .mnrf-eyebrow {color:#ffe0a4}
+.mnrf-doctor-card h2,.mnrf-doctor-card h3 {color:#fffaf1;margin:0 0 12px}
+.mnrf-doctor-card h2 {font-size:clamp(1.8rem,3vw,2.8rem)}
+.mnrf-doctor-card p {color:#eee8de;line-height:1.6;font-size:.94rem;margin:0 0 12px}
+.mnrf-doctor-card .mnrf-credentials {color:#ffe0a4;font-weight:650}
+.mnrf-doctor-link {color:#ffe0a4;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.mnrf-doctor-note {border-left:1px solid #ffffff30;padding-left:clamp(16px,2vw,28px)}
+.mnrf-mechanism-grid {align-items:start}
+.mnrf-video {margin:0;max-width:540px;min-width:0;width:100%}
+.mnrf-video video {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:18px;border:1px solid var(--riva-line);background:#faf8f3}
+.mnrf-video figcaption {font-size:.88rem;margin-top:12px;line-height:1.55;color:#142238}
+.mnrf-page section[id],.mnrf-page li[id],.mnrf-page div[id] {scroll-margin-top:110px}
+.mnrf-comparison-wrap {margin-top:clamp(24px,5vw,52px);min-width:0}
+.mnrf-comparison-wrap>h3 {margin:0 0 15px;font-size:clamp(1.3rem,2vw,1.65rem)}
+.mnrf-page .mnrf-comparison {width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;line-height:1.55;font-size:1rem;background:#faf8f3}
+.mnrf-comparison th,.mnrf-comparison td {text-align:left;padding:17px 20px;border-bottom:1px solid #ddd6c8;vertical-align:top;overflow-wrap:anywhere}
+.mnrf-comparison thead th {background:#142238;color:#fffaf1;font-size:.9rem}
+.mnrf-comparison tbody th {font-weight:650;color:#142238;width:24%}
+.mnrf-comparison tr:nth-child(even) {background:#f2eee5}
+.mnrf-comparison-wrap p {margin:14px 0 0;line-height:1.65}
+.mnrf-page main p a,.mnrf-page .mnrf-journey-note a {text-decoration:underline;text-underline-offset:3px}
+.mnrf-simple-list {padding-left:1.3em;margin:14px 0;color:var(--riva-body);line-height:1.7}
+.mnrf-simple-list li {margin-bottom:8px}
+.mnrf-journey {background:#f3efe6}
+.mnrf-journey-heading {max-width:720px;margin:0 0 32px}
+.mnrf-journey-heading p:last-child {line-height:1.65}
+.mnrf-timeline {list-style:none;padding:0;margin:0}
+.mnrf-timeline>li {position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-bottom:18px}
+.mnrf-timeline>li:not(:last-child)::before {content:"";position:absolute;left:29px;top:50px;bottom:-6px;width:1px;background:#cbbda9}
+.mnrf-stage-number {display:grid;place-items:center;width:58px;height:58px;border:1px solid #beab89;border-radius:50%;background:#faf8f3;color:#142238;font-family:Georgia,serif;font-size:1.5rem;z-index:1}
+.mnrf-timeline details {border:1px solid #d9cbbb;background:#faf8f3;border-radius:18px;min-width:0;overflow:hidden}
+.mnrf-timeline summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;min-height:78px}
+.mnrf-timeline summary::-webkit-details-marker {display:none}
+.mnrf-stage-label {display:block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#805927;margin:0 0 7px}
+.mnrf-timeline summary h3 {font-size:clamp(1.3rem,2.1vw,1.8rem);margin:0 0 7px;line-height:1.2}
+.mnrf-stage-teaser {font-size:.9rem;display:block;color:#526378;line-height:1.4}
+.mnrf-stage-toggle {display:grid;place-items:center;color:#142238;border:1px solid #d9cbbb;border-radius:50%;width:44px;height:44px;font-size:1.4rem;flex:none}
+.mnrf-timeline details[open] .mnrf-stage-toggle {transform:rotate(45deg)}
+.mnrf-stage-body {border-top:1px solid #e2d8c9;padding:20px 24px 24px}
+.mnrf-stage-steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:18px;margin:0;padding-left:1.3em}
+.mnrf-stage-steps li {padding-left:5px}
+.mnrf-stage-steps h4,.mnrf-recovery-table-wrap h4 {margin:0 0 6px;font-size:1.04rem;line-height:1.4;font-weight:700}
+.mnrf-stage-steps p {font-size:.95rem;line-height:1.65;margin:0}
+.mnrf-recovery-table-wrap {margin-top:24px}
+.mnrf-journey-note {max-width:90ch;margin:16px 0 0;font-size:.91rem;line-height:1.6}
+.mnrf-range {display:flex;flex-direction:column;gap:8px;margin:24px 0 16px}
+.mnrf-why-card {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,64px);padding:clamp(24px,4vw,48px);border:1px solid #dfd7c9;border-radius:24px;background:#faf8f3}
+.mnrf-why-card aside {border-left:1px solid #ddd3c2;padding-left:clamp(18px,3vw,36px)}
+.mnrf-why-card aside p {line-height:1.65}.mnrf-directions {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;margin-bottom:12px}
+.mnrf-why-card aside .riva-button {display:inline-flex;white-space:normal;text-align:center;max-width:100%}
+.mnrf-page .treatment-detail-actions a {white-space:normal;text-align:center}
+@media(max-width:900px){.mnrf-doctor-card {grid-template-columns:100px minmax(0,1fr)}.mnrf-doctor-note {grid-column:1/-1;border-left:0;border-top:1px solid #ffffff30;padding:15px 0 0}.mnrf-why-card {grid-template-columns:1fr}.mnrf-why-card aside{border-left:0;border-top:1px solid #ddd3c2;padding:20px 0 0}}
+@media(max-width:680px){
+.mnrf-page .treatment-jump-links {gap:6px 12px}.mnrf-page .mnrf-doctor-card {grid-template-columns:72px minmax(0,1fr);gap:14px;padding:20px 16px}.mnrf-doctor-card h2 {font-size:1.45rem}.mnrf-doctor-card p {font-size:.88rem}
+.mnrf-page .mnrf-comparison,.mnrf-comparison tbody,.mnrf-comparison tr,.mnrf-comparison tbody th,.mnrf-comparison td {display:block;width:100%;min-width:0}
+.mnrf-comparison thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.mnrf-comparison tr {padding:10px 15px;border-bottom:1px solid #ddd6c8}.mnrf-comparison tbody th,.mnrf-comparison td {padding:7px 0;border:0}.mnrf-comparison td::before {display:block;content:attr(data-label);font-size:.73rem;font-weight:700;color:#805927;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.mnrf-timeline>li {grid-template-columns:34px minmax(0,1fr);gap:8px}.mnrf-timeline>li:not(:last-child)::before {left:16px;top:30px}.mnrf-stage-number {width:34px;height:34px;font-size:1.02rem}.mnrf-timeline summary {padding:16px 13px;gap:8px}.mnrf-stage-toggle {width:36px;height:36px;min-width:36px}.mnrf-stage-body {padding:16px 12px}.mnrf-stage-steps {grid-template-columns:1fr;gap:16px}.mnrf-stage-teaser{font-size:.82rem}.mnrf-stage-label{font-size:.69rem}
+.mnrf-hero-facts dl>div{grid-template-columns:78px minmax(0,1fr)}.mnrf-page .mnrf-hero .treatment-detail-actions {flex-direction:column;align-items:stretch}
+}

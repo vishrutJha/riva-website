@@ -8,6 +8,7 @@ import "../src/refinements.css";
 import "../src/practiceInfographics.css";
 import "../src/videoLibrary.css";
 import "../src/hairFallGuide.css";
+import "../src/mnrfGuide.css";
 
 const origin = SITE_ORIGIN;
 

@@ -336,7 +336,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
                 facial volume restoration instead of immediate gel-based dermal filler.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary riva-button riva-button-primary" href="#consultation">
+                <a className="button button-primary riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer">
                   Request a consultation
                   <ArrowRight size={18} aria-hidden="true" />
                 </a>
@@ -752,7 +752,7 @@ function App({ pageUrl, treatment, profile, related = [] }) {
       </main>
 
       <SiteFooter
-        bookingHref="#consultation"
+        bookingHref={bookingHref}
         evidenceNote="Educational content only. No medical advice or guaranteed outcomes. Sculptra® is a registered trademark of its respective owner. Evidence checked: 29 July 2026."
       />
 

@@ -14,7 +14,7 @@ import { TreatmentLocalCare, TreatmentReferences, RelatedTreatmentLinks } from "
 
 export function TreatmentSchema({ treatment, pageUrl, faqs, profile }) {
   const origin = new URL("/", pageUrl).href.replace(/\/$/, "");
-  const displayName = treatment.slug === "hair-fall-consultation" ? "Hair fall & hair loss treatment" : treatment.label;
+  const displayName = treatment.slug === "hair-fall-consultation" ? "Hair fall & hair loss treatment" : treatment.slug === "mnrf" ? "MNRF / RF microneedling treatment" : treatment.label;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [

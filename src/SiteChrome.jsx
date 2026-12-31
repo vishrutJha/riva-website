@@ -11,7 +11,7 @@ import { TreatmentMenu, ExploreMenu, GroupedFooterNavigation, NavigationChevron 
 import { treatmentNavigationGroups } from "./navigationGroups.js";
 import { nextHeaderFloatingState } from "./headerScrollState.js";
 
-export const APPOINTMENT_URL = "https://www.eka.care/doctor/priyanka-karagaiah-dermatologist-bangalore/calendar";
+export { APPOINTMENT_URL } from "./appointmentLinks.js";
 export const DIRECTIONS_URL = "https://www.google.com/maps/dir/?api=1&destination=13.031171%2C77.6353213&travelmode=driving&dir_action=navigate";
 export const WHATSAPP_URL = "https://api.whatsapp.com/send/?phone=917259218282&text&type=phone_number&app_absent=0";
 
@@ -125,7 +125,7 @@ export function SiteHeader({ menuOpen, setMenuOpen, bookingHref }) {
           </div>
           <Link className="riva-nav-direct" href="/contact" onClick={closeMenu}>Contact &amp; visit</Link>
         </nav>
-        <a className="site-chrome-header-book site-chrome-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer" onClick={closeMenu} aria-label="Book appointment">
+        <a className="site-chrome-header-book site-chrome-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer" onClick={closeMenu} aria-label="Book appointment via WhatsApp">
           <span className="site-chrome-book-full">Book appointment</span>
           <span className="site-chrome-book-short" aria-hidden="true">Book</span>
         </a>
@@ -243,7 +243,7 @@ export function SiteFooter({ bookingHref, evidenceNote }) {
           <a href="tel:+919110238353">+91 91102 38353</a>
           <a href="mailto:info@riva.skin">info@riva.skin</a>
           <address>Second Floor, #18, next to Hennur Gate<br />Hennur Main Road, Lakshmi Ramaiah Layout<br />HBR Layout 4th Block, Hennur Gardens<br />Bengaluru, Karnataka 560043</address>
-          <a className="site-chrome-book site-chrome-footer-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer">Book an appointment</a>
+          <a className="site-chrome-book site-chrome-footer-book riva-button riva-button-primary" href={bookingHref} target="_blank" rel="noreferrer">Book an appointment on WhatsApp</a>
         </div>
         <GroupedFooterNavigation />
       </div>

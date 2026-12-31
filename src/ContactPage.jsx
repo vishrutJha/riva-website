@@ -70,7 +70,7 @@ export default function ContactPage() {
           <h2 id="enquiry-title">Tell us what you have in mind.</h2>
           <p>Share a brief enquiry and the clinic team will get back to you during opening hours.</p>
           <div className="contact-direct"><span>Prefer to speak to us?</span><a href="tel:+919110238353">+91 91102 38353</a><a href="mailto:info@riva.skin">info@riva.skin</a><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Chat on WhatsApp</a></div>
-          <p className="contact-small">For a confirmed consultation time, <a href={APPOINTMENT_URL} target="_blank" rel="noreferrer">book an appointment</a>. An enquiry does not reserve an appointment.</p>
+          <p className="contact-small">To request a consultation time, <a href={APPOINTMENT_URL} target="_blank" rel="noreferrer">book via WhatsApp</a>. The clinic team confirms availability and your appointment directly.</p>
         </div>
         <div className="contact-form-panel">
           {status==='success' ? <div className="contact-success" role="status" tabIndex={-1} ref={feedback}>

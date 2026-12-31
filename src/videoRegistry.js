@@ -3,7 +3,7 @@ import { SITE_ORIGIN } from './siteOrigin.js';
 // One source of truth for the watch library, HTML, metadata, search and feeds.
 // Date-only values reflect documented release days, not invented clock times.
 // New records must be explicitly approved before entering this production registry.
-export const VIDEO_LIBRARY_UPDATED = '2026-12-30';
+export const VIDEO_LIBRARY_UPDATED = '2026-12-31';
 export const VIDEO_HUB_PATH = '/videos';
 const sources = (entries) => entries.map(([label,url])=>({label,url}));
 export const videoRegistry = [
@@ -127,6 +127,22 @@ export const videoRegistry = [
     ],
     sources:sources([['Human-skin histology study','https://pubmed.ncbi.nlm.nih.gov/17311274/'],['AAD: acne scar treatment','https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment'],['Clinical trial in Asian skin','https://pubmed.ncbi.nlm.nih.gov/20633798/'],['AAD: laser care and skin of colour','https://www.aad.org/public/diseases/a-z/skin-conditions-lasers-treat']]),
     keywords:['fractional CO2 laser','CO2 laser for acne scars','laser resurfacing','fractional treatment zones','CO2 laser healing','pigment risk'],
+  },
+  {
+    id:'mnrf-energy', watchSlug:'how-rf-microneedling-works', treatmentSlug:'mnrf', treatmentAnchor:'how-mnrf-delivers-energy',
+    topic:'Radiofrequency microneedling', title:'How MNRF (radiofrequency microneedling) works',
+    description:'Learn how MNRF combines tiny electrodes with RF-induced heat, how it differs from mechanical microneedling and laser resurfacing, and why scar type, anatomy, recovery and safety guide the choice.',
+    contentPath:'/mnrf/mnrf-energy-explainer.mp4', posterPath:'/mnrf/mnrf-energy-poster.png', durationSeconds:34, byteLength:655006,
+    firstPublishedAt:'2026-12-31', watchModifiedAt:'2026-12-31', width:1080, height:1080, language:'en-IN',
+    transcript:[
+      'MNRF is not a laser. Tiny electrodes deliver RF-induced heat into selected tissue rather than using laser light.',
+      'Mechanical microneedling creates tiny punctures; MNRF adds electrical energy that produces heat within tissue. Device designs and energy patterns vary.',
+      'Controlled injury supports a repair response and collagen remodelling over time. Selected depressed scars may soften; clinical results vary. Conceptual collagen fibres are illustrated.',
+      'Heat in the wrong tissue can harm. Ask what scar structure is being addressed and which tissue is the intended target. Burns, scarring, unwanted fat loss and nerve injury are reported serious risks (FDA October 2025).',
+      'MNRF, CO₂ or another treatment? Choose a plan based on scar pattern, skin and recovery needs. Explore dermatologist-led scar care at Riva, Hennur.'
+    ],
+    sources:sources([['Clinical RF microneedling mechanism study','https://pubmed.ncbi.nlm.nih.gov/26472097/'],['Randomized split-face RF/CO₂ comparison','https://pubmed.ncbi.nlm.nih.gov/42312398/'],['FDA: microneedling devices','https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices'],['FDA: potential risks of RF microneedling','https://www.fda.gov/medical-devices/safety-communications/potential-risks-certain-uses-radiofrequency-rf-microneedling-fda-safety-communication']]),
+    keywords:['MNRF','RF microneedling','radiofrequency microneedling','acne scar treatment','MNRF vs CO2','collagen remodelling','MNRF recovery'],
   },
 ];
 

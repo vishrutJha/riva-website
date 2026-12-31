@@ -31,7 +31,7 @@ export const treatmentSearchCopy = {
   'carbon-laser-facial':['Carbon Laser Facial','Carbon laser facial explained: oiliness and congestion, the treatment process, recovery, temporary cosmetic effects and evidence limits.'],
   'acne-scar-resurfacing':['Acne Scar Resurfacing','Acne scar resurfacing: compare laser and energy-based options, scar suitability, sessions, healing and combination-treatment planning.'],
   'erbium-glass-laser':['Erbium-Glass Laser','Erbium-glass fractional laser explained: selected scars and texture concerns, non-ablative remodelling, recovery and expected response.'],
-  'mnrf':['MNRF / RF Microneedling','MNRF and RF microneedling: suitability for scars and texture, procedure planning, downtime, expected changes and important safety risks.'],
+  'mnrf':['MNRF / RF Microneedling Treatment','Explore MNRF for acne scars: suitability, skin preparation, procedure, recovery, personalised session planning and care with Dr Priyanka.'],
   'skin-tightening-devices':['Skin Tightening Treatments','Skin tightening devices: compare energy-based approaches for mild laxity, suitability, gradual results, maintenance and possible risks.'],
   'sculptra-collagen-biostimulation':['Sculptra vs Fillers','Sculptra versus fillers: gradual collagen stimulation, volume changes, treatment planning, recovery and injection risks including vascular occlusion.'],
   'dermal-fillers':['Dermal Fillers','Dermal fillers for selected facial and lip concerns: assessment, product choices, duration, recovery and risks including vascular occlusion.'],
