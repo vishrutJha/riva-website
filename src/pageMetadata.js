@@ -38,4 +38,9 @@ export const primaryPageMetadata = {
     description:'Contact Riva Skin, Hair and Aesthetics in Hennur, Bangalore. Send a skin, hair or laser enquiry, chat on WhatsApp or call +91 72592 18282 to plan your visit.',
     path:'/contact',keywords:['contact Riva Skin Clinic','Riva clinic appointment','Riva Hennur phone','skin and hair treatment enquiries',...localAreaKeywords('skin clinic')],
   }),
+  privacy: createPageMetadata({
+    title:'Privacy Policy | Riva Skin Clinic',
+    description:'Read how Riva Skin Clinic in Hennur, Bangalore handles website enquiries, patient-record confidentiality, website analytics and privacy requests, with contact information.',
+    path:'/privacy-policy',keywords:['Riva privacy policy','website enquiries','privacy requests',...localAreaKeywords('skin clinic')],
+  }),
 };

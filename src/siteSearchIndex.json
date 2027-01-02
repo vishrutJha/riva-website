@@ -1,5 +1,13 @@
 [
   {
+    "title": "Privacy Policy",
+    "href": "/privacy-policy",
+    "kind": "page",
+    "category": "Clinic",
+    "description": "How Riva handles website enquiries, patient records and privacy requests.",
+    "keywords": ["privacy policy", "website privacy", "enquiry data", "patient records", "cookies"]
+  },
+  {
     "title": "Riva Skin, Hair and Aesthetics",
     "href": "/",
     "kind": "page",

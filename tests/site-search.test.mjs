@@ -6,7 +6,7 @@ import {getVideoSearchEntries,videoRegistry} from '../src/videoRegistry.js';
 import {getSitemapEntries} from '../src/sitemapData.js';
 const index=[...JSON.parse(fs.readFileSync(new URL('../src/siteSearchIndex.json',import.meta.url),'utf8')),...getVideoSearchEntries()];
 test('search index covers all canonical pages once without alias or external destinations',()=>{
- assert.equal(index.length,59+videoRegistry.length);assert.equal(new Set(index.map(i=>i.href)).size,index.length);
+ assert.equal(index.length,60+videoRegistry.length);assert.equal(new Set(index.map(i=>i.href)).size,index.length);
  assert.deepEqual(new Set(index.map(i=>i.href)),new Set(getSitemapEntries().map(i=>new URL(i.url).pathname)));
  for(const item of index){assert.ok(item.title&&item.description&&item.category);assert.ok(item.href.startsWith('/')&&!item.href.startsWith('//'));}
 });

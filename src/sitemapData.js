@@ -12,6 +12,7 @@ const clinicPages = [
   ['/dermatologist-in-bangalore', '2026-11-21'],
   ['/visit', '2026-12-10'],
   ['/contact', '2026-12-10'],
+  ['/privacy-policy', '2027-01-02'],
 ];
 
 export function getSitemapEntries() {

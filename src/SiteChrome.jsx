@@ -3,6 +3,7 @@
 import { SITE_ORIGIN } from "./siteOrigin.js";
 
 import Link from "next/link";
+import { PRIVACY_POLICY_PATH } from "./privacyPolicyPath.js";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import SiteSearch from "./SiteSearch.jsx";
@@ -249,7 +250,7 @@ export function SiteFooter({ bookingHref, evidenceNote }) {
       </div>
       <div className="site-chrome-shell site-chrome-footer-bottom">
         <p>{evidenceNote || "Educational information only. Consultation is required for diagnosis and treatment."}</p>
-        <div className="site-chrome-legal"><a href="https://www.rivaskinclinic.com/terms-conditions">Terms &amp; Conditions</a><a href="https://www.rivaskinclinic.com/privacy-policy">Privacy Policy</a></div>
+        <div className="site-chrome-legal"><a href="https://www.rivaskinclinic.com/terms-conditions">Terms &amp; Conditions</a><a href={PRIVACY_POLICY_PATH}>Privacy Policy</a></div>
         <p>© {new Date().getFullYear()} Riva Skin, Hair and Aesthetics<br /><span>Built by Nighthack Labs</span></p>
       </div>
     </footer>
